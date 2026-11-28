@@ -87,11 +87,12 @@ VYER = {
     "detalj-glob": {"kamera": [5300, 4900, 1550], "mal": [7055, 3425, 2200], "lins": 35, "ljus": (12, 21, "18:00", "sol"),
                     "lodrat": False, "inne": True, "tand": {"SV-T1": 1.0}},
     # ventilationen (hus/installationer/ventilation): det stora källarrummets don och fläkt under källarens tak (FF3),
-    # tvättstugans kanal i hörnet i hallens garderob (FF4, sedd inifrån garderoben), takhuven och köksfläktens takfläkt
+    # tvättstugans kanal i hörnet i hallens garderob (FF4, sedd inifrån garderoben, utan dörrbladen, som annars stänger
+    # ute ljuset), takhuven och köksfläktens takfläkt
     "detalj-kallarkanal": {"kamera": [10900, 8400, Z_KALLARE + 1300], "mal": [12600, 6700, -420], "lins": 28,
                            "ljus": (12, 21, "18:00", "sol"), "lodrat": False, "inne": True, "tand": KALLAREN},
     "detalj-1c": {"kamera": [1840, 8900, 1500], "mal": [1905, 7300, 1350], "lins": 24, "ljus": (9, 15, "12:00", "mulet"),
-                  "lodrat": False, "inne": True},
+                  "lodrat": False, "inne": True, "dolj": ["Hallens garderob/HG-BLAD"]},
     # köket (ärende #21): bänken längs 3NV med lådskåpen, hällen och diskhon, och ön
     "detalj-koket": {"kamera": [10700, 11900, 1550], "mal": [13300, 8700, 950], "lins": 22,
                    "ljus": (9, 15, "12:00", "mulet"), "inne": True},
