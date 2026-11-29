@@ -181,10 +181,14 @@ def _jpeg(png: Path, mapp: Path, stam: str) -> tuple[list[int], list[int]]:
 def publicera(mappar: list[Path], urval: list[str], webb_: Path, aktuella: set[str], lokalt: bool) -> None:
     """De renderade bilderna i mapparna (de med sidodata; urval: namnen eller början av dem, annars alla) som JPEG
     till webb_/bilder med förteckningen och, utom lokalt, till releasen RELEASE, varefter webbplatsen byggs om.
-    Förteckningen slås ihop med den publicerade; vyer som inte finns längre tas bort."""
+    Förteckningen slås ihop med den publicerade; vyer som inte finns längre tas bort, och deras gamla bilder i
+    mapparna hoppas över."""
     hittade = sorted((p for m in mappar if m.is_dir() for p in m.glob("*.png") if p.with_suffix(".json").exists()
                       and (not urval or any(_namn(p).startswith(unicodedata.normalize("NFC", u)) for u in urval))),
                      key=_namn)
+    for namn in sorted({_namn(p) for p in hittade} - aktuella):
+        print(f"  {namn}: hoppas över (vyn finns inte längre)")
+    hittade = [p for p in hittade if _namn(p) in aktuella]
     if not hittade:
         raise SystemExit(f"inga renderade bilder med sidodata i {', '.join(map(str, mappar))}"
                          + (f" ({' '.join(urval)})" if urval else ""))
