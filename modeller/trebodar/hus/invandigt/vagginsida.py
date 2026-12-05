@@ -250,6 +250,9 @@ def insida(kod: str) -> Montage:
         p = Plan(kod, f"{namn} {kod}", b - a, material=mat)
         ua, ub = granser[(a, b)]
         yta = _yta(kod, ua, ub)
+        # den breda syllens remsa finns bara längs väggen: där skikten går förbi änden (ytterhörnen) står de på golvet
+        nu0, nu1 = (ua - 1.0 if ua > -0.5 else 0.0), (ub + 1.0 if ub < v.langd + 0.5 else v.langd)
+        nedre = (box(nu0, -1.0, nu1, S.SYLL_H + ANGBROMS_OVER_SYLL) if syll_in > T + a else Polygon())
         if namn == "Installationsskikt":
             # liggande läkt c/c 600 och överst i väggen (på gavlarna upp till snedtaket)
             rader = [0.0] + ([topp - LAKT] if kod in S.TAKFALL else [])
@@ -257,13 +260,13 @@ def insida(kod: str) -> Montage:
                       if all(abs(z - r) >= LAKT for r in rader)]
             for z in sorted(rader):
                 # den nedersta läkten ligger innanför syllen, som är bredare än reglarna (skelett.SYLL_B)
-                w_in = syll_in + a if z < S.SYLL_H else T + a
-                for q in P.polygoner(box(ua, z, ub, z + LAKT).intersection(yta).difference(oppet).difference(ram_u),
-                                     45 * 100):
-                    p.profil(P.kontur(q), w_in, T + b, typ=typ, material=mat)
+                rad = box(ua, z, ub, z + LAKT).intersection(yta).difference(oppet).difference(ram_u)
+                delar = ((rad.difference(nedre), T + a), (rad.intersection(nedre), syll_in + a)) if z < S.SYLL_H \
+                    else ((rad, T + a),)
+                for del_, w_in in delar:
+                    for q in P.polygoner(del_, 45 * 100):
+                        p.profil(P.kontur(q), w_in, T + b, typ=typ, material=mat)
             for r in ram:                               # läkten vid dörrarnas sidor: nedtill innanför syllen
-                nedre = (box(ua - 1.0, -1.0, ub + 1.0, S.SYLL_H + ANGBROMS_OVER_SYLL) if syll_in > T + a
-                         else Polygon())
                 for del_, w_in in ((r.difference(nedre), T + a), (r.intersection(nedre), syll_in + a)):
                     for q in P.polygoner(del_.intersection(yta).difference(oppet), 20 * 20):
                         p.profil(P.kontur(q), w_in, T + b, typ=typ, material=mat)
@@ -272,8 +275,7 @@ def insida(kod: str) -> Montage:
             ull = Plan(kod, f"Isolering i installationsskiktet {kod}", b - a, material=MINERALULL)
             fri = yta.difference(oppet).difference(lakt)
             # nedtill, där ångbromsen ligger i den breda syllens insida, börjar ullen innanför den
-            vikt = (box(ua - 1.0, -1.0, ub + 1.0, S.SYLL_H + ANGBROMS_OVER_SYLL) if syll_in > T + a else Polygon())
-            for del_, w_in in ((fri.difference(vikt), T + a), (fri.intersection(vikt), syll_in + a)):
+            for del_, w_in in ((fri.difference(nedre), T + a), (fri.intersection(nedre), syll_in + a)):
                 for q in (P.polygoner(del_, 20 * 20) if ULL_I_VAGGARNA else ()):
                     ull.skiva(P.kontur(q), P.hal(q), w_in, T + b, "II", MINERALULL, f"Mineralull {b - a:.0f} {kod}")
             m.lagg(p.montage())
@@ -284,8 +286,7 @@ def insida(kod: str) -> Montage:
             # ångbromsen viks in över syllen och dess bultar där syllen är bredare än reglarna: upp till
             # ANGBROMS_OVER_SYLL ovanför syllen ligger den i syllens insida
             fri = yta.difference(oppet)
-            if syll_in > T + a:
-                nedre = box(ua - 1.0, -1.0, ub + 1.0, S.SYLL_H + ANGBROMS_OVER_SYLL)
+            if not nedre.is_empty:
                 for q in P.polygoner(fri.intersection(nedre)):
                     p.skiva(P.kontur(q), P.hal(q), syll_in + a, syll_in + b, typ, mat, f"{namn} {kod}")
                 fri = fri.difference(nedre)
