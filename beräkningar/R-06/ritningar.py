@@ -86,7 +86,7 @@ Y15 = (C_UK + 2 * DU + POS15["d"] / 2, H - C_OK - 2 * DO - POS15["d"] / 2)
 VAGG_UTE = 30.0                             # väggens ytterliv 30 mm utanför plattkanten
 KUB = (100.0, 150.0, 100.0)                 # cellplast, betongkärna, cellplast
 X_LODRAT = KUB[0] + KUB[1] - 25 - 10 - 5    # väggens lodräta järn på insidan, från ytterlivet (K-06)
-H_GJUT1 = 1800.0                            # väggarnas första gjutning, över bottenplattan (K-06)
+# väggarna gjuts i full höjd före bjälklaget (K-06), så fogen mot bjälklaget är plattans underkant
 H_VAGG = 2100.0
 
 
@@ -536,14 +536,13 @@ def sektion_a():
     platta_snitt(v, VAGG_UTE, 1400, "x", kant0=True)
     with v.lager("vagg"):
         v.rekt(0, 0, VAGG_UTE, H, fyll="eps", stil="tunn")                      # kantisolering
-        v.rekt(e + 0.5, -2, e + k - 0.5, 2, fyll="betong", stil=None)           # kärnan och plattan i ett
-        v.linje([(e, H_GJUT1 - H_VAGG), (e + k, H_GJUT1 - H_VAGG)], "dold")     # gjutfogen vid 1 800
+        v.linje([(e, 0), (e + k, 0)], "tunn")                                    # gjutfogen mot plattan
     with v.lager("armering"):
         yb = YO2 - DO / 2 - 5 - POS14["d"] / 2                                  # vinkeljärnets ben under nätet
         xa = X_LODRAT - 14
         v.linje([(X_LODRAT, ylo + 20), (X_LODRAT, yb + 8)], "ok_tunn")
         v.linje([(xa, yb - POS14["ben"]), (xa, yb), (xa + POS14["in_"], yb)], "ok")
-        for yy in (H_GJUT1 - H_VAGG - 25, H_GJUT1 - H_VAGG - 325, H_GJUT1 - H_VAGG - 625, -60):
+        for yy in (-325, -625, -60):
             if yy > ylo + 20:
                 for x in (e + 30 + 5, e + k - 25 - 5):
                     v.cirkel(x, yy, 5, fyll="svart", stil=None, modell=True)
@@ -554,12 +553,10 @@ def sektion_a():
         v.matt((0, H), (VAGG_UTE, H), 2.0, sz=5.8, txt=sv(VAGG_UTE), ute="p1")
         v.matt((xa, yb), (xa + POS14["in_"], yb), 3.0, sz=5.8, txt=sv(POS14["in_"]))
         v.matt((xa, yb - POS14["ben"]), (xa, yb), 2.0, sida=1, sz=5.8, txt=sv(POS14["ben"]))
-        v.matt((420, H_GJUT1 - H_VAGG), (420, 0), 2.5, sida=-1, sz=5.8, txt=sv(H_VAGG - H_GJUT1))
     etiketter(v, [(f"vinkeljärn Ø{POS14['d']} s{POS14['s']}, under nätet", (xa + 300, yb), 14),
                   ("Ø8 s150, överkant", (900, YO1), 11), ("Ø8 s150, överkant", (1200, YO2), 12),
                   ("Ø10 s150, underkant", (1100, YU2), 2), ("Ø10 s150, underkant", (1000, YU1), 1),
-                  ("kärnan gjuts med bjälklaget (K-06)", (e + k / 2, -40), None),
-                  ("gjutfog 300 under bjälklaget (K-06)", (e + 20, -300), None),
+                  ("väggen gjuten i full höjd, gjutfog mot plattan (K-06)", (e + k / 2, -40), None),
                   ("Kub 350-150, betongkärna 150 (K-06)", (e + 40, -500), None),
                   (f"väggens lodräta järn Ø10 s{POS14['s']} (K-06)", (X_LODRAT, -750), None)], 1500, 340, 4.4)
     with v.lager("text"):
@@ -618,13 +615,13 @@ def sektion_c():
 
 
 def sektion_d():
-    """D–D: innervägg (V15, Kub 350-150), översta skiftet gjutet i ett med bjälklaget. x = 0 i väggens mitt, y = 0 i
+    """D–D: innervägg (V15, Kub 350-150), gjuten i full höjd före bjälklaget. x = 0 i väggens mitt, y = 0 i
     underkant. 1:20"""
     v = Vy(x=24, y=14, w=165, h=62, skala=20, X0=-620, Y1=300)
     kub(v, -175, -760, 0, gips=False)
     e, k, _ = KUB
     with v.lager("vagg"):
-        v.linje([(-175 + e, H_GJUT1 - H_VAGG), (-175 + e + k, H_GJUT1 - H_VAGG)], "dold")   # gjutfogen vid 1 800
+        v.linje([(-175 + e, 0), (-175 + e + k, 0)], "tunn")                    # gjutfogen mot plattan
     platta_snitt(v, -600, 600, "x")
     with v.lager("armering"):
         v.linje([(12, -740), (12, YO2 - DO / 2 - 5)], "ok_tunn")          # lodräta järn i kärnans mitt
@@ -632,7 +629,7 @@ def sektion_d():
         v.matt((-175, -560), (175, -560), 2.5, sida=-1, sz=6.2, txt="")
         v.text(0, -560 - 2.5 * v.s + 0.8 * v.s, "350", a="cb", sz=6.2, bg=True)
     etiketter(v, [("Ø10 s300 i kärnans mitt, upp under överkantsnätet (R-05)", (12, -150), None),
-                  ("kärnans översta skift gjuts med bjälklaget, gjutfog 300 under (K-06)", (-40, H_GJUT1 - H_VAGG), None),
+                  ("väggen gjuten i full höjd, gjutfog mot plattan (K-06)", (-40, -20), None),
                   ("innervägg Kub 350-150 (K-06)", (0, -450), None)], 700, 150, 4.6)
     with v.lager("rubrik"):
         v.rubrik(-600, -880, "SEKTION D–D  Innervägg (V15)", skala=20, sz=9)
@@ -927,7 +924,7 @@ def blad_ok():
             f"Tilläggsjärnen i zonerna {R['zoner'][0]['namn']}–{R['zoner'][-1]['namn']} läggs i båda riktningarna i nätets lager och binds till nätet "
             "(s150: mitt emellan nätets järn). Där zonen når plattans kant förs järnen ut till kanten.",
             "Vinkeljärnen pos 14 sätts i ytterväggarnas betongkärna, bundna till väggens lodräta järn och med samma "
-            "avstånd (R-05.2), innan ytterväggarnas översta skift och bjälklaget gjuts (sektion A, K-06)."]),
+            "avstånd (R-05.2), och gjuts in med väggen, som gjuts i full höjd före bjälklaget (sektion A, K-06)."]),
         dict(typ="rubrik", text="Teckenförklaring"),
         dict(typ="symboler", rader=[
             dict(form="linje", stil="ok", text="armering i överkant"),
@@ -951,10 +948,10 @@ def blad_sektioner():
             "Rörens topplåt gjuts in kant i kant med plattans underkant. Röret centreras under plåten. "
             "Rörens mitt enligt tabellen på R-06.2 och R-05.1; P7 är två rör tätt intill varandra.",
             "Överkantsarmeringens höjd kontrolleras före gjutning, särskilt vid rören.",
-            "Väggarnas översta halva skift, också innerväggarnas, gjuts samtidigt med bjälklaget, i den ordning K-06 anger. "
-            "Bjälklagets form och stämp står för sig själva och hänger inte i Kub-elementen. "
-            "Pos 14 binds till väggens lodräta järn före gjutning.",
-            "Formrivning tidigast när betongen nått cirka 70 % av fck (provkroppar eller mognadsberäkning). "
+            "Väggarna, också innerväggarna, gjuts i full höjd före bjälklaget, med pos 14 bundna till väggens lodräta "
+            "järn och ingjutna. Väggarnas överkant ruggas och rengörs. Bjälklagets form och stämp står för sig själva och "
+            "hänger inte i Kub-elementen.",
+            "Formen och stämpen rivs tidigast 28 dygn efter gjutningen (TP-01). "
             "Last under byggtiden högst 5 kN/m², punktlaster över rör eller vägg.",
             "Trägolv limmas först när betongens relativa fuktighet är under golvlimmets gräns (mätt enligt RBK). "
             "Våtrum får sprickupptagande tätskikt.",

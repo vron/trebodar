@@ -535,9 +535,9 @@ def anvisningar():
         "Källarväggar av Sundolitt Kub 350-150. Betong C30/37 (Sundolitts B30), största stenstorlek 16 mm, grov "
         "ballast minskad 25 %, sättmått 180–200 mm. Armering B500B, täckskikt till de vågräta järnen 25 mm inne och "
         "30 mm ute. Höjd 2\u00a0100 till mellanbjälklagets underkant: tre hela skift (1\u00a0800) och ett halvt (300).",
-        "Gjutning (K-06): pump med reducerat tryck, högst 1 m per timme, ingen vibrator. Först de tre hela skiften i "
-        "alla väggar, upp till 1\u00a0800; fogen ruggas och rengörs. Det halva skiftet gjuts med mellanbjälklaget: "
-        "fyll skiftet, vänta 30 min och gjut bjälklaget.",
+        "Gjutning (K-06): pump med reducerat tryck, högst 1 m per timme, ingen vibrator. Alla väggar, också "
+        "innerväggarna, gjuts i full höjd, 2\u00a0100, med vinkeljärnen (R-06 pos 14) och innerväggarnas lodräta järn "
+        "uppstickande. Överkanten ruggas och rengörs innan mellanbjälklaget gjuts.",
         f"Återfyllning först när betongen nått {K.R06['bygg']['regel']['fck']:.0f} MPa. V3 och V20 fylls till "
         f"{sv(K.I06.H_FYLL_MARK, 2)} m, överst makadam, före mellanbjälklaget. "
         "Inom 1 m från väggen lager om högst 0,2 m och lätt vibroplatta, högst 100 kg (K-06).",
@@ -762,8 +762,8 @@ def elevation(e):
         for z in (K.SKIFT, 2 * K.SKIFT):
             for (p0, p1) in _utan_oppningar(xa, xb, z, oppn):
                 v.linje([(p0, z), (p1, z)], "fin")
-        for (p0, p1) in _utan_oppningar(xa, xb, K.H_GJUT1, oppn):
-            v.linje([(p0, K.H_GJUT1), (p1, K.H_GJUT1)], "axel")
+        for (p0, p1) in _utan_oppningar(xa, xb, K.H_SKIFT3, oppn):
+            v.linje([(p0, K.H_SKIFT3), (p1, K.H_SKIFT3)], "fin")
     with v.lager("armering"):
         zs = K.Z_HOR_V3 if v3 else K.Z_HOR
         for z in zs:
@@ -784,7 +784,7 @@ def elevation(e):
             for n in e["vaggar"]:
                 b0, _, b1, _ = VAGG[n]["karna"].bounds
                 v.text((max(b0, xa) + min(b1, xb)) / 2, -K.UTF["h_balk"] - 2.4 * s, n, a="cm", sz=5.8, col="gra")
-        zs_k = [0.0, K.SKIFT, 2 * K.SKIFT, K.H_GJUT1, H]
+        zs_k = [0.0, K.SKIFT, 2 * K.SKIFT, K.H_SKIFT3, H]
         kedja(v, zs_k, xa - 6.0 * s, [xa] * len(zs_k), sz=5.8, ax="y")
         for i, o in enumerate(oppn):
             if o["z0"] > 0:                       # mitt i öppningen, mellan järnen under bröstningen
@@ -890,7 +890,6 @@ def blad_elevationer():
             dict(form="linje", stil="fordelning",
                  text=f"lodräta järn Ø10 ({POS['lod']}, {POS['lod_under']})"),
             dict(form="linje", stil="ok", text=f"2 Ø12 vid öppningarna ({POS['opp_sida']}, {POS['opp_under']})"),
-            dict(form="linje", stil="axel", text="gjutfog, 1\u00a0800"),
             dict(form="linje", stil="dold", text="färdig öppning, smyglist 100 vid sidorna och bröstningen")]),
     ]
     return Blad(hd("R-05.3"), REVISIONER, kol, vyer)
@@ -935,7 +934,8 @@ def l_element_snitt(v):
 
 def kub_snitt(v, x0, z0, z1, rikt=1, gips=True, kapad_ute=False, fog=True):
     """Kub 350-150 i sektion från höjden z0 till z1, x0 i det ena livet och väggen åt hållet rikt. kapad_ute: den
-    yttre cellplasten slutar i mellanbjälklagets underkant. fog: gjutfogen vid 1 800 (ytterväggar)."""
+    yttre cellplasten slutar i mellanbjälklagets underkant. fog: en gjutfog i väggen (H_GJUT1), om den ligger under
+    väggens överkant; väggarna gjuts i full höjd, så fogen mot bjälklaget är väggens överkant."""
     e, k = K.T_EPS, K.T_KARNA
     X = lambda t: x0 + rikt * t
     with v.lager("vagg"):
@@ -945,11 +945,11 @@ def kub_snitt(v, x0, z0, z1, rikt=1, gips=True, kapad_ute=False, fog=True):
         v.rekt(X(e + k), z0, X(K.T_VAGG), min(z1, H), fyll="eps", stil="tunn")
         if gips:
             v.rekt(X(K.T_VAGG), z0, X(K.T_VAGG + 13), min(z1, H), fyll="vit", stil="tunn")
-        for z in (K.SKIFT, 2 * K.SKIFT, K.H_GJUT1):
+        for z in (K.SKIFT, 2 * K.SKIFT, K.H_SKIFT3):
             if z0 < z < z1:
                 v.linje([(X(0), z), (X(e), z)], "fin")
                 v.linje([(X(e + k), z), (X(K.T_VAGG), z)], "fin")
-        if fog and z0 < K.H_GJUT1 < z1:
+        if fog and z0 < K.H_GJUT1 < min(z1, H):
             v.linje([(X(e), K.H_GJUT1), (X(e + k), K.H_GJUT1)], "dold")
 
 
@@ -1054,9 +1054,8 @@ def sektion_a():
         # startjärnet med foten in i kantbalken (Sundolitt; K-06)
     with v.lager("matt"):
         kedja(v, [0.0, K.T_EPS, K.T_EPS + K.T_KARNA, K.T_VAGG], 1350.0, [1350.0] * 4, sz=5.6)
-        zs = [0.0, K.SKIFT, 2 * K.SKIFT, K.H_GJUT1, H, H + H_MB]
+        zs = [0.0, K.SKIFT, 2 * K.SKIFT, K.H_SKIFT3, H, H + H_MB]
         kedja(v, zs, 790.0, [K.T_VAGG + 13] * 5 + [790.0], sz=5.8, ax="y")
-        v.text((K.T_VAGG + 13 + 790.0) / 2, K.H_GJUT1 - 25, "gjutfog", a="ct", sz=5.6)
         kedja(v, [-HB - K.T_FOT, -HB, -K.H_PLATTA, 0.0], 790.0, [900.0] * 4, sz=5.6, ax="y")
         kedja(v, [0.0, K.L_BEN, K.B_KANT, K.B_L], -HB - K.T_FOT - 3.5 * s, [-HB - K.T_FOT] * 4, sz=5.6, bg=True)
     lst = [(f"vinkeljärn Ø{K.POS14['d']} s{K.POS14['s']}, {K.POS14['ben']:.0f} + {K.POS14['in_']:.0f} "
@@ -1107,9 +1106,9 @@ def sektion_b():
     with v.lager("matt"):
         kedja(v, [-bb, bb], -HB - K.T_FOT - 3.5 * s, [-HB - K.T_FOT] * 2, sz=5.6, bg=True)
         kedja(v, [-K.T_VAGG / 2, K.T_VAGG / 2], 1750.0, [1750.0] * 2, sz=5.6, bg=True)
-    lst = [("mellanbjälklag (R-06), gjuts med väggens översta skift", (250, H + 75), None),
+    lst = [("mellanbjälklag (R-06), gjuts på väggen", (250, H + 75), None),
            (f"Ø{K.ARM_INRE[0]} s{K.ARM_INRE[1]} i mitten, upp under överkantsnätet", (12, 1950), POS["lod"]),
-           ("gjutfog 1\u00a0800", (40, K.H_GJUT1), None),
+           ("väggen gjuts i full höjd före bjälklaget", (40, 1820), None),
            ("2 Ø10 per skift, ett vid var yta", (45, K.Z_HOR[3]), POS["hor"]),
            ("Kub 350-150", (0, 1300), None),
            (f"startjärn Ø10 s300 i kärnans mitt, fot längs balken (R-04 pos {POS05['start_inne']})", (0, 600), None),

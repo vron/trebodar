@@ -96,6 +96,6 @@ Byggherren samordnar entreprenörerna och leverantörerna. Kontrollansvarig föl
 // - Kedjan till mellanbjälklaget har ingen marginal: två veckors försening flyttar gjutningen av bjälklaget till mitten
 //   av november. Parallellgångar om tid måste tas igen, tillsammans cirka två veckor: formen kan resas medan väggarna
 //   härdar, återfyllningen behöver bara den nedgrävda delen klar och elarbetet i etapp 8 kan börja där formen ligger.
-// - Återfyllning först vid 21 MPa (K-06); ingen gjutning under −5 °C, i november kan vinterbetong och isolermattor
+// - Återfyllning först vid K-06:s hållfasthet (17 MPa); ingen gjutning under −5 °C, i november kan vinterbetong och isolermattor
 //   behövas. Bygget fortsätter utan vinteruppehåll: underlagspappen skyddar taket tills plåten ligger (U-03); plåten och
 //   fasadstenen avstäms mot temperaturen. Uppehåll ([[uppehall]] i indata) ingår i tiderna.

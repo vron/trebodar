@@ -138,10 +138,10 @@ D["horn"] = dict(F=f(h["F"], 0), av=mm(h["av"]), ax=mm(h["ax"]), ay=mm(h["ay"]),
 # toppens moment av linjelasterna över väggarna: konsol i plattan till kärnans yta
 qo = max(v["dim"]["q_ovan"] for v in fyllda)
 D["kant"] = dict(q=f(qo), M=f(qo * (ind["e_topp"] - I.T_KARNA / 2000), 2), MRd=f(VG.MRd(VG.As(8, 150), 150 - 25 - 12, 25)))
-# fogen vid 1 800 i färdigt läge
-V18 = max(v["dim"]["V18"] for v in fyllda)
-fog18 = VG.fog(V18, 0.0, VG.As(*arm), 0.7 * 0.3 * I.FCK_V ** (2 / 3) / 1.5, I.FCK_V / 1.5)
-D["fog"] = dict(V18=f(V18), utn18=pr(fog18["utn"]), vr18=f(fog18["vr"], 2),
+# fogen mot bjälklaget i färdigt läge (väggarna gjuts i full höjd, H_GJUT1 = H_VAGG)
+Vfog = max(v["dim"]["Vfog"] for v in fyllda)
+fogt = VG.fog(Vfog, 0.0, VG.As(*arm), 0.7 * 0.3 * I.FCK_V ** (2 / 3) / 1.5, I.FCK_V / 1.5)
+D["fog"] = dict(Vtopp=f(Vfog), utntopp=pr(fogt["utn"]), vrtopp=f(fogt["vr"], 2),
                 utnb=pr(max(v["dim"]["fog_botten"]["utn"] for v in fyllda)),
                 vrb=f(min(v["dim"]["fog_botten"]["vr"] for v in fyllda), 2))
 
@@ -293,10 +293,6 @@ poly = M.kallare()
 FG.rita_kallare(os.path.join(HERE, "fig_kallare.svg"), R, poly)
 _, kant, inre, _ = M.balkar(p3["plint"])
 FG.rita_bottenplatta(os.path.join(HERE, "fig_bottenplatta.svg"), R, poly, kant, inre, p3["plint"])
-_pk = D["platta"][I.UTF]
-FG.rita_detalj(os.path.join(HERE, "fig_detalj.svg"), tuple(arm), balk=(_pk["kant"]["uk_txt"], _pk["kant"]["ok_txt"]))
-FG.rita_lokala(os.path.join(HERE, "fig_lokala.svg"), plint=(min(p3["plint"]), max(p3["plint"])),
-               balk=(_pk["inre"]["uk_txt"], _pk["inre"]["ok_txt"]))
 # jordtryck och moment för en vägg med 2,0 m fyllning (V2: störst moment med lasterna över väggen)
 v2 = next(v for v in R["vaggar"] if v["namn"] == vmax["namn"])
 hf = v2["dim"]["hf"]

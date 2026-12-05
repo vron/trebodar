@@ -36,9 +36,11 @@
 
 = Inledning
 
-Handlingen redovisar mellanbjälklaget mellan källaren och plan 1: en platsgjuten betongplatta, 150 mm, som vilar på källarväggarnas betongkärna (Sundolitt Kub 350-150) och på stålrör VKR 80×80×4. Den del av vänstra huskroppen som saknar källare ligger på mark. Plattan bär sin egentyngd, golv, nyttig last och alla laster från trästommen på plan 1: stolparna under nock- och dalbalkar och takstolar (K-01, K-03), ytterväggarna med taket samt trappan. Kontrollerna avser böjning, genomstansning, tvärkraft, nedböjning, sprickbredd och rörens bärförmåga. Reaktionerna på väggarna och rören är underlag för grund och källarväggar (K-06).
-
-Laster, regler och förutsättningar enligt F-01.
+Handlingen redovisar mellanbjälklaget mellan källaren och plan 1: en platsgjuten betongplatta, 150 mm, som vilar på källarväggarnas betongkärna och på stålrör VKR 80×80×4. Den sydvästra delen av södra huskroppen saknar källare och ligger på mark. Plattan bär sin egentyngd, golv, nyttig last och laster från trästommen på plan 1. Kontrollerna avser böjning, genomstansning, tvärkraft, nedböjning, sprickbredd och rörens bärförmåga.
+// Väggarna är Sundolitt Kub 350-150. Lasterna från trästommen: stolparna under nock- och dalbalkar och takstolar
+// (K-01, K-03), ytterväggarna med taket och trappan. Reaktionerna på väggarna och rören är underlag för K-06. Laster,
+// regler och förutsättningar enligt F-01. Väderstrecken efter den verkliga nordriktningen, som i F-01: vänster huskropp
+// i figur 1 är den södra, höger den norra.
 
 *Resultat.* Plattan och rören klarar alla kontroller med armering enligt avsnitt 4. Största utnyttjande:
 
@@ -65,11 +67,18 @@ Laster, regler och förutsättningar enligt F-01.
 
 = Husets geometri
 
-Trapphålet är 2 070 × 828 mm. Källarväggarna är Sundolitt Kub 350-150: cellplast 100 + betongkärna 150 + cellplast 100. Plattan gjuts samtidigt med ytterväggarnas översta skift och vilar på hela kärnan. Den går ut till 30 mm från väggens ytterliv, alltså 70 mm ut över den yttre cellplasten, och där utanför ligger 30 mm kantisolering. Där vänstra huskroppen saknar källare ligger plattan på 350 mm cellplast i L-element 500 med ytterkanten i väggens ytterliv (AR-02, K-06). Vid de fria kanterna är L-elementens rygg urtagen i plattans tjocklek utom de yttersta 30 mm, som kantisoleringen, så att betongen går fram till plattans kant och ytterväggarnas syll står på betongen som i resten av huset. Modellen räknar plattan ut till kanten med väggarnas laster på den. Också innerväggarnas översta skift gjuts med plattan. Plattan räknas fritt upplagd på alla väggar; K-06 visar att innerväggarnas inspänning ändrar plattans moment och rörlasterna obetydligt. Upplagslinjen ligger i kärnans mitt, 75 mm från kärnans insida (5.3.2.2). Rören är 2,1 m långa från bottenplattan till mellanbjälklagets underkant. #for d in D.dubbel [Vid #d, i trapphålets hörn, står två rör tätt intill varandra (avsnitt 4). ]Fria kanter finns vid trapphålet och vid öppningarna i källarens ytterväggar. Vid öppningarna slutar betongkärnan 100 mm innanför smygen, som är isolerad med cellplast, och upplagslinjerna och de fria kanterna följer kärnan.
+Källarväggarna är Sundolitt Kub 350-150. Plattan går ut till 30 mm från väggens ytterliv, alltså 70 mm ut över den yttre cellplasten. Där södra huskroppen saknar källare ligger plattan på 350 mm cellplast i L-element 500 med ytterkanten i väggens ytterliv. Modellen räknar plattan ut till kanten med väggarnas laster på den. Plattan räknas fritt upplagd på alla väggar; K-06 visar att innerväggarnas inspänning ändrar plattans moment och rörlasterna obetydligt. Rören är 2,1 m långa från bottenplattan till mellanbjälklagets underkant.
+// Trapphålet 2 070 × 828 mm. Kub 350-150: cellplast 100 + betongkärna 150 + cellplast 100. Plattan gjuts sedan
+// väggarna gjutits i full höjd och vilar på hela kärnan (K-06); utanför plattans kant 30 mm kantisolering. Plattan på
+// mark: AR-02, K-06; vid de fria kanterna är L-elementens rygg urtagen i plattans tjocklek utom de yttersta 30 mm
+// (kantisoleringen), så att betongen går fram till kanten och ytterväggarnas syll står på betongen som i resten av huset.
+// Upplagslinjen i kärnans mitt, 75 mm från kärnans insida (5.3.2.2). Vid P7, i trapphålets hörn, står två rör tätt intill
+// varandra (D.dubbel, avsnitt 4). Fria kanter vid trapphålet och vid öppningarna i ytterväggarna; vid öppningarna slutar
+// kärnan 100 mm innanför smygen (isolerad med cellplast), och upplagslinjerna och de fria kanterna följer kärnan.
 
 #figure(
   image("../fig_geometri.svg", width: 90%),
-  caption: [Mellanbjälklaget i plan med källarväggarna V1–V21 och rören P1–P19, mm. Måtten avser plattan, origo i plattans nedre vänstra hörn.],
+  caption: [Mellanbjälklaget i plan, mm. Måtten avser plattan.],
 )
 
 = Laster
@@ -90,37 +99,38 @@ Lätta mellanväggar räknas som nyttig last i brottgränstillstånd, som 6.3.1.
 
 == Laster från trästommen
 
-Stolparna under nock- och dalbalkarna och takstolarna redovisas i K-03 och balkarna i K-01. Stolparnas laster och lägen är desamma som där (punktlasttabellen, kolumnen Ursprung):
+Stolparna under nock- och dalbalkarna och takstolarna redovisas i K-03 och balkarna i K-01.
+// Stolparnas laster och lägen är desamma som där (punktlasttabellen, kolumnen Ursprung).
 
-- *Stolpe under en balk:* balkens stödreaktion enligt K-01. $R_d$ är K-01:s största dimensionerande reaktion (6.10b). Den delas upp i $G_k$ och $S_k$ i samma förhållande som balkens last i K-01 (nockbalk #D.enh.k01_nock.at(0) + #D.enh.k01_nock.at(1) kN/m, dalbalk #D.enh.k01_dal.at(0) + #D.enh.k01_dal.at(1) kN/m). Det ger rätt $R_d$ med snö som huvudlast och ligger på säker sida för övriga kombinationer.
-- *Takstolens fot:* halva lasten i takstolens topp (balkens stödreaktion) och takstolens egen takremsa, (#D.enh.cc/2 + #D.enh.utspr) m × (nock–takfot + #D.enh.utspr) m, med takstolens egentyngd #D.enh.takstol kN. Gavlarnas takstolar står på hörnstolparna LA1–LA10, utom i mittre huskroppens övre gavel, där takstolen står på dalbalkarnas ändar (LD2_4 och LD4_2). Mittakstolen står på LD2_2 och LD4_1.
-- *Vindlyft* $W_d$ är K-01:s minsta reaktion, $1,0 G + gamma_d 1,5 W$. Också dalbalkarna lyfter: vid vind längs nockarna är det sug över hela taket, även i dalarna (SS-EN 1991-1-4 7.2.7 och tabell 7.4b), och med invändigt övertryck är suget större än takets egentyngd.
+- *Stolpe under en balk:* K-01:s största dimensionerande stödreaktion $R_d$ (6.10b), uppdelad i $G_k$ och $S_k$ som balkens last i K-01 (nockbalk #D.enh.k01_nock.at(0) + #D.enh.k01_nock.at(1) kN/m, dalbalk #D.enh.k01_dal.at(0) + #D.enh.k01_dal.at(1) kN/m). Det ger rätt $R_d$ med snö som huvudlast och är på säker sida i övriga kombinationer.
+- *Takstolens fot:* halva balkens stödreaktion i toppen, takstolens takremsa, (#D.enh.cc/2 + #D.enh.utspr) m × (nock–takfot + #D.enh.utspr) m, och takstolens egentyngd #D.enh.takstol kN. Gavlarnas takstolar står på hörnstolparna LA1–LA10, utom vid gaveln 2SV, där takstolen står på dalbalkarnas ändar LD2_4 och LD4_2. Mittakstolen står på LD2_2 och LD4_1.
+- *Vindlyft* $W_d$: K-01:s minsta reaktion, $1,0 G + gamma_d 1,5 W$. Också dalbalkarna lyfter: med vind längs nockarna suger det över hela taket, även i dalarna (SS-EN 1991-1-4 7.2.7, tabell 7.4b), och med invändigt övertryck mer än takets egentyngd.
 - *Stolparnas yta:* minst 2 st 45×95. Stolpe B (LD4_1) är #D.stB_yta GL30h (K-03) och står direkt på plattan.
 
 Övriga laster från plan 1:
 
-- *Dalbalk 2* vilar på en bärande vägg (qD2) med en fickdörr mot trappan. Balken spänner över dörren och dess ficka mellan karmstolparna: LD2_2 intill trapphålets södra långsida och LD2_1 vid fickans norra ände (upplagsyta 95 × 90 mm). LD2_3 är väggens ände.
-- *Ytterväggarna* (qY1–qY12): egentyngd #D.enh.g_vagg kN/m² väggyta, höjd #D.enh.h_vagg m till takfot och gavelspetsen upp till taket. Takfotsväggarna bär taket till halva takbalkens horisontella längd plus takutsprånget #D.enh.utspr m: #D.enh.t_sida m i vänstra och högra huskroppen, #D.enh.t_mitt m i mittre.
-- *Trappan* (trä, brant, i trapphålet) står på källarens golv vid hålets västra kortsida och hänger med halva sin vikt på den östra kortsidan, vid väggen 2B (qT): #D.enh.tr_l m horisontell längd, #D.enh.tr_b m bredd, egentyngd #D.enh.tr_g kN/m² och nyttig last #D.enh.tr_q kN/m² i plan.
-- *Kaminen* med sin murade skorsten (insatsen, lättbetong, kalciumsilikat, puts och den del av den isolerade skorstenen som bärs nedifrån) står i allrummets hörn mellan väggarna 2C och 2B, från golvet till innertaket: #D.qK.G kN permanent, längs skorstenens mittlinje (qK).
+- *Dalbalk 2* vilar på en bärande vägg (qD2) med en fickdörr mot trappan. Balken spänner över dörren och fickan mellan karmstolparna LD2_2, intill trapphålet, och LD2_1 (upplagsyta 95 × 90 mm). LD2_3 är väggens ände.
+- *Ytterväggarna* (qY1–qY12): #D.enh.g_vagg kN/m² väggyta, #D.enh.h_vagg m upp till takfoten och gavelspetsen upp till taket. Takfotsväggarna bär taket till halva takbalkens horisontella längd plus takutsprånget #D.enh.utspr m: #D.enh.t_sida m i södra och norra huskroppen och #D.enh.t_mitt m i mittre.
+- *Trappan* (qT) står på källarens golv vid trapphålets ena kortsida och hänger med halva sin vikt i den andra, vid väggen 2B: #D.enh.tr_l × #D.enh.tr_b m i plan, egentyngd #D.enh.tr_g kN/m² och nyttig last #D.enh.tr_q kN/m².
+- *Kaminen* (qK) med sin murade skorsten står i allrummets hörn mellan väggarna 2C och 2B: #D.qK.G kN permanent, längs skorstenens mittlinje.
+// Kaminen: insatsen, lättbetong, kalciumsilikat, puts och den del av den isolerade skorstenen som bärs nedifrån, från
+// golvet till innertaket. Trappan är en brant trätrappa i trapphålet.
 
-Ytterväggarnas stomme har sitt centrum #D.enh.vagg_in mm innanför plattans kant, över källarväggens yttre cellplast och 52,5 mm utanför betongkärnan. Plattan gjuts samtidigt med kärnan och kragar ut 70 mm över cellplasten. Lasten går därför med en tryckstrimla direkt in i kärnan, eftersom avståndet till kärnan är mindre än halva plattans tjocklek. I modellen läggs lasterna över en källarvägg på upplagslinjen i kärnans mitt, där de inte böjer plattan men ingår i väggens reaktion (avsnitt 6.1). Lastöverföringen och konsolmomentet kontrolleras i K-06, också för den största lasten över en vägg, LD4_2 (44 kN dimensionerande) i hörnet V2/V20. Över källarens öppningar (fria kanter) och på marken verkar lasterna på plattan.
-
-#tab(
-  columns: (1fr, auto, 1fr),
-  align: (left, right, left),
-  table.header([Last], [Värde], [Referens]),
-  [Takets egentyngd per m² takyta], [#D.enh.g_tak kN/m²], [F-01 (60,8 kg/m²)],
-  [d:o per m² horisontell yta, takvinkel #D.enh.vinkel°], [#D.enh.g_tak_h kN/m²], [],
-  [Snö, formfaktor 1,0 (på säker sida mot 0,8)], [#D.enh.s kN/m²], [F-01, K-01],
-  [Ytterväggens egentyngd per m² väggyta], [#D.enh.g_vagg kN/m²], [antaget, på säker sida],
-  [Takutsprång vid takfot och gavel], [#D.enh.utspr m], [],
-)
+I modellen läggs lasterna över en källarvägg på upplagslinjen i kärnans mitt, där de inte böjer plattan men ingår i väggens reaktion. Över källarens öppningar (fria kanter) och på marken verkar lasterna på plattan.
+// Ytterväggarnas stomme har sitt centrum D.enh.vagg_in mm innanför plattans kant, över källarväggens yttre cellplast och
+// 52,5 mm utanför kärnan. Plattan kragar ut 70 mm över cellplasten, så lasten går med en tryckstrimla direkt in i kärnan
+// (avståndet till kärnan är mindre än halva plattans tjocklek); lastöverföringen och konsolmomentet kontrolleras i K-06,
+// också för LD4_2 (44 kN dimensionerande) i hörnet V2/V20. Enhetslaster: taket D.enh.g_tak kN/m² takyta (F-01,
+// 60,8 kg/m²), D.enh.g_tak_h kN/m² horisontell yta vid takvinkeln D.enh.vinkel°; snö D.enh.s kN/m² med formfaktor 1,0
+// (på säker sida mot 0,8; F-01, K-01); ytterväggen D.enh.g_vagg kN/m² väggyta (antaget, på säker sida); takutsprånget
+// D.enh.utspr m vid takfot och gavel.
 
 #figure(placement: auto,
   image("../fig_laster.svg", width: 92%),
-  caption: [Laster från plan 1. Punktlasterna heter efter balken de kommer från (LN1_1 = nockbalk 1, första stolpen räknat från balkens början vid lägst y), LA1–LA10 är hörnstolpar. Linjelaster: ytterväggar qY1–qY12, dalbalk 2 via vägg qD2, trappan qT, kaminen qK.],
+  caption: [Laster från plan 1.],
 )
+// Punktlasterna heter efter balken de kommer från (LN1_1 = nockbalk 1, första stolpen från balkens början vid lägst y),
+// LA1–LA10 är hörnstolpar. Linjelaster: ytterväggar qY1–qY12, dalbalk 2 via vägg qD2, trappan qT, kaminen qK.
 
 #text(size: 9pt)[*Punktlaster.* Karakteristiska värden $G_k$ och $S_k$, dimensionerande $R_d = 0,91 (1,2 G_k + 1,5 S_k)$ och vindlyft $W_d$ (kN). Lägen i mm.]
 #liten(
@@ -140,7 +150,7 @@ Ytterväggarnas stomme har sitt centrum #D.enh.vagg_in mm innanför plattans kan
   [qT], [trappan, hålets östra kortsida], [x = #D.qT.x], [#D.qT.gk], [$q_k$ #D.qT.qk], [], [], [plattan],
   [qK], [kaminen och dess murade skorsten], [x = #D.qK.x, y #D.qK.y], [#D.qK.gk], [], [#D.qK.G], [], [plattan],
 )
-Vindlyft på dalbalk 2:s vägg: #D.qD2.wd kN/m längs qD2 (K-01: #D.enh.k01_lyft kN för hela väggen). Totalt från plan 1: $G_k$ = #D.tot.ovanG kN och $S_k$ = #D.tot.ovanS kN. Snölasten är större än snö på hela taket, #D.snotak kN, eftersom K-01 räknar med att snön samlas i dalarna och med 2,5 m lastbredd för nockbalkarna (på säker sida).
+Vindlyft på dalbalk 2:s vägg: #D.qD2.wd kN/m längs qD2. Totalt från plan 1: $G_k$ = #D.tot.ovanG kN och $S_k$ = #D.tot.ovanS kN. Snölasten är större än snö på hela taket, #D.snotak kN, eftersom K-01 räknar med att snön samlas i dalarna och med 2,5 m lastbredd för nockbalkarna (på säker sida).
 
 == Lastkombinationer
 
@@ -149,7 +159,7 @@ Brottgränstillstånd enligt EKS:
 - 6.10b: $0,91 dot 1,2 G + 0,91 dot 1,5 Q + 0,91 dot 1,5 dot 0,6 S$
 - 6.10b: $0,91 dot 1,2 G + 0,91 dot 1,5 dot 0,7 Q + 0,91 dot 1,5 S$
 
-$Q$ omfattar nyttig last, lätta väggar och trappans nyttiga last. Den läggs på hela plattan, i schackmönster och i rader (25 fält om cirka 2,8 × 3,2 m), och snön ligger på alla huskroppar, på en eller två av dem eller inte alls (ojämn snö mellan huskropparna; dalbalkarnas snö delas lika mellan de två huskroppar de bär från). K-01:s reaktioner ger redan största snö på varje balk, med snöficka i dalarna. Vid vindlyft gäller $1,0 G_"platta" + W_d$, där $G_"platta"$ är plattans egentyngd och golvet. Bruksgränstillstånd: kvasipermanent $G + 0,7 + 0,3 Q + 0,1 S$ och karakteristisk $G + 0,7 + Q + S$ (EKS tabell B-1: $psi_2$ = 0,3 för nyttig last och 0,1 för snö).
+$Q$ omfattar nyttig last, lätta väggar och trappans nyttiga last. Den läggs på hela plattan, i schackmönster och i rader (25 fält om cirka 2,8 × 3,2 m), och snön ligger på alla huskroppar, på en eller två av dem eller inte alls. K-01:s reaktioner ger redan största snö på varje balk, med snöficka i dalarna. Vid vindlyft gäller $1,0 G_"platta" + W_d$, där $G_"platta"$ är plattans egentyngd och golvet. Bruksgränstillstånd: kvasipermanent $G + 0,7 + 0,3 Q + 0,1 S$ och karakteristisk $G + 0,7 + Q + S$ (EKS tabell B-1: $psi_2$ = 0,3 för nyttig last och 0,1 för snö).
 
 = Plattans utformning
 
@@ -171,10 +181,12 @@ $Q$ omfattar nyttig last, lätta väggar och trappans nyttiga last. Den läggs p
 
 == Lokala förstärkningar
 
-Utöver näten läggs (lägen på R-06.2 och R-06.3):
-- *vid varje rör* minst två underkantsjärn i vardera riktningen över röret (9.4.1(3)); där nätet inte gör det läggs 2 Ø10, L = 1,2 m;
-- *tilläggsjärn i överkant* i zonerna #D.zon_namn.first()–#D.zon_namn.last(), i nätets lager i båda riktningarna, där nätet inte räcker för böjning eller genomstansning, och vid P7, P14 och P17 oavsett beräkningen (tabellen);
+Utöver näten läggs (lägena visas på R-06.2 och R-06.3):
+- *vid varje rör* 2 + 2 Ø10, L = 1,2 m, i underkant över röret;
+- *tilläggsjärn i överkant* i zonerna #D.zon_namn.first()–#D.zon_namn.last(), i nätets lager i båda riktningarna, där nätet inte räcker för böjning eller genomstansning, och vid P7, P14 och P17;
 - *diagonaljärn* 2 Ø10, L = 1,2 m, i överkant vid plattans inåtgående hörn och trapphålets hörn.
+// Järnen över röret: minst två underkantsjärn i vardera riktningen ska passera över varje rör (9.4.1(3)); R-06 pos 3
+// lägger dem vid alla rör, också där nätet skulle räcka. Tilläggsjärnen vid P7, P14 och P17 läggs oavsett beräkningen.
 
 #tab(
   columns: (auto, auto, auto, auto, auto, auto, auto, 1fr),
@@ -186,7 +198,7 @@ Moment i kNm/m; $M_"Rd"$ med nät och tilläggsjärn. Zonerna omfattar området 
 
 = Beräkningsmetod
 
-Plattan räknas linjärelastiskt med finita element (plattelement, cirka 35 000 element, förfinat vid rör, stolpar, väggändar och hörn) med geometrin i figur 1. Källarväggarna är upplag längs upplagslinjer i betongkärnans mitt, rören fjädrar med rörets axialstyvhet, och plattan på mark ligger på en bädd (cellplasten). Tre stödvarianter räknas: verklig rörstyvhet, som ger störst moment, styva rör, och styva rör med väggarna som fjädrar med kärnans långtidsstyvhet. Alla resultat är det ogynnsammaste av de tre. Metodens detaljer står i beräkningsfilerna.
+Plattan räknas linjärelastiskt med finita element (plattelement, cirka 35 000 element, förfinat vid rör, stolpar, väggändar och hörn) med geometrin i figur 1. Källarväggarna är upplag längs upplagslinjer i betongkärnans mitt, rören fjädrar med rörets axialstyvhet, och plattan på mark ligger på en bädd (cellplasten). Tre stödvarianter räknas: verklig rörstyvhet, som ger störst moment, styva rör, och styva rör med väggarna som fjädrar med kärnans långtidsstyvhet. Alla resultat är det ogynnsammaste av de tre.
 
 Kontrollerna enligt SS-EN 1992-1-1:
 - *Böjning* (6.1) med dimensionerande moment enligt Wood–Armer, utjämnade över #D.mat.band mm. Stödmomenten i överkant multipliceras med #D.mat.konv (nätets inverkan vid väggändarna), och tilläggsjärnen dimensioneras för #D.mat.zonf × FE-värdet. Varje riktning räknas med det inre armeringslagrets höjd.
@@ -198,7 +210,9 @@ Kontrollerna enligt SS-EN 1992-1-1:
 
 Varje rör och stolpe ska ha minst 5 % marginal och klara sig om överkantsarmeringen ligger #D.mat.sank mm för lågt. Samma krav gäller böjning i överkant.
 
-*Kontroll av modellen.* FE-programmet ger samma resultat som kända lösningar (fritt upplagd platta, platta på pelarnät och strimla med sprickbildning), och summan av reaktionerna är lika med lasten (G #D.jv.G kN, S #D.jv.S kN). Nätets förfining, stödens styvhet och lastvägen in i väggarnas kärna är prövade i beräkningsfilerna (validering).
+// Kontroll av modellen (validering/): FE-programmet ger samma resultat som kända lösningar (fritt upplagd platta,
+// platta på pelarnät, strimla med sprickbildning), och summan av reaktionerna är lika med lasten (D.jv.G, D.jv.S kN).
+// Nätets förfining, stödens styvhet och lastvägen in i kärnan är prövade i beräkningsfilerna.
 
 = Resultat
 
@@ -223,11 +237,18 @@ Topp: största moment utan utjämning, direkt under en stolpe. Det är en lokal 
   table.header([Rör], [$V_"Ed"$], [Stolpe inom 4$d$], [Netto (info)], [Tillägg ök], [$u_1$ (mm)], [$beta$], [$v_"Ed"$ ($beta$)], [$v_"Ed"$ (FE)], [$v_"Rd,c"$], [Utn.], [−#D.mat.sank mm], [Rörkant], [6.7]),
   ..D.pel.map(r => ([#r.namn], [#r.VEd], [#r.stolpar], [#r.Vnet], [#r.tillagg], [#r.u1], [#r.beta], [#r.vf], [#r.vfe], [#r.vRd], [#r.utn], [#r.lag], [#r.utn0], [#r.lokal])).flatten(),
 )
-#text(size: 8pt)[¹ Trapphålet inom 6$d$, $u_1$ reducerad. $rho_l$ ur överkantsarmeringen. −#D.mat.sank mm: utnyttjande om överkantsarmeringen ligger #D.mat.sank mm för lågt. 6.7: lokalt tryck under topplåten (80×80#for d in D.dubbel [, #d 160×80]), $F_"Rdu" = A_"c0" f_"cd" sqrt(A_"c1" slash A_"c0")$ med spridning till högst plattans tjocklek och trapphålet.]
+#text(size: 8pt)[¹ Trapphålet inom 6$d$, $u_1$ reducerad.]
+// rho_l ur överkantsarmeringen. −D.mat.sank mm: utnyttjande om överkantsarmeringen ligger så mycket för lågt. 6.7: lokalt
+// tryck under topplåten (80×80, P7 160×80), F_Rdu = A_c0 f_cd sqrt(A_c1/A_c0) med spridning till högst plattans tjocklek
+// och trapphålet.
 
-Kontrollen använder hela rörlasten $V_"Ed"$. Nettokraften (info) visar att det mesta av en stolplast ovanpå ett rör går direkt ned i röret. FE-fördelningen är mest ojämn vid #D.fe_beta.namn: största tvärkraft längs snittet är #D.fe_beta.kvot gånger medelvärdet $V_"Ed" slash (u_1 d)$. FE-värdet styr vid #D.fe_beta.styr. #for d in D.dubbel [#d står i trapphålets hörn, där kontrollsnittet blir kort. Med ett rör räcker inte bärförmågan där, men två rör tätt intill varandra ger lastytan 160 × 80 mm, och de klarar kontrollen med samma rör och topplåtar som övriga. ]Tilläggsjärn i överkant vid rören: #D.pel_tillagg.join(", "). Topplåten måste vara minst #D.lokal.t mm tjock (brottlinjeteori, $f_y$ = 235 MPa); 8 mm väljs.
+Kontrollen räknar med hela rörlasten och med den ojämnaste fördelningen längs kontrollsnittet, med $beta$ eller ur FE. #for d in D.dubbel [Vid #d, i trapphålets hörn, står två rör intill varandra, så att lastytan blir 160 × 80 mm. ]Tilläggsjärn i överkant vid rören: #D.pel_tillagg.join(", "). Topplåten är 8 mm (minst #D.lokal.t mm).
+// Nettokraften (info) visar att det mesta av en stolplast ovanpå ett rör går direkt ned i röret. FE-fördelningen är mest
+// ojämn vid D.fe_beta.namn: största tvärkraft längs snittet D.fe_beta.kvot gånger medelvärdet V_Ed/(u1 d); FE styr vid
+// D.fe_beta.styr. Vid P7 är kontrollsnittet kort; ett rör räcker inte, två rör med samma topplåtar gör det. Topplåtens
+// tjocklek med brottlinjeteori, f_y = 235 MPa.
 
-*Stolpar på plattan* ($R_d$ i kN, spänningar i MPa), med hela lasten på eget kontrollsnitt och överkantsarmeringen:
+*Stolpar på plattan* ($R_d$ i kN, spänningar i MPa):
 #tab(
   columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: (left, right, right, right, right, right, right, right, right, left, left),
@@ -264,20 +285,22 @@ $L$ är det kortaste avståndet mellan stöd genom punkten i x- eller y-led. Tab
   table.header([Läge], [$M_"qp"$ (kNm/m)], [$sigma_s$ (MPa)], [$w_k$ (mm)]),
   ..D.spr.map(r => ([#r.lage], [#r.M], [#r.s], [#r.wk])).flatten(),
 )
-Minimiarmering (9.3.1.1): underkant #D.min.uk mm²/m (finns #D.min.uk_har), överkant #D.min.ok mm²/m (finns #D.min.ok_har). Största avstånd 2$h$ = 300 mm uppfyllt med s150.
+// Minimiarmering (9.3.1.1): underkant D.min.uk mm²/m (finns D.min.uk_har), överkant D.min.ok (finns D.min.ok_har);
+// största avstånd 2h = 300 mm uppfyllt med s150.
 
 *Rör.* VKR 80×80×4 S235 är kallformade (knäckkurva c), ledade i båda ändar och har knäcklängden 2 100 mm. Det ger $overline(lambda)$ = #D.ror.lam, $chi$ = #D.ror.chi och $N_"b,Rd"$ = #D.ror.NbRd kN (SS-EN 1993-1-1 6.3.1). Största rörlast #D.max_VEd kN (#D.max_pel) ger #D.max_knack.
 
-*Vindlyft.* #if D.lyft.utan == "" [Inget rör får drag: med styva rör får #D.lyft.namn minst, #D.lyft.Rmin kN tryck. Största moment i överkant är #D.lyft.mox kNm/m, #D.lyft.utn av nätets bärförmåga.] else [Med styva rör får #D.lyft.namn #D.lyft.Rmin kN, alltså drag. Utan #D.lyft.utan lyfter plattan #D.lyft.w mm vid röret. Största moment är då #D.lyft.ok_u kNm/m i överkant och #D.lyft.uk_u kNm/m i underkant, högst #D.lyft.utn av nätets bärförmåga.] Stolparna förankras i topp och fot för sin lyftkraft (K-03).
+*Vindlyft.* #if D.lyft.utan == "" [Inget rör får drag: med styva rör får #D.lyft.namn minst, #D.lyft.Rmin kN tryck. Största moment i överkant är #D.lyft.mox kNm/m, #D.lyft.utn av nätets bärförmåga.] else [Med styva rör får #D.lyft.namn #D.lyft.Rmin kN, alltså drag. Utan #D.lyft.utan lyfter plattan #D.lyft.w mm vid röret. Största moment är då #D.lyft.ok_u kNm/m i överkant och #D.lyft.uk_u kNm/m i underkant, högst #D.lyft.utn av nätets bärförmåga.] Stolparna förankras i topp och fot för sin lyftkraft.
 
-*Reaktioner på källarväggarna* (underlag för K-06). Karakteristiska summor i kN, med det som står direkt på väggen från plan 1 inräknat. Största dimensionerande last över 1 m (eller hela väggen om den är kortare) är omhyllande för kombinationerna med full nyttig last.
+*Reaktioner på källarväggarna.* Karakteristiska summor i kN, med det som står direkt på väggen från plan 1 inräknat. Största dimensionerande last över 1 m (eller hela väggen om den är kortare) är omhyllande för kombinationerna med full nyttig last.
 #liten(
   columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: (left, right, left, right, right, right, right, right, right),
   table.header([Vägg], [$L$ (m)], [Typ], [$G_k$], [$Q_k$], [$S_k$], [varav plan 1, $G_k$ / $S_k$], [$G_k slash L$ (kN/m)], [max $q_d$ (kN/m)]),
   ..D.vr.map(r => ([#r.namn], [#r.L], [#r.typ], [#r.Gk], [#r.Qk], [#r.Sk], [#r.oG / #r.oS], [#r.gm], [#r.qd])).flatten(),
 )
-De korta väggbitarna V4, V6 och V8 bär last från stora delar av plattan och från LD2_3. Rörens reaktioner finns i tabellen för genomstansning. Väggarnas egentyngd och jordtryck ingår inte här.
+De korta väggbitarna V4, V6 och V8 bär last från stora delar av plattan och från LD2_3.
+// Rörens reaktioner står i tabellen för genomstansning; väggarnas egentyngd och jordtryck ingår inte här (K-06).
 
 == Handberäkning
 
@@ -292,7 +315,9 @@ Rörlasterna kontrolleras med belastningsytor: varje punkt på plattan bärs av 
   [Stödmoment vid inre rör], [50 % av stödmomentet inom 0,25 $L$ (9.4.1(2)): $1,3 q_d L^2 slash 8$], [#D.hand.Ms kNm/m], [#D.hand.FEs kNm/m],
   [Nedböjning, helt sprucken], [fritt upplagd strimla $5 q_k L^4 slash (384 E I_"II")$, $q_k$ = #D.hand.qk kN/m², $E I_"II"$ = #D.hand.EI2 MNm²/m], [#D.hand.w mm], [#D.hand.wFE mm],
 )
-FE ger större rörlaster än belastningsytorna, eftersom rörlasterna i 6.1 är det största av alla modellerna och styva rör drar till sig last från grannfälten. Det är på säker sida. FE ger mindre fältmoment och nedböjning än den fritt upplagda strimlan, eftersom plattan är kontinuerlig och bär i två riktningar. Stödmomentet över inre rör (#D.hand.inre) varierar med rörens avstånd och stolplasterna. Det största FE-värdet är ungefär dubbelt så stort som regeln, eftersom FE-värdet är utjämnat över bara 250 mm och multiplicerat med 1,2. De högsta värdena ligger vid #D.hand.stod_namn#if D.hand.stod_zon [, som alla ligger i zoner med tilläggsjärn].
+FE ger större rörlaster än belastningsytorna, eftersom rörlasterna i 6.1 är det största av alla modellerna och styva rör drar till sig last från grannfälten. Det är på säker sida. FE ger mindre fältmoment och nedböjning än den fritt upplagda strimlan, eftersom plattan är kontinuerlig och bär i två riktningar. // Stödmomentet över inre rör (D.hand.inre) varierar med rörens avstånd och stolplasterna. Det största FE-värdet är
+// ungefär dubbelt så stort som regeln, eftersom FE-värdet är utjämnat över bara 250 mm och multiplicerat med 1,2. De
+// högsta värdena ligger vid D.hand.stod_namn, i zoner med tilläggsjärn.
 
 = Jämförelse med SINTEF
 
@@ -300,13 +325,15 @@ SINTEF Byggforsk 522.871 tabell 24a anger 150 mm platta för 3,0 m spännvidd i 
 - EC2 7.4.3 ger #D.sintef.w1 mm (#D.sintef.u1 av $L slash 250$ = #D.sintef.lim mm);
 - den försiktiga metoden, helt sprucken med karakteristisk last och $phi$ = 3, ger #D.sintef.w2 mm (#D.sintef.u2).
 
-Den försiktiga metoden återger alltså SINTEF:s gräns. Mellanbjälklaget har största spännvidd cirka 2,6 m, är kontinuerligt över rör och väggar och har mer armering (#D.mat.nat_uk mot Ø8 s200). Det ligger på #D.ned.utn2 med samma metod. Enligt SINTEF räcker alltså 150 mm med god marginal. Tabellerna förutsätter dock jämnt utbredd last, så punktlasterna från plan 1 (genomstansning) och väggändarna (stödmoment) kräver kontrollerna i avsnitt 6.
+Den försiktiga metoden återger alltså SINTEF:s gräns. Mellanbjälklaget har största spännvidd cirka 2,6 m, är kontinuerligt över rör och väggar och har mer armering (#D.mat.nat_uk mot Ø8 s200). Det ligger på #D.ned.utn2 med samma metod. Enligt SINTEF räcker alltså 150 mm med god marginal.
+// Tabellerna förutsätter jämnt utbredd last; punktlasterna (genomstansning) och väggändarna (stödmoment) kräver
+// kontrollerna i avsnitt 6.
 
-= Utförande och sättningar
+= Sättningar
 
-Utförandet anges på R-06: armering, täckskikt och distanser, rörens lägen och topplåtar, formrivning och last under byggtiden.
-
-*Sättningar.* Plattan är känslig för olika sättning mellan rör och väggar. 1 mm större sättning av alla rör än av väggarna ger tillskottsmoment cirka 22 kNm/m i överkant och 24 kNm/m i underkant (långtid, osprucket, utjämnat över 250 mm), lika mycket som momenten av lasterna. K-06 räknar grunden, källarväggarna, rören och mellanbjälklaget i en gemensam modell, så att skillnaden i sättning ingår, och visar att armeringen räcker.
+// Utförandet anges på R-06: armering, täckskikt och distanser, rörens lägen och topplåtar, formrivning och last under
+// byggtiden.
+Plattan är känslig för olika sättning mellan rör och väggar. 1 mm större sättning av alla rör än av väggarna ger tillskottsmoment cirka 22 kNm/m i överkant och 24 kNm/m i underkant (långtid, osprucket, utjämnat över 250 mm), lika mycket som momenten av lasterna. K-06 räknar grunden, källarväggarna, rören och mellanbjälklaget i en gemensam modell, så att skillnaden i sättning ingår, och visar att armeringen räcker.
 
 #pagebreak(weak: true)
 #counter(heading).update(0)

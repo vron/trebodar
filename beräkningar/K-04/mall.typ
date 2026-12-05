@@ -154,7 +154,7 @@ Skivorna räknas som skjuvskivor i balkmodellen: varje regelfack eller fack mell
 // Lim mellan brädorna och ströläkten räknas inte: platslimmade förband har inga dimensioneringsvärden och kan inte
 // kontrolleras, och banden tar lasten ändå.
 
-*Slutsats.* Råsponten är mycket vekare än stålbanden och tar nästan ingenting av vindlasten, som mest #r.raspont.V_max kN i ett takfall. Den ingår i balkmodellen, men stålbanden bestämmer lastfördelningen. Takfallens skjuvstyvhet $G t$ i planet (N/mm), banden (kryssen i fälten, en diagonal verksam, $E A (b h)^2 slash L^3$ per fält) mot råsponten och mot FEMA 356:s värde för enkel rak brädbeklädnad ur prov:
+*Slutsats.* Råsponten är mycket vekare än stålbanden och tar nästan ingenting av vindlasten, som mest #r.raspont.V_max kN i ett takfall. Den ingår i balkmodellen, men stålbanden bestämmer lastfördelningen. Takfallens skjuvstyvhet $G t$ i planet (N/mm): banden (kryssen i fälten, en diagonal verksam, $E A (b h)^2 slash L^3$ per fält utan förskjutning i bandens ändar, som i balkmodellen; med spikarnas förskjutning blir banden vekare) mot råsponten och mot FEMA 356, som anger 0,35 kN/mm för enkel rak brädbeklädnad ur prov (med friktion och spikarnas fasthållning):
 
 #table(
   columns: (auto, auto, auto, auto, auto, auto, auto),

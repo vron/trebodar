@@ -102,7 +102,7 @@ STARTJARN = dict(d=10, s=300, ned=500, upp=1200)       # på utsidan, i kantbalk
 # startjärnets fot längs kantbalken, på byglarna (järnens mitt 41 mm över balkens underkant), så att STARTJARN["ned"]
 # ligger i balken med den lodräta delen
 START_FOT = 10 * math.ceil((STARTJARN["ned"] - (UTFORANDEN[UTF]["h_balk"] - 41)) / 10)
-ARM_INRE = (10, 300)     # innerväggarna, gjutna i ett med bjälklaget: lodräta järn i kärnans mitt, hela höjden upp under
+ARM_INRE = (10, 300)     # innerväggarna, gjutna i full höjd före bjälklaget: lodräta järn i kärnans mitt, upp under
                          # bjälklagets överkantsnät, skarvade med startjärnen
 SKARV = 500.0            # skarvlängd, och vinkeljärn 750 mm åt var håll i hörn (TG 2216)
 VINKEL = dict(ned=650.0, in_=500.0)     # vinkeljärn till bjälklaget: ned i väggen och in under överkantsnätet (R-06)
@@ -111,8 +111,9 @@ OPPNING = dict(n=2, d=12, forankring=600)               # runt öppningar (TG 22
 # fästmassa och armeringsbruk, från 50 mm under mark till mellanbjälklagets överkant.
 G_KUB = 25 * T_KARNA / 1000 + 0.2 * 2 * T_EPS_V / 1000 + 0.11          # kN/m²
 G_STEN = 1.3                                                             # kN/m²
-H_GJUT1 = 1800.0         # första gjutningen: tre hela skift i alla väggar; det översta halva skiftet (300) gjuts med
-                         # bjälklaget, också i innerväggarna
+H_GJUT1 = H_VAGG         # gjutning 2: alla väggar, också innerväggarna, i full höjd till bjälklagets underkant, med
+                         # vinkeljärnen och innerväggarnas lodräta järn uppstickande; bjälklaget gjuts på dem i
+                         # gjutning 3 (granskningen 2026-12-05; tidigare gjöts det översta halva skiftet med bjälklaget)
 
 # ------------------------------------------------------------------ cellplast (EPS-Sverige, WSP 10221233)
 # karakteristisk tryckhållfasthet f_ck och E-modul E_k (kPa) enligt tabell 1.2.2a

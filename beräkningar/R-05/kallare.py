@@ -34,9 +34,10 @@ R06 = json.load(open(os.path.join(K06, "resultat.json"), encoding="utf-8"))
 
 # ------------------------------------------------------------------ mått (K-06)
 T_VAGG, T_KARNA, T_EPS = I06.T_VAGG, I06.T_KARNA, I06.T_EPS_V        # 350, 150, 100
-H_VAGG, H_MB, H_GJUT1 = I06.H_VAGG, I06.H_MB, I06.H_GJUT1           # 2 100, 150, 1 800
+H_VAGG, H_MB, H_GJUT1 = I06.H_VAGG, I06.H_MB, I06.H_GJUT1           # 2 100, 150, 2 100 (väggarna i full höjd)
 KI = I06.KI                     # mellanbjälklagets kant 30 mm innanför väggens ytterliv
 SKIFT = 600.0                   # Kub-elementens höjd; det översta skiftet är ett halvt element, 300
+H_SKIFT3 = 3 * SKIFT            # de tre hela skiftens överkant, 1 800
 C_IN, C_UT = I06.C_IN, I06.C_UT  # täckskikt till de vågräta järnen: insida 25, utsida 30
 UTF = I06.UTFORANDEN[I06.UTF]   # bottenplattan L400: H 400, cellplast 300, kantbalk 300 (inklusive plattan)
 H_PLATTA, T_FOT, B_BALK = I06.H_PLATTA, I06.T_FOT, I06.B_BALK       # 100, 100 (det undre cellplastskiktet), 450

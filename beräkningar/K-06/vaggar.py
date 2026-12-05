@@ -185,7 +185,7 @@ def strimla(hf, g, q, M_topp=0.0, n=2000):
         Mt = Mj + M_topp * ys / LS                                                  # och toppmomentet
         i = int(np.argmax(Mt))
         r = dict(M=float(Mt[i]), y=float(ys[i]), Rb=float(Rb), Rt=float(Rt), komb=komb,
-                 V18=float(abs(Rb - p[ys < I.H_GJUT1 / 1000].sum() * dy)), ys=ys, Mlinje=Mt, Mjord=float(Mj.max()))
+                 Vfog=float(abs(Rb - p[ys < I.H_GJUT1 / 1000].sum() * dy)), ys=ys, Mlinje=Mt, Mjord=float(Mj.max()))
         if best is None or r["M"] > best["M"]:
             best = r
     return best
@@ -215,7 +215,7 @@ def dimensionera(v):
     qo = 0.0 if v["fasad"] else q_ovan(v["namn"])
     Mt = qo * E_TOPP
     s = strimla(hf, g, q, Mt)
-    return dict(hf=hf, q_ovan=qo, M_topp=Mt, **{k: s[k] for k in ("M", "y", "Rb", "Rt", "komb", "V18", "Mjord")})
+    return dict(hf=hf, q_ovan=qo, M_topp=Mt, **{k: s[k] for k in ("M", "y", "Rb", "Rt", "komb", "Vfog", "Mjord")})
 
 
 # ------------------------------------------------------------------ fasaden med öppningarna
@@ -374,7 +374,7 @@ L_VINKEL = 750.0                                       # vinkeljärnens ben i h�
 
 
 def bygg_v(v, t, s=0.25, lodrat=None):
-    """V3/V20 med fri överkant (gjutna till H_GJUT1) och fyllning till H_FYLL_MARK vid ålder t: λ, spänning och
+    """V3/V20 med fri överkant (gjutna i full höjd, H_GJUT1) och fyllning till H_FYLL_MARK vid ålder t: λ, spänning och
     förankring i hörnen, tvärkraft."""
     Hv = I.H_GJUT1 / 1000
     hf = max(v["fyll"])
@@ -399,9 +399,9 @@ def bygg_v(v, t, s=0.25, lodrat=None):
 
 
 def bygg_ovriga(dim, arm, t, s=0.25):
-    """Övriga väggar när bjälklaget har gjutits: väggens och bjälklagets betong vid ålder t (det översta skiftet
-    gjuts med bjälklaget). Böjning och tvärkraft med jordtrycket, skarven mellan vinkeljärnen och de lodräta
-    järnen (500 mm, lodräta järn, god vidhäftning) och gjutfogen vid H_GJUT1."""
+    """Övriga väggar när bjälklaget har gjutits: betongen vid bjälklagets ålder t, också i väggarna, som är äldre (på
+    säker sida). Böjning och tvärkraft med jordtrycket, skarven mellan vinkeljärnen och de lodräta järnen (500 mm,
+    lodräta järn, god vidhäftning) och gjutfogen mot bjälklaget (H_GJUT1)."""
     fck = fck_t(t, s=s)
     dia, sp = arm
     A = As(dia, sp)
@@ -418,8 +418,8 @@ def bygg_ovriga(dim, arm, t, s=0.25):
     sig = Msk * 1e6 / (A * 0.9 * d)
     lb = dia / 4 * sig / fbd(fctm_t(t, s=s), eta1=1.0)
     fctd = 0.7 * fctm_t(t, s=s) / GC
-    f18 = fog(dim["V18"], 0.0, A, fctd, fck / GC)
-    return dict(t=t, fck=fck, utn_M=M / MR, utn_V=V / VR, utn_lb=lb / (I.VINKEL["ned"] / 1.5), utn_fog=f18["utn"], sig=sig)
+    ff = fog(dim["Vfog"], 0.0, A, fctd, fck / GC)
+    return dict(t=t, fck=fck, utn_M=M / MR, utn_V=V / VR, utn_lb=lb / (I.VINKEL["ned"] / 1.5), utn_fog=ff["utn"], sig=sig)
 
 
 def tid(krav, s=0.25, t0=3.0):
