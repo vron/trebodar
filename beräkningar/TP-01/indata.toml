@@ -4,7 +4,8 @@
 # faserna: varje specialprodukt ska finnas på bygget när dess fas börjar.
 # Ändra här och kör ./bygg TP-01 (då byggs även IN-01 om).
 #
-# [[part]]: kod, kort (i tabellerna), roll, namn (tomt: inte vald), status, uppgift. Inga telefonnummer eller adresser.
+# [[part]]: kod, kort (i stegens tabeller), roll, namn (tomt: inte vald), status, uppgift, tabell (false: bara i
+# stegen, inte i organisationens tabell). Inga telefonnummer eller adresser.
 # [[fas]]: kod, namn. [[steg]]: fas, namn, start, slut (datum), ansvarig (en part, tomt: inte bestämt), forslag (true:
 # ansvarig är ett förslag), inblandade, anm, milstolpe (true: en tidpunkt), klar, prel (true: preliminärt datum).
 # ------------------------------------------------------------------
@@ -59,8 +60,8 @@ uppgift = "Stommen och yttertaket, fönster och dörrar, fasaden, isolering och 
 kod     = "betong"
 kort    = "Betong"
 roll    = "Betongentreprenör"
-namn    = ""
-status  = "ej vald"
+namn    = "Erik Eriksson"
+status  = "vald"
 uppgift = "Gjutningarna, formen och stämpen till mellanbjälklaget"
 
 [[part]]
@@ -91,7 +92,7 @@ uppgift = "Ingjutna elrör, elinstallationen och brandlarmet"
 kod     = "plat"
 kort    = "Sämberg"
 roll    = "Plåtslagare"
-namn    = "Sämberg"
+namn    = "Kenneth Sämberg"
 status  = "att kontakta"
 uppgift = "Takplåt, takavvattning och plåtdetaljer, takgenomföringar"
 
@@ -113,6 +114,7 @@ uppgift = "Badrummets tätskikt och kakel"
 
 [[part]]
 kod     = "stomme"
+tabell  = false
 kort    = "Perssons"
 roll    = "Stomleverantör"
 namn    = "Perssons Träteknik, via Beijer Bygg"
@@ -129,6 +131,7 @@ uppgift = "Utstakning före sprängningen och lägeskontroll när grunden är gj
 
 [[part]]
 kod     = "besiktning"
+tabell  = false
 kort    = "Besiktningsman"
 roll    = "Besiktningsman"
 namn    = ""
@@ -137,6 +140,7 @@ uppgift = "Byggherrens egen slutbesiktning"
 
 [[part]]
 kod     = "kommunen"
+tabell  = false
 kort    = "Kommunen"
 roll    = "Byggnadsnämnden"
 namn    = "Tanums kommun"
@@ -193,9 +197,10 @@ namn       = "Vatten och avlopp stängs och pluggas"
 start      = "2027-08-09"
 slut       = "2027-08-09"
 ansvarig   = "byggherre"
-inblandade = ["kommunen", "mark"]
+inblandade = ["mark"]
 prel       = true
-anm        = "Innan huset rivs (D32): vattnet stängs, ledningarna pluggas; VA-avdelningen stänger kommunens ventil vid behov."
+anm        = "Innan huset rivs (D32): vattnet stängs, ledningarna pluggas."
+# VA-avdelningen stänger kommunens avstängningsventil vid behov (D32).
 
 [[steg]]
 fas        = "rivning"
@@ -203,17 +208,22 @@ namn       = "Etapp 1: rivning"
 start      = "2027-08-09"
 slut       = "2027-08-13"
 ansvarig   = "mark"
-anm        = "Rampen upp på gräsmattan först. Rivningen en dag, sedan sortering och borttransport (AV-01)."
+anm        = "Rampen upp på gräsmattan först."
+# rivningen en dag, sedan sortering och borttransport (AV-01)
 
+# Utstakning och lägeskontroll krävs (D32). Nybyggnadskartan (kommunens, 2025-11-11) ersätter inte utstakningen men
+# halverar avgiften: Tanums taxa 2026 utstakning 5 621 kr, extra utstakningstillfälle 3 123 kr, lägeskontroll 5 621 kr
+# (etjanster.tanum.se/geodata). Boverket: grovutstakning före sprängning och schakt, finutstakning när markarbetena är
+# klara; lägeskontrollen när formen till grunden är klar, före gjutningen, så att fel kan rättas.
 [[steg]]
 fas        = "rivning"
-namn       = "Utstakning och höjder"
+namn       = "Grovutstakning"
 start      = "2027-08-16"
 slut       = "2027-08-16"
 ansvarig   = "matning"
 inblandade = ["mark"]
 prel       = true
-anm        = "Enligt AR-02; bokas hos kommunen."
+anm        = "Husets hörn och höjder före sprängningen (D32, AR-02); bokas hos kommunen."
 
 [[steg]]
 fas        = "rivning"
@@ -223,37 +233,47 @@ slut       = "2027-08-27"
 ansvarig   = "mark"
 anm        = "Borrning, laddning och borttransport av sprängmassor; dränerande fyllning och makadam, avjämnat för L-elementen (K-06)."
 
+# ------------------------------------------------------------------ grund
+
 [[steg]]
-fas        = "rivning"
-namn       = "Borrning av energibrunnen"
-start      = "2027-08-23"
-slut       = "2027-08-27"
-ansvarig   = "borr"
+fas        = "grund"
+namn       = "Finutstakning"
+start      = "2027-08-30"
+slut       = "2027-08-30"
+ansvarig   = "matning"
 inblandade = ["mark"]
 prel       = true
-anm        = "När marken ändå är uppgrävd; läget bestäms före köldbärarrören."
-
-# ------------------------------------------------------------------ grund
+anm        = "Husets läge på profiler för L-elementen (D32, AR-02); extra utstakningstillfälle."
 
 [[steg]]
 fas        = "grund"
 namn       = "Köldbärarrören under bottenplattan"
 start      = "2027-08-30"
 slut       = "2027-08-31"
-ansvarig   = "vvs"
-forslag    = true
-inblandade = ["mark", "borr"]
+ansvarig   = "mark"
 prel       = true
-anm        = "2 × Ø110 till borrhålet, bara 15° böjar, dragtråd, pluggar, tätning mot radon och inmätt ände (VV-01.3)."
+anm        = "2 × Ø110 till borrhålet, bara 15° böjar, dragtråd, pluggar, tätning mot radon."
+# rörens ände mäts in (VV-01.3); borrhålet borras efter gjutningarna, på det läge rören går till
 
 [[steg]]
 fas        = "grund"
 namn       = "Etapp 3: förberedelse bottenplattan"
 start      = "2027-08-30"
 slut       = "2027-09-10"
-ansvarig   = ""
-inblandade = ["vvs", "el", "betong", "ka"]
-anm        = "L-element L400 och cellplast, avlopp och inkommande vatten, elrör, golvvärme (VV-01), armering och startjärn (R-04); kontroll före gjutning."
+ansvarig   = "betong"
+inblandade = ["vvs", "el", "ka"]
+anm        = "L-element L400 och cellplast, avlopp och inkommande vatten, elrör, golvvärme (VV-01), armering och startjärn; kontroll före gjutning."
+# armering och startjärn enligt R-04
+
+[[steg]]
+fas        = "grund"
+namn       = "Lägeskontroll"
+start      = "2027-09-09"
+slut       = "2027-09-09"
+ansvarig   = "matning"
+inblandade = ["byggherre"]
+prel       = true
+anm        = "Grundens läge och höjd när L-elementen ligger, före gjutningen, så att fel kan rättas (D32)."
 
 [[steg]]
 fas        = "grund"
@@ -263,16 +283,17 @@ slut       = "2027-09-13"
 ansvarig   = "betong"
 inblandade = ["ka"]
 milstolpe  = true
-anm        = "Hela källargolvet (K-06, R-04); orört en vecka."
+anm        = "Hela källargolvet (K-06, R-04)."
+# orört en vecka efter gjutningen
 
 [[steg]]
 fas        = "grund"
 namn       = "Etapp 5: källarväggarna, Kub och armering"
 start      = "2027-09-21"
 slut       = "2027-10-01"
-ansvarig   = ""
-inblandade = ["betong", "murare", "vvs", "el"]
-anm        = "Sundolitt Kub 350-150 i förband med armering och stag (K-06, R-05); genomföringar för rören."
+ansvarig   = "betong"
+inblandade = ["murare", "vvs", "el"]
+anm        = "Sundolitt Kub 350-150 i förband med armering, vinkeljärnen till bjälklaget och stag (K-06, R-05); genomföringar för rören."
 
 [[steg]]
 fas        = "grund"
@@ -282,17 +303,8 @@ slut       = "2027-10-04"
 ansvarig   = "betong"
 inblandade = ["ka"]
 milstolpe  = true
-anm        = "Tre hela skift, 1 800 mm; pump, högst 1 m per timme, ingen vibrator (K-06)."
-
-[[steg]]
-fas        = "grund"
-namn       = "Lägeskontroll"
-start      = "2027-10-05"
-slut       = "2027-10-05"
-ansvarig   = "matning"
-inblandade = ["byggherre"]
-prel       = true
-anm        = "Grundens läge och höjd när källarväggarna är gjutna (D32)."
+anm        = "Alla väggar i full höjd, 2 100 mm, med vinkeljärnen uppstickande; pump."
+# pump med reducerat tryck, högst 1 m per timme, ingen vibrator (K-06)
 
 [[steg]]
 fas        = "grund"
@@ -306,11 +318,10 @@ anm        = "När väggarna nått 21 MPa, 10–14 dygn vid 5–10 °C (K-06); s
 
 [[steg]]
 fas        = "mellanbjalklag"
-namn       = "Etapp 7: form, stämp, rören och översta skiftet"
+namn       = "Etapp 7: form, stämp och rören"
 start      = "2027-10-06"
 slut       = "2027-10-19"
 ansvarig   = "betong"
-forslag    = true
 anm        = "Formen och stämpen står för sig själva, inte i Kub-elementen (K-06, R-06); rören P1–P19 (R-05)."
 
 [[steg]]
@@ -320,36 +331,28 @@ start      = "2027-10-20"
 slut       = "2027-10-29"
 ansvarig   = "mark"
 prel       = true
-anm        = "Dränledningen och dagvattnet till brunnen B1 (VS-03); grundmursskiva mot väggarna (K-06)."
+anm        = "Dränledningen och dagvattnet till brunnen B1 (VS-03)."
+# grundmursskiva mot väggarna (K-06)
 
 [[steg]]
 fas        = "mellanbjalklag"
 namn       = "Etapp 8: förberedelse mellanbjälklaget"
 start      = "2027-10-20"
 slut       = "2027-11-02"
-ansvarig   = ""
-inblandade = ["el", "vvs", "betong", "ka"]
-anm        = "Elrör (E-01), tappvatten (VS-01), golvvärme (VV-01), avloppet, köksön (#50), golvbrunnen (#52), armering i två lager (R-06); kontroll före gjutning."
+ansvarig   = "betong"
+inblandade = ["el", "vvs", "ka"]
+anm        = "Elrör (E-01), tappvatten (VS-01), golvvärme (VV-01), avloppet, köksön, golvbrunnen, armering i två lager (R-06); kontroll före gjutning."
+# köksön #50, golvbrunnen #52
 
 [[steg]]
 fas        = "mellanbjalklag"
-namn       = "Gjutning 3: översta skiftet och bjälklaget"
+namn       = "Gjutning 3: bjälklaget"
 start      = "2027-11-03"
 slut       = "2027-11-03"
 ansvarig   = "betong"
 inblandade = ["ka"]
 milstolpe  = true
-anm        = "Skiftet först, sedan bjälklaget (K-06); vinterbetong och isolermattor vid kyla."
-
-[[steg]]
-fas        = "mellanbjalklag"
-namn       = "Formrivning"
-start      = "2027-11-17"
-slut       = "2027-11-19"
-ansvarig   = "betong"
-forslag    = true
-prel       = true
-anm        = "Tidigast vid 70 % av hållfastheten, cirka två veckor vid 5 °C (R-06)."
+anm        = "Vinterbetong och isolermattor vid kyla."
 
 [[steg]]
 fas        = "mellanbjalklag"
@@ -358,9 +361,24 @@ start      = "2027-11-17"
 slut       = "2027-11-19"
 ansvarig   = "mark"
 prel       = true
-anm        = "När bjälklaget och översta skiftet nått 21 MPa (K-06)."
+anm        = "När bjälklaget nått 21 MPa (K-06)."
+
+# Stämpen står minst 28 dygn: bjälklaget har då full hållfasthet när det får sin egentyngd och stommens last, och det
+# kryper mindre än vid rivning vid 70 % (cirka två veckor vid 5 °C). Stämpen hindrar inte stomresningen.
+[[steg]]
+fas        = "mellanbjalklag"
+namn       = "Formrivning"
+start      = "2027-12-01"
+slut       = "2027-12-03"
+ansvarig   = "betong"
+prel       = true
+anm        = "Tidigast 28 dygn efter gjutningen, så att bjälklaget kryper mindre (R-06)."
 
 # ------------------------------------------------------------------ stomme
+# Faserna från stommen och framåt är förenklade, utan detaljer (granskningen på papper 2026-12-05): ställningen och
+# lyftet (CTP:s maskin eller kran) ingår i stomresningen; syllisolering under alla syllar och förbanden enligt R-02;
+# ströläkten skruvas tätare i randzonerna och råsponten spikas enligt K-03 avsnitt 3.4; takplåten med klammerns delning
+# per zon i K-03 avsnitt 3.4, skorstenens inklädnad, takstegen, glidskyddet och snörasskydden (IN-01).
 
 [[steg]]
 fas        = "stomme"
@@ -371,17 +389,6 @@ ansvarig   = "byggherre"
 inblandade = ["stomme", "mark"]
 milstolpe  = true
 prel       = true
-anm        = "Färdigkapad stomme; nock- och dalbalkar med stålplåtar (K-01, R-01); stålplåtarna över skjutdörren 2SV."
-
-[[steg]]
-fas        = "stomme"
-namn       = "Ställning och lyft"
-start      = "2027-11-22"
-slut       = "2027-11-23"
-ansvarig   = ""
-inblandade = ["bygg", "mark"]
-prel       = true
-anm        = "Balkarna upp med CTP:s maskin eller kran; ställning för taket."
 
 [[steg]]
 fas        = "stomme"
@@ -391,7 +398,6 @@ slut       = "2027-12-08"
 ansvarig   = "bygg"
 inblandade = ["mark"]
 prel       = true
-anm        = "Väggar, stolpar, nock- och dalbalkar, takstolar och takbalkar; fickdörrarnas kassetter i väggarna. Syllisolering under alla syllar; förbanden enligt R-02."
 
 [[steg]]
 fas        = "stomme"
@@ -400,7 +406,6 @@ start      = "2027-12-06"
 slut       = "2027-12-17"
 ansvarig   = "bygg"
 prel       = true
-anm        = "Hårdboard, ströläkt, råspont och fullvärdig underlagspapp, väderskydd tills plåten ligger (U-03). Ströläkten skruvas tätare i randzonerna och råsponten spikas enligt K-03 avsnitt 3.4 (R-02, takfallens blad)."
 
 # ------------------------------------------------------------------ tätt hus
 
@@ -411,72 +416,67 @@ start      = "2027-12-20"
 slut       = "2028-01-14"
 ansvarig   = "bygg"
 prel       = true
-anm        = "VELFAC 200 ENERGY och ytterdörrarna (IN-01), montage och lufttät anslutning."
 
 [[steg]]
 fas        = "tatt"
-namn       = "Takplåt, takfönster och takavvattning"
+namn       = "Takplåt och takavvattning"
 start      = "2028-01-03"
-slut       = "2028-02-11"
+slut       = "2028-02-04"
 ansvarig   = "plat"
 inblandade = ["bygg"]
 prel       = true
-anm        = "Bandtäckt zink-magnesium, dalar, rännor, takgenomföringar och skorsten; läggning vintertid avstäms med plåtslagaren. Plåtslagaren dimensionerar klammerns delning för vindsuget per zon i K-03 avsnitt 3.4, klär in skorstenen över taket och sätter takstegen, glidskyddet och snörasskydden med falsfästen (IN-01)."
 
 [[steg]]
 fas        = "tatt"
-namn       = "Fasad: utegips, läkt och panel"
+namn       = "Fasad"
 start      = "2028-01-10"
-slut       = "2028-03-03"
+slut       = "2028-02-25"
 ansvarig   = "bygg"
 prel       = true
-anm        = "Panel i specialprofil, grundmålad på alla sidor."
 
 # ------------------------------------------------------------------ installationer
 
 [[steg]]
 fas        = "installationer"
+namn       = "Borrning av energibrunnen"
+start      = "2028-01-03"
+slut       = "2028-01-07"
+ansvarig   = "borr"
+inblandade = ["mark"]
+prel       = true
+anm        = "Där köldbärarrören går."
+
+[[steg]]
+fas        = "installationer"
 namn       = "VVS och värmepump"
 start      = "2028-01-10"
-slut       = "2028-02-25"
+slut       = "2028-02-11"
 ansvarig   = "vvs"
 inblandade = ["borr"]
 prel       = true
-anm        = "Avlopp och tappvatten, fördelarna i teknikrummet och på V5, bergvärmepumpen mot borrhålet."
 
 [[steg]]
 fas        = "installationer"
 namn       = "El och brandlarm"
 start      = "2028-01-10"
-slut       = "2028-02-25"
+slut       = "2028-02-11"
 ansvarig   = "el"
 prel       = true
-anm        = "Rör och dosor i väggar och installationsskikt, centralen (#51), brandlarmet (E-02)."
 
 [[steg]]
 fas        = "installationer"
 namn       = "Ventilation"
-start      = "2028-01-31"
-slut       = "2028-02-11"
+start      = "2028-01-24"
+slut       = "2028-02-04"
 ansvarig   = ""
 inblandade = ["vvs", "el"]
 prel       = true
-anm        = "Köksfläkten, badrumsfläkten och källarrummet (VL-01); ersättningsluften (#53)."
 
 [[steg]]
 fas        = "installationer"
-namn       = "Isolering, ångbroms och installationsskikt"
-start      = "2028-02-14"
-slut       = "2028-03-10"
-ansvarig   = "bygg"
-prel       = true
-anm        = "Träfiber i taket, mineralull i väggarna; ångbromsen helt lufttät (U-03)."
-
-[[steg]]
-fas        = "installationer"
-namn       = "Gips i väggar och tak"
-start      = "2028-03-13"
-slut       = "2028-04-07"
+namn       = "Isolering och gips"
+start      = "2028-02-07"
+slut       = "2028-03-17"
 ansvarig   = "bygg"
 prel       = true
 
@@ -485,56 +485,51 @@ prel       = true
 [[steg]]
 fas        = "invandigt"
 namn       = "Badrum"
-start      = "2028-04-03"
-slut       = "2028-04-28"
+start      = "2028-03-13"
+slut       = "2028-03-31"
 ansvarig   = "kakel"
 inblandade = ["vvs"]
 prel       = true
-anm        = "Tätskikt, kakel och sanitet; golvbrunnen och fallet (#52)."
 
 [[steg]]
 fas        = "invandigt"
 namn       = "Kaminen"
-start      = "2028-04-10"
-slut       = "2028-04-21"
+start      = "2028-03-20"
+slut       = "2028-03-31"
 ansvarig   = "murare"
 forslag    = true
 prel       = true
-anm        = "Rais 600 i allrummets hörn, inbyggd med kalciumsilikat enligt anvisningen."
 
 [[steg]]
 fas        = "invandigt"
 namn       = "Spackling och målning"
-start      = "2028-04-10"
-slut       = "2028-05-26"
+start      = "2028-03-20"
+slut       = "2028-04-14"
 ansvarig   = ""
 prel       = true
-anm        = "Byggentreprenören eller målare; ytskiktsnivån bestäms i förväg."
 
 [[steg]]
 fas        = "invandigt"
 namn       = "Snickerier"
-start      = "2028-05-02"
-slut       = "2028-05-26"
+start      = "2028-04-03"
+slut       = "2028-04-21"
 ansvarig   = "bygg"
 prel       = true
-anm        = "Innerdörrar, smygar och fönsterbänkar av ask, trappan till källaren (#54)."
 
 [[steg]]
 fas        = "invandigt"
 namn       = "Kök"
-start      = "2028-05-15"
-slut       = "2028-06-02"
+start      = "2028-04-10"
+slut       = "2028-04-21"
 ansvarig   = ""
 inblandade = ["bygg", "vvs", "el"]
 prel       = true
-anm        = "Skåp, fronter, bänkskivor, vitvaror och köksfläkt (IN-01)."
 
 [[steg]]
 fas        = "invandigt"
 namn       = "Armaturer och slutinstallation"
-start      = "2028-05-29"
-slut       = "2028-06-09"
+start      = "2028-04-18"
+slut       = "2028-04-28"
 ansvarig   = "el"
 inblandade = ["vvs"]
 prel       = true
@@ -545,18 +540,19 @@ prel       = true
 fas        = "utvandigt"
 namn       = "Fasadsten på källarväggarna"
 start      = "2028-04-03"
-slut       = "2028-04-28"
+slut       = "2028-04-21"
 ansvarig   = "murare"
 forslag    = true
 inblandade = ["mark"]
 prel       = true
-anm        = "Bohus Grå från Stengrossen, levererad (AR-01); när det är varmt nog för murbruket."
+anm        = "När det är varmt nog för murbruket."
+# Bohus Grå från Stengrossen, levererad (AR-01)
 
 [[steg]]
 fas        = "utvandigt"
 namn       = "Entréavsats av granit"
-start      = "2028-05-08"
-slut       = "2028-05-12"
+start      = "2028-04-10"
+slut       = "2028-04-14"
 ansvarig   = "mark"
 forslag    = true
 prel       = true
@@ -564,25 +560,25 @@ prel       = true
 [[steg]]
 fas        = "utvandigt"
 namn       = "Trätrappa och altan"
-start      = "2028-05-15"
-slut       = "2028-05-26"
+start      = "2028-04-17"
+slut       = "2028-04-28"
 ansvarig   = "bygg"
 prel       = true
 
 [[steg]]
 fas        = "utvandigt"
 namn       = "Markarbeten och återställning"
-start      = "2028-05-29"
-slut       = "2028-06-09"
+start      = "2028-04-24"
+slut       = "2028-05-05"
 ansvarig   = "mark"
 prel       = true
-anm        = "Stuprören till dagvattnet (VS-03), marken faller från huset (K-06), grönsakslandet."
+# stuprören till dagvattnet (VS-03), marken faller från huset (K-06), grönsakslandet
 
 [[steg]]
 fas        = "utvandigt"
 namn       = "Egen slutbesiktning"
-start      = "2028-06-12"
-slut       = "2028-06-16"
+start      = "2028-05-08"
+slut       = "2028-05-09"
 ansvarig   = "byggherre"
 inblandade = ["besiktning"]
 prel       = true
@@ -590,8 +586,8 @@ prel       = true
 [[steg]]
 fas        = "utvandigt"
 namn       = "Slutsamråd"
-start      = "2028-06-19"
-slut       = "2028-06-22"
+start      = "2028-05-10"
+slut       = "2028-05-11"
 ansvarig   = "byggherre"
 inblandade = ["ka", "kommunen"]
 prel       = true
@@ -600,8 +596,8 @@ anm        = "Med KA:s utlåtande."
 [[steg]]
 fas        = "utvandigt"
 namn       = "Slutbesked"
-start      = "2028-06-30"
-slut       = "2028-06-30"
+start      = "2028-05-15"
+slut       = "2028-05-15"
 ansvarig   = "kommunen"
 inblandade = ["byggherre"]
 milstolpe  = true

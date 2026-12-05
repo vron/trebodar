@@ -51,11 +51,6 @@ def tid(a: dt.date, b: dt.date) -> str:
     return f"{a.day} {MANAD[a.month - 1]} {a.year} – {b.day} {MANAD[b.month - 1]} {b.year}"
 
 
-def vecka(a: dt.date, b: dt.date) -> str:
-    va, vb = a.isocalendar().week, b.isocalendar().week
-    return f"v. {va}" if va == vb else f"v. {va}–{vb}"
-
-
 def kontroll() -> list[str]:
     fel = [f"steg {s['namn']!r}: fasen {s['fas']!r} finns inte" for s in STEG if s["fas"] not in FASER]
     fel += [f"steg {s['namn']!r}: ansvarig {s['ansvarig']!r} finns inte bland parterna" for s in STEG
@@ -71,7 +66,7 @@ def kontroll() -> list[str]:
 
 
 def faserna() -> list[dict]:
-    """Faserna i ordning med sina steg (i tidsordning), tid och specialprodukter ur IN-01."""
+    """Faserna i ordning med sina steg (i tidsordning) och tid."""
     ut = []
     for kod, f in FASER.items():
         steg = sorted((s for s in STEG if s["fas"] == kod), key=lambda s: (s["start"], s["slut"]))
@@ -80,13 +75,12 @@ def faserna() -> list[dict]:
             "kod": kod, "namn": f["namn"], "tid": tid(a, b), "start": a.isoformat(), "slut": b.isoformat(),
             "prel": all(s.get("prel") for s in steg if not s.get("klar")),
             "steg": [{
-                "namn": s["namn"], "tid": tid(s["start"], s["slut"]), "vecka": vecka(s["start"], s["slut"]),
+                "namn": s["namn"], "tid": tid(s["start"], s["slut"]),
                 "ansvarig": PARTER[s["ansvarig"]]["kort"] if s["ansvarig"] else "",
                 "forslag": bool(s.get("forslag")),
                 "inblandade": ", ".join(PARTER[p]["kort"] for p in s.get("inblandade", [])),
                 "anm": s.get("anm", ""), "milstolpe": bool(s.get("milstolpe")), "klar": bool(s.get("klar")),
                 "prel": bool(s.get("prel"))} for s in steg],
-            "produkter": [{"namn": p["namn"], "status": p["status"]} for p in INKOP["produkt"] if p.get("fas") == kod],
         })
     return ut
 
@@ -202,18 +196,15 @@ FASLISTA = faserna()
 R = {
     "projekt": IN["projekt"],
     "byggstart": tid(BYGGSTART, BYGGSTART),
-    "parter": [{"roll": p["roll"], "namn": p["namn"] or "–", "status": p["status"] or "–", "uppgift": p["uppgift"]}
-               for p in IN["part"]],
-    "milstolpar": [{"namn": s["namn"], "tid": tid(s["start"], s["slut"]), "fas": FASER[s["fas"]]["namn"],
-                    "lage": "klar" if s.get("klar") else "preliminär" if s.get("prel") else "planerad"}
+    "parter": [{"roll": p["roll"], "namn": p["namn"] or "–"} for p in IN["part"] if p.get("tabell", True)],
+    "milstolpar": [{"namn": s["namn"], "tid": tid(s["start"], s["slut"]), "fas": FASER[s["fas"]]["namn"]}
                    for s in sorted(STEG, key=lambda s: s["start"]) if s.get("milstolpe")],
     "uppehall": [{"namn": u["namn"], "tid": tid(dt.date.fromisoformat(u["start"]), dt.date.fromisoformat(u["slut"]))}
                  for u in IN.get("uppehall", [])],
     "faser": FASLISTA,
-    "ej_bestamda": sum(1 for s in STEG if not s["ansvarig"]),
 }
 (HERE / "resultat.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 pdf = HERE / f"{IN['projekt']['dokument']}_tidsplan.pdf"
 typst.compile(str(HERE / "mall.typ"), output=str(pdf), font_paths=["/usr/share/fonts", str(FONTS)])
-print(f"{len(STEG)} steg i {len(FASER)} faser, {R['ej_bestamda']} utan bestämd ansvarig")
+print(f"{len(STEG)} steg i {len(FASER)} faser, {sum(1 for s in STEG if not s['ansvarig'])} utan bestämd ansvarig")
 print(pdf.name)

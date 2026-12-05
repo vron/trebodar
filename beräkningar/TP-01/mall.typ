@@ -40,16 +40,18 @@
 
 = Omfattning
 
-Tidsplanen visar byggets faser och steg från rivningens start till slutbesked på #p.fastighet (ärende #p.arende), med ansvarig och inblandade för varje steg, och byggets organisation. Byggstart, när rivningen börjar, är #r.byggstart. Tiderna fram till gjutningen av mellanbjälklaget följer byggherrens etapplan och byggskedet i K-06; de senare är preliminära och stäms av på byggmötena.
-
-Den ansvariga parten ser till att steget blir gjort i rätt tid och enligt handlingarna; de inblandade utför delar av det eller behöver vara på plats. Faserna används också i inköpslistan IN-01: varje specialprodukt ska finnas på bygget när dess fas börjar (avsnitt 4).
+Tidsplanen visar byggets faser och steg från rivningens start till slutbesked på #p.fastighet (ärende #p.arende), med ansvarig och inblandade för varje steg, och byggets organisation. Byggstart är planerad till #r.byggstart.
+// Byggstarten är när rivningen börjar. Tiderna fram till gjutningen av mellanbjälklaget följer byggherrens etapplan och
+// byggskedet i K-06; de senare är preliminära och stäms av på byggmötena. Den ansvariga parten ser till att steget blir
+// gjort i rätt tid och enligt handlingarna; de inblandade utför delar av det eller behöver vara på plats. Inköpslistan
+// IN-01 använder faserna: varje specialprodukt ska finnas på bygget när dess fas börjar.
 
 #figure(image("fig_oversikt.svg", width: 100%), caption: [Hela bygget. Fyllda staplar är planerade, streckade preliminära; romberna är milstolpar#if r.uppehall.len() > 0 [ och det gråa uppehåll].]) <fig-oversikt>
 
 #table(
-  columns: (1fr, auto, auto, auto),
-  [Milstolpe], [Fas], [Datum], [Läge],
-  ..r.milstolpar.map(m => ([#m.namn], [#m.fas], [#m.tid], text(fill: if m.lage == "preliminär" { grå } else { luma(25) }, m.lage))).flatten(),
+  columns: (1fr, auto, auto),
+  [Milstolpe], [Fas], [Datum],
+  ..r.milstolpar.map(m => ([#m.namn], [#m.fas], [#m.tid])).flatten(),
 )
 
 = Organisation
@@ -57,10 +59,11 @@ Den ansvariga parten ser till att steget blir gjort i rätt tid och enligt handl
 Byggherren samordnar entreprenörerna och leverantörerna. Kontrollansvarig följer kontrollplanen (KP-01).
 
 #table(
-  columns: (auto, auto, 1fr, auto),
-  [Roll], [Namn], [Uppgift], [Status],
-  ..r.parter.map(x => ([#x.roll], [#x.namn], text(size: 8.5pt, x.uppgift), [#x.status])).flatten(),
+  columns: (auto, 1fr),
+  [Roll], [Namn],
+  ..r.parter.map(x => ([#x.roll], [#x.namn])).flatten(),
 )
+// Parternas uppgift och status står i indata.toml.
 
 = Från byggstart till stommen
 
@@ -78,24 +81,21 @@ Byggherren samordnar entreprenörerna och leverantörerna. Kontrollansvarig föl
     table.header([Steg], [Tid], [Ansvarig], [Inblandade], [Anmärkning]),
     ..f.steg.map(s => (
       [#if s.milstolpe [*#s.namn*] else [#s.namn]#if s.klar [ #text(fill: grå)[(klar)]]],
-      [#s.tid \ #text(size: 7.5pt, fill: grå)[#s.vecka#if s.prel [, prel.]]],
+      [#s.tid],
       if s.ansvarig == "" { text(fill: varning)[ej bestämt] } else [#s.ansvarig#if s.forslag [ \ #text(size: 7.5pt, fill: grå)[förslag]]],
       [#s.inblandade],
       text(size: 7.5pt, fill: luma(60), s.anm),
     )).flatten(),
   )
-  #if f.produkter.len() > 0 [
-    #text(size: 8pt, fill: luma(60))[*Specialprodukter (IN-01):* #f.produkter.map(x => x.namn + " (" + x.status + ")").join(", ").]
-  ]
   ]
 ]
 
-= Förutsättningar och marginaler
-
-- *Starten.* Byggstarten ligger direkt efter industrisemestern, och sommargrannar kan finnas kvar den första veckan. Tidigare start är inte realistisk med tanke på sprängningen.
-- *Kedjan till mellanbjälklaget* har ingen marginal: varje etapp förutsätter den föregående, och en försening tidigt flyttar hela kedjan. Två veckors försening flyttar gjutningen av mellanbjälklaget till mitten av november.
-- *Parallellgångar* om tid måste tas igen, tillsammans cirka två veckor: formen kan resas medan väggarna härdar, återfyllningen behöver bara den nedgrävda delen klar och elarbetet i etapp 8 kan börja där formen redan ligger.
-- *Betongen.* Återfyllning och formrivning först vid 70 % av hållfastheten, 10–14 dygn vid 5–10 °C med cement i klass N (K-06, R-06). Ingen gjutning under −5 °C; i november kan vinterbetong och isolermattor behövas.
-- *Vintern.* Bygget fortsätter utan vinteruppehåll. Underlagspappen skyddar taket tills plåten ligger (U-03); läggningen av plåten och murningen av fasadstenen avstäms mot temperaturen.
-#if r.uppehall.len() > 0 [- *Uppehåll.* #r.uppehall.map(u => u.namn + " " + u.tid).join("; ") ingår i tiderna.]
-- *Ansvar.* #r.ej_bestamda steg har ännu ingen bestämd ansvarig (ej bestämt i tabellerna).
+// Förutsättningar och marginaler (utanför handlingen):
+// - Byggstarten ligger direkt efter industrisemestern; sommargrannar kan finnas kvar den första veckan. Tidigare start
+//   är inte realistisk med tanke på sprängningen.
+// - Kedjan till mellanbjälklaget har ingen marginal: två veckors försening flyttar gjutningen av bjälklaget till mitten
+//   av november. Parallellgångar om tid måste tas igen, tillsammans cirka två veckor: formen kan resas medan väggarna
+//   härdar, återfyllningen behöver bara den nedgrävda delen klar och elarbetet i etapp 8 kan börja där formen ligger.
+// - Återfyllning först vid 21 MPa (K-06); ingen gjutning under −5 °C, i november kan vinterbetong och isolermattor
+//   behövas. Bygget fortsätter utan vinteruppehåll: underlagspappen skyddar taket tills plåten ligger (U-03); plåten och
+//   fasadstenen avstäms mot temperaturen. Uppehåll ([[uppehall]] i indata) ingår i tiderna.
