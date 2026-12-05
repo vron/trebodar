@@ -155,11 +155,17 @@ def _u_granser(kod: str, a: float, b: float) -> tuple[float, float]:
     return u0, u1
 
 
+def insidans_u(kod: str, lager: str | None = None) -> tuple[float, float]:
+    """Hur långt ytterväggens insida går längs väggen (u0, u1): alla skikten, eller grunden och skivlagret lager."""
+    sk = [x for k, ls in skivlager(kod).items() if lager in (None, k) for x in ls]
+    g = [_u_granser(kod, a, b) for _, a, b, _, _ in grund(kod) + sk]
+    return min(x[0] for x in g), max(x[1] for x in g)
+
+
 def insidans_plan(kod: str) -> Polygon:
     """Ytterväggens insida i plan, med de vanliga skikten (badrummets tjockare insida har innertaket i
     badrumsremsor)."""
-    g = [_u_granser(kod, a, b) for _, a, b, _, _ in grund(kod) + skivlager(kod)["vanligt"]]
-    u0, u1 = min(x[0] for x in g), max(x[1] for x in g)
+    u0, u1 = insidans_u(kod, "vanligt")
     pl = S.YTTERVAGGAR[kod].placering()
     t, i = S.t_stomme(kod), insida_vanlig_t(kod)
     return Polygon([pl.punkt((u, w, 0.0))[:2] for u, w in ((u0, t), (u1, t), (u1, t + i), (u0, t + i))])

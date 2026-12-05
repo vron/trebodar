@@ -487,11 +487,8 @@ def _lagen() -> tuple[tuple[str, Bult], ...]:
         urtag: list[tuple[float, float]] = []      # den breda syllens inre remsa finns inte här (prefab/syllar.py)
         if kod in breda_syllar.breda():
             ww = S.SYLL_B - FRAN_INSIDAN_BRED
-            urtag = [(-1e5, breda_syllar.HORN), (v.langd - breda_syllar.HORN, 1e5)]
-            p0, p1 = o + v.tjocklek * w, o + v.langd * u + (S.SYLL_B + 1.0) * w
-            remsa = rektangel(*np.min([p0, p1], axis=0), *np.max([p0, p1], axis=0))
-            urtag += [us(d) for d in lagen.prefab() if d.element != kod and d.lada[2] < S.SYLL_H
-                      and rektangel(d.lada[0], d.lada[1], d.lada[3], d.lada[4]).intersection(remsa).area > 1.0]
+            urtag = [us(lagen.Lage(kod, "", b)) for b in breda_syllar.urtag(
+                kod, breda_syllar.remsan(kod, 0.0, v.langd), [(d.namn, d.lada) for d in lagen.prefab() if d.element != kod])]
         sidor = _sidor(kod)
 
         def fack(x: float) -> bool:
