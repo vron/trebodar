@@ -64,7 +64,7 @@ Handlingen visar hur lasterna går genom trästommen ovanför bjälklaget, från
 
 *Modellen.* Balkmodellen är det bärande systemet ritat på systemlinjer. Delar som ligger an mot varandra längs en sträcka, sida vid sida eller ovanpå varandra, får den största delens systemlinje och verkar tillsammans utan samverkan. Delar förbinds där deras systemlinjer möts: knutpunkten ligger på den viktigaste delen som går igenom den, och en del som slutar där förlängs längs sin axel till knutpunkten och har en led (fria böjrotationer). Varje del är rak mellan sina yttersta knutpunkter. Nock- och dalbalkarna är limträ med stålplåtarna i full samverkan där plåtarna finns, stålbanden dragstänger som bara tar drag. Syllarna och stolparnas fötter står fast på bjälklaget; reaktionerna är lasterna till bjälklaget och förankringen.
 
-*Takstolarna och gavlarna.* Takstolarnas ståndare och spikreglar ingår inte, så takstolen bär som en triangel av diagonaler och underram. Vinden mot gaveln vill böja ut gavelns överkant och takstolens överram. Gavelns och takets skivor håller dem raka och för kraften till gavelns hörn och till takstolens fot och topp, som mest #r.gavel.max kN i en knutpunkt (#r.gavel.gavel). Modellen förutsätter det (@atgarder).
+*Takstolarna och gavlarna.* Takstolarnas ståndare och spikreglar ingår inte, så takstolen bär som en triangel av diagonaler och underram. Vinden mot gaveln vill böja ut gavelns överkant och takstolens överram. Gavelns och takets skivor håller dem raka och för kraften till gavelns hörn och till takstolens fot och topp, som mest #r.gavel.max kN i en knutpunkt (#r.gavel.gavel). Modellen förutsätter det.
 
 #table(
   columns: (1.6fr, 1.4fr, auto),
@@ -116,7 +116,7 @@ Stolparna och takstolarna, bjälklaget under dem och plintarna är dimensionerad
 
 == Horisontella laster till bjälklaget
 
-#figure(image("fig_plan.svg", width: 100%), caption: [Väggarna och stålbanden i plan: banden i väggarna (tjocka) och i takfallen (tunna) och nock- och dalbalkarna.])
+#figure(image("fig_plan.svg", width: 100%), caption: [Väggarna i plan: väggfälten med stålband i kryss (tjocka linjer längs väggen), banden i takfallen (tunna) och nock- och dalbalkarna.])
 
 Väggarnas andel av vindlasten (karakteristisk, summan av upplagens horisontella reaktioner per vägg):
 
@@ -139,11 +139,22 @@ Skivorna räknas som skjuvskivor i balkmodellen: varje regelfack eller fack mell
 
 == Råsponten i takfallen
 
-*Utförande.* #r.raspont.produkt. Råsponten ligger på ströläkten 34×45 längs takbalkarna (på hårdboarden) och spikas i den, så att kraften går från brädan via spikparet till ströläkten och takbalken; ströläkten ska därför vara fäst i varje takbalk. Spikparet sitter i brädans täckande bredd $w$ = #r.raspont.w mm med avståndet $a$ = #r.raspont.a mm (20 mm från kanterna, minst $7 d$ för spik som belastas mot kanten, 8.3.1.2 tabell 8.2). Brädorna ska skarvas på ströläkt, med skarvarna förskjutna.
+*Utförande.* Råspont 20×95 på ströläkt 34×45, ströläkten fäst i varje takbalk. Råsponten ligger på ströläkten längs takbalkarna (på hårdboarden) och spikas i den, så att kraften går från brädan via spikparet till ströläkten och takbalken.
+// #r.raspont.produkt: spikparet i brädans täckande bredd w = 85 mm med avståndet a = 45 mm (20 mm från kanterna, minst
+// 7d för spik som belastas mot kanten, SS-EN 1995-1-1 8.3.1.2 tabell 8.2). Brädorna skarvas på ströläkt, med skarvarna
+// förskjutna.
 
-*Modell.* Brädorna går vinkelrätt mot takbalkarna, så skivverkan uppstår bara genom att varje bräda vrids mot takbalkarna och spikparet tar ett moment (stela brädor; Brignola, Pampanin och Podestà 2009, NZSEE Bulletin 42(3), ekv. 3 och NZSEE:s riktlinjer). Not och spont och friktionen mellan brädorna räknas inte, och inte heller fasthållningen från takplåten. Spiken $d$ = #r.raspont.d mm i brädan #r.raspont.t mm mot ströläkten #r.raspont.t2 mm: $F_"v,Rk"$ = #r.raspont.F_k N (8.6, utan linverkan), $K_"ser"$ = #r.raspont.K_ser N/mm och $K_u$ = #r.raspont.K_u N/mm (tabell 7.1). Spikparets vridstyvhet $k_r = K_u a^2 slash 2$ = #r.raspont.k_r Nm/rad och bärförmåga $M_R = F a$. Ett fack $b times L$ mellan takbalkarna har $L slash w$ spikpar, alltså skjuvstyvheten $G t = k_r slash (b w)$ = #r.raspont.Gt N/mm och bärförmågan $q = F a slash (b w)$ = #r.raspont.qRk kN/m karakteristiskt (#r.raspont.qRd kN/m dimensionerande med vind) vid $b$ = 600 mm. Takbalkarnas noder vid upplaget (hammarbandet, dalbalken eller takstolens fot) och i nocken är facket hörn; facken över takfönstren ingår inte.
+*Modell.* Brädorna går vinkelrätt mot takbalkarna, så skivverkan uppstår bara genom att varje bräda vrids mot takbalkarna och spikparet tar ett moment. Not och spont och friktionen mellan brädorna räknas inte, och inte heller fasthållningen från takplåten.
+// Stela brädor (Brignola, Pampanin och Podestà 2009, NZSEE Bulletin 42(3), ekv. 3, och NZSEE:s riktlinjer). Spiken
+// d 2,8 i brädan 20 mot ströläkten 34: F_v,Rk 541 N (8.6, utan linverkan), K_ser 654 och K_u 436 N/mm (tabell 7.1).
+// Spikparets vridstyvhet k_r = K_u a²/2 = 441 Nm/rad och bärförmåga M_R = F a. Ett fack b × L mellan takbalkarna har
+// L/w spikpar: skjuvstyvheten G t = k_r/(b w) = 8,7 N/mm och bärförmågan q = F a/(b w) = 0,48 kN/m karakteristiskt
+// (0,33 kN/m dimensionerande med vind) vid b = 600 mm. Takbalkarnas noder vid upplaget (hammarbandet, dalbalken eller
+// takstolens fot) och i nocken är fackets hörn; facken över takfönstren ingår inte. Värdena: r.raspont.
+// Lim mellan brädorna och ströläkten räknas inte: platslimmade förband har inga dimensioneringsvärden och kan inte
+// kontrolleras, och banden tar lasten ändå.
 
-*Jämförelse med stålbanden.* Takfallens skjuvstyvhet $G t$ i planet (N/mm). Banden: kryssen i fälten, en diagonal verksam, $E A (b h)^2 slash L^3$ per fält utan förskjutning i bandens ändar (som i balkmodellen; med spikarnas förskjutning blir banden vekare). FEMA 356 anger 0,35 kN/mm för enkel rak brädbeklädnad ur prov (med friktion och spikarnas fasthållning, @raspont-kanslighet).
+*Slutsats.* Råsponten är mycket vekare än stålbanden och tar nästan ingenting av vindlasten, som mest #r.raspont.V_max kN i ett takfall. Den ingår i balkmodellen, men stålbanden bestämmer lastfördelningen. Takfallens skjuvstyvhet $G t$ i planet (N/mm), banden (kryssen i fälten, en diagonal verksam, $E A (b h)^2 slash L^3$ per fält) mot råsponten och mot FEMA 356:s värde för enkel rak brädbeklädnad ur prov:
 
 #table(
   columns: (auto, auto, auto, auto, auto, auto, auto),
@@ -152,32 +163,20 @@ Skivorna räknas som skjuvskivor i balkmodellen: varje regelfack eller fack mell
   ..r.raspont.tak.map(t => ([#t.takfall], [#t.fack], [#t.Gt_band], [#t.Gt_rasp], [#t.kvot], [#t.Gt_fema], [#t.kvot_fema])).flatten(),
 )
 
-Råsponten är alltså mycket vekare än banden och tar nästan ingenting av vindlasten: som mest #r.raspont.V_max kN i ett takfall.
-
-=== Känslighet <raspont-kanslighet>
-
-Väggarnas horisontella reaktion i karakteristisk vind i x (kN) och väggens högsta utnyttjande (delar och band, brottgränstillståndet), utan råsponten, med den räknade råsponten och med FEMA 356:s styvhet #r.raspont.G_d N/mm (bärförmågan som ovan):
-
-#table(
-  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
-  align: (left, right, right, right, right, right, right, right, right, right),
-  table.header([], table.cell(colspan: 3)[Vind +x (kN)], table.cell(colspan: 3)[Vind −x (kN)], table.cell(colspan: 3)[Utnyttjande],
-    [Vägg], [utan], [räknad], [FEMA], [utan], [räknad], [FEMA], [utan], [räknad], [FEMA]),
-  ..r.raspont.vaggar.map(v => ([#v.vagg], [#v.at("Rutan+x")], [#v.at("Rmed+x")], [#v.at("Rfema+x")], [#v.at("Rutan−x")], [#v.at("Rmed−x")], [#v.at("Rfema−x")], [#eta(v.eta_utan, v.ok_utan)], [#eta(v.eta_med, v.ok_med)], [#eta(v.eta_fema, v.ok_fema)])).flatten(),
-)
-
-Väggarnas reaktioner ändras med högst #r.raspont.dR kN och utnyttjandena med högst #r.raspont.deta procentenheter, också med FEMA:s styvhet: stålbanden styr takfallen och fördelningen mellan gavlarna NO och SV och 2C. Råsponten räknas med den konservativa styvheten och bärförmågan ovan.
+Känsligheten är prövad: utan råsponten och med FEMA 356:s större styvhet ändras väggarnas reaktioner högst #r.raspont.dR kN och utnyttjandena högst #r.raspont.deta #if r.raspont.deta == "1" [procentenhet] else [procentenheter], så råspontens styvhet påverkar inte lastfördelningen.
+// Känslighetstabellen per vägg (utan råsponten, räknad, FEMA 356 med bärförmågan som ovan): r.raspont.vaggar.
 
 = Kontroller
 
 Virket (SS-EN 1995-1-1): normalkraft och böjning (6.17–6.20, med knäckning 6.23–6.24, $k_m$ = #r.kontroll.k_m), tvärkraft och vridning (6.13–6.15, $k_"cr"$ = #r.kontroll.k_cr) i varje balkelement med krafterna längs elementet, och tryck vinkelrätt fibrerna där reglar och stolpar står på syllar ($k_"c,90"$ = #r.kontroll.k_c90) och under hammarband (1,5). Varje rad är gruppens högsta utnyttjande.
 
 #table(
-  columns: (1.25fr, 1.1fr, auto, 1.25fr, 1.6fr),
-  align: (left, left, right, left, left),
-  [Grupp], [Kontroll], [Utn.], [Del], [Krafter],
-  ..r.detalj.filter(d => d.kontroll != "Spik i bandets ände").map(d => ([#d.grupp], [#d.kontroll], [#eta(d.eta, d.ok)], liten[#d.del], liten[#if "Nc" in d [N#sub[c] #d.Nc kN ] #if "My" in d [M#sub[y] #d.My, M#sub[z] #d.Mz kNm ] #if "V" in d [V #d.V kN ] #if "N" in d and not ("Nc" in d) [N #d.N kN]  · #d.komb])).flatten(),
+  columns: (1.3fr, 1.2fr, auto, 1.3fr),
+  align: (left, left, right, left),
+  [Grupp], [Kontroll], [Utn.], [Del],
+  ..r.detalj.filter(d => d.kontroll != "Spik i bandets ände").map(d => ([#d.grupp], [#d.kontroll], [#eta(d.eta, d.ok)], liten[#d.del])).flatten(),
 )
+// Krafterna i den styrande kombinationen per rad (N_c, M_y, M_z, V, kombination): r.detalj.
 
 #if r.sektioner.len() > 0 [
 == Delarna som inte klarar lasterna <snitt>
@@ -202,27 +201,108 @@ Stålband #r.band.b × #r.band.t mm S350GD+Z275, infällda och spikade med #r.ba
 
 = Förankring i bjälklaget <forankring>
 
-Balkmodellen håller varje syllnod och stolpfot fast i bjälklaget; reaktionerna där är krafterna som förankringen ska ta. #r.forankring.n_lyft av #r.forankring.n_upplag upplag lyfter i någon kombination, som mest #r.forankring.lyft kN (#r.forankring.lyft_del, #r.forankring.lyft_komb), och den största horisontalkraften i ett upplag är #r.forankring.hor kN (#r.forankring.hor_del). Stolparna under nock- och dalbalkarna prövas dessutom för K-03:s lyft (K-01:s minsta stödreaktion: vindlyft och snö fält för fält längs balken, som balkmodellen inte har) som en egen kombination med snöns $k_"mod"$, så att varje stolpe förankras för det största av de två: som mest #r.forankring.lyft03 kN (#r.forankring.lyft03_del).
+Vinden vill lyfta och skjuta stommen, mest där stålbanden slutar. Balkmodellen håller varje syllnod och stolpfot fast i bjälklaget, och reaktionerna där är krafterna som förankringen ska ta: som mest #r.forankring.lyft kN lyft (#r.forankring.lyft_del) och #r.forankring.hor kN i sidled (#r.forankring.hor_del). Stolparna under nock- och dalbalkarna förankras också för K-03:s lyft, som mest #r.forankring.lyft03 kN (#r.forankring.lyft03_del).
 
-*Lastvägen.* Under syllen ligger syllisolering (en tätande, kapillärbrytande list), som inte räknas i höjden eller i bärförmågan. Syllen hålls ned av betongbultarna genom den (modellen, minst en bult per syllbit, högst 300 mm från ändarna och 1 200 mm isär, \#88). Ytterväggarna står 30 mm utanför plattans kant (också vid plattan på marks fria kanter, där L-elementens rygg är kantisoleringen). Ytterväggarna med reglar 45×95 har därför syllen 45×120, som går 25 mm in under installationsskiktet: bulten sitter lodrätt i den inre remsan, #r.forankring.c_syll mm från betongens kant (i gavlarna med reglar 45×145 längre in). Bultarna genom vinkelbeslagen sitter i beslagens hål; når ett hål inte betongen med minst 35 mm till kanten borras bulten snett inåt, 45° eller 60° från lodlinjen, med snedbricka (#r.forankring.sneda_beslag av beslagens bultar): den går snett in längs väggen förbi beslagets andra bult. Mellan bultarna bär syllen lyftet från reglarna och banden i böjning: fritt upplagd mellan två bultar och konsol utanför den yttersta. Regeln hålls i syllen av #r.forankring.skruv snett genom regelns fot. Där syllen, bultarna eller skruvarna inte räcker har modellen vinkelbeslag #r.forankring.beslag på regelns eller stolpens fria sidor längs väggen (i hörnen på den vinkelräta väggens regel), fullt utskruvade i regeln och syllen, med en eller två betongbultar genom beslagets hål och syllen ned i plattan, och där inte ens två beslag räcker ett förankringsbeslag #r.forankring.halldon_namn på regelgruppens insida. Stolpar som står direkt på plattan har beslagen på plattan, för både lyftet och sidkraften. Beslagen för upplagets lyft direkt till sina bultar; syllen bär lyftet vid de andra upplagen. En syllbit utan egna bultar (ett kort stycke mellan reglarna) hålls av beslagen på den, vars bultar eller ankare går genom syllen: de andra upplagen på biten lyfter genom dem, och på säker sida tar varje sådant beslag hela deras lyft.
+#figure(image("fig_forankring_princip.svg", width: 100%), caption: [Förankringen vid väggens fot, princip.]) <fig-princip>
 
-Beslagen står i modellen (#r.forankring.n_beslag beslag vid #r.forankring.n_upplag_beslag upplag). Kravet räknas för varje upplag i alla kombinationer: beslag vid de upplag som lyfter mest, ett beslag, två eller två med två bultar vardera, tills syllarna, bultarna och skruvarna räcker. Kontrollen prövar modellens beslag mot lyftet och syllarna och bultarna med upplagen utan beslag.
+*Lastvägen* (@fig-princip[figur]). Regeln är skruvad i syllen, och syllen hålls ned av betongbultar genom den, minst en per syllbit och högst 1 200 mm isär. Mellan bultarna bär syllen lyftet i böjning. Där det inte räcker sitter vinkelbeslag på regeln med en bult genom syllen ned i plattan, och där inte ens två vinkelbeslag räcker ett förankringsbeslag. Stolpar som står direkt på plattan har beslagen på plattan. Ytterväggarnas syll är 45×120, så att bulten kan sitta #r.forankring.c_syll mm från plattans kant.
+// Syllisoleringen (tätande, kapillärbrytande list) räknas inte i höjden eller bärförmågan. Bultarna högst 300 mm från
+// syllens ändar och 1 200 mm isär (#88). Ytterväggarna står 30 mm utanför plattans kant (också vid plattan på marks fria
+// kanter, där L-elementens rygg är kantisoleringen); syllen 45×120 går 25 mm in under installationsskiktet och bulten
+// sitter lodrätt i den inre remsan (i gavlarna med reglar 45×145 längre in). Når ett beslags hål inte betongen med minst
+// 35 mm till kanten borras bulten snett inåt, 45° eller 60° från lodlinjen, med snedbricka (r.forankring.sneda_beslag
+// av beslagens bultar). Syllen räknas fritt upplagd mellan två bultar och som konsol utanför den yttersta. Beslagen
+// sitter på regelns eller stolpens fria sidor längs väggen (i hörnen på den vinkelräta väggens regel), fullt
+// utskruvade i regeln och syllen; förankringsbeslaget på regelgruppens insida. Beslagen för upplagets lyft direkt till
+// sina bultar, syllen bär lyftet vid de andra upplagen; en syllbit utan egna bultar hålls av beslagen på den, och på
+// säker sida tar varje sådant beslag hela bitens lyft. Kravet räknas för varje upplag i alla kombinationer: beslag vid
+// de upplag som lyfter mest, ett, två eller två med två bultar vardera, tills syllarna, bultarna och skruvarna räcker.
 
-*Bärförmågor* (vind, $k_"mod"$ #r.kmod.W):
-- *Betongbulten* M#r.forankring.d med bricka #r.forankring.bricka mm: krav på produkten $N_"Rd"$ ≥ #r.forankring.NRd kN (utdragning) och $V_"Rd"$ ≥ #r.forankring.VRd kN (stålet) i sprucken betong C25/30, med ett tillåtet kantavstånd på högst #r.forankring.cmin mm (IN-01). Brickans tryck mot syllen, $f_"c,90,d" A_"ef"$ (6.1.5, 30 mm längs fibrerna på var sida): #r.forankring.Rbricka kN. En sned bult bär lodrätt bärförmågan gånger cos(lutningen).
-- *Betongen kring bultarna och ankarna* (SS-EN 1992-4, sprucken betong C25/30 utan tilläggsarmering, $gamma_"Mc"$ 1,5), med varje bults avstånd $c$ till plattans kant ur modellen: konbrott i drag $N_"Rd,c"$ (7.2.1.4) och kantbrott i skjuvning $V_"Rd,c"$ (7.2.2.5), mot kanten och det dubbla längs den. Syllarnas bultar prövas med samverkan $(N slash N_"Rd,c")^(1,5) + (V slash V_"Rd,c")^(1,5) <= 1$; beslagens bultar och förankringsbeslagens ankare bär högst $N_"Rd,c"$ vid sitt kantavstånd (@betong).
-- *Bulten i syllen* i sidled (8.2.3, bulten fast i betongen som en tjock plåt, syllen 45 mm, $f_"h,k"$ = #r.forankring.fhk MPa): $F_"v,Rk"$ = #r.forankring.Fvk kN, $F_"v,Rd"$ = #r.forankring.Fvd kN per bult. Horisontalkraften i en syllbit delas på dess bultar och beslagens bultar.
-- *Syllen* flatt: $M_"Rd" = f_"m,d" k_h b h^2 slash 6$ med $h$ = 45 mm och $b$ = väggens bredd.
-- *Regeln i syllen*: #r.forankring.skruv, $f_"ax,k"$ 11 MPa och 40 mm gänga i syllen: #r.forankring.Rskruv kN.
-- *Vinkelbeslaget* (ETA-06/0106, databladet: två beslag $R_"1,k"$ = #r.forankring.R1k kN och $R_"2/3,k"$ = #r.forankring.R23k kN, med skruv CSA5,0×40, inte spik): #r.forankring.R1 kN uppåt och #r.forankring.R23 kN i sidled per beslag ($gamma_M$ 1,35). Bulten genom beslaget får beslagets kraft gånger #r.forankring.band för beslagets bändning. Ett beslag med en lodrät bult bär #r.forankring.Rkat.at(0) kN, två #r.forankring.Rkat.at(1) kN och två med två bultar vardera #r.forankring.Rkat.at(2) kN.
-- *Förankringsbeslaget* #r.forankring.halldon_namn (ETA-23/0813, databladet): $R_"1,k"$ = #r.forankring.hd_tra kN i träet med full spikning och #r.forankring.hd_stal kN i stålet. Ankaret sitter #r.forankring.hd_hef mm i plattan, där betongens konbrott bär #r.forankring.hd_betong kN långt från en kant (@betong); databladets värde för betongen förutsätter 132 mm i minst 200 mm betong och används inte. Kemankarets vidhäftning ska bära minst lika mycket. Sammanlagt #r.forankring.Rhd kN.
+*Bärförmågor* (dimensionerande, vind, $k_"mod"$ #r.kmod.W):
 
-#figure(table(
-  columns: (auto, auto, auto, auto, auto, auto, auto),
-  align: (left, right, right, right, right, right, right),
-  [Bult eller ankare], [Antal], [Minsta $c$ (mm)], [$h_"ef"$ (mm)], [$N_"Rd,c"$ (kN)], [$V_"Rd,c"$ mot kanten (kN)], [längs kanten (kN)],
-  ..r.forankring.betong.map(b => ([#b.namn], [#b.antal], [#b.c], [#b.hef], [#b.N], [#b.V], [#b.V2])).flatten(),
-), caption: [Betongens bärförmåga kring en bult vid det minsta kantavståndet i modellen.]) <betong>
+#table(
+  columns: (1.15fr, 1.6fr),
+  align: (left, left),
+  [Fästdon], [Bärförmåga],
+  [Regeln i syllen, #r.forankring.skruv snett], [#r.forankring.Rskruv kN drag],
+  [Betongbult M#r.forankring.d genom syllen, bricka #r.forankring.bricka], [#r.forankring.NRd kN drag och #r.forankring.VRd kN skjuvning (krav på produkten, IN-01); brickans tryck mot syllen #r.forankring.Rbricka kN; i sidled mot syllen #r.forankring.Fvd kN],
+  ..r.forankring.betong.map(b => ([Betongen kring #lower(b.namn.first())#b.namn.slice(1), #b.c mm från kanten], [#b.N kN drag, #b.V kN skjuvning mot kanten])).flatten(),
+  [Vinkelbeslag #r.forankring.beslag], [#r.forankring.R1 kN lyft och #r.forankring.R23 kN i sidled per beslag; ett beslag med en bult #r.forankring.Rkat.at(0) kN, två #r.forankring.Rkat.at(1) kN, två med två bultar vardera #r.forankring.Rkat.at(2) kN],
+  [Förankringsbeslag #r.forankring.halldon_namn], [#r.forankring.Rhd kN],
+)
+// Betongbultens krav gäller sprucken betong C25/30 med kantavstånd högst r.forankring.cmin mm. Brickans tryck
+// f_c,90,d A_ef (SS-EN 1995-1-1 6.1.5, 30 mm längs fibrerna på var sida); en sned bult bär lodrätt bärförmågan gånger
+// cos(lutningen). Betongen enligt SS-EN 1992-4, sprucken C25/30 utan tilläggsarmering, gamma_Mc 1,5: konbrott i drag
+// N_Rd,c (7.2.1.4) och kantbrott i skjuvning V_Rd,c (7.2.2.5) vid det minsta kantavståndet i modellen, längs kanten det
+// dubbla; syllarnas bultar med samverkan (N/N_Rd,c)^1,5 + (V/V_Rd,c)^1,5 ≤ 1, beslagens bultar och ankarna högst N_Rd,c.
+// Bulten i syllen i sidled: 8.2.3, bulten fast i betongen som en tjock plåt, syllen 45 mm, f_h,k r.forankring.fhk MPa.
+// Syllen flatt: M_Rd = f_m,d k_h b h²/6 med h = 45 mm. Regelns skruv: f_ax,k 11 MPa och 40 mm gänga i syllen.
+// Vinkelbeslaget ETA-06/0106, två beslag R_1,k r.forankring.R1k och R_2/3,k r.forankring.R23k kN med skruv CSA5,0×40
+// (inte spik), gamma_M 1,35; bulten får beslagets kraft gånger r.forankring.band för beslagets bändning.
+// Förankringsbeslaget ETA-23/0813: R_1,k r.forankring.hd_tra kN i träet med full spikning (20 LBA Ø4,0×60) och
+// r.forankring.hd_stal kN i stålet; ankaret M16 (EPO-FIX PLUS) r.forankring.hd_hef mm i plattan, där betongens konbrott
+// bär r.forankring.hd_betong kN långt från en kant; databladets betongvärde förutsätter 132 mm i minst 200 mm betong och
+// används inte. Kemankarets vidhäftning ska bära minst lika mycket.
+
+*Resultat.* Modellen har #r.forankring.n_beslag beslag vid #r.forankring.n_upplag_beslag upplag (@fig-forankring[figur]).
+
+#table(
+  columns: (1.4fr, 1.3fr, auto, 1fr),
+  align: (left, left, right, left),
+  [Del], [Kontroll], [Utnyttjande], [Var],
+  ..r.forankring.sammanf.map(s => ([#s.grupp.replace("Förankring: ", "")], [#s.kontroll], [#eta(s.eta, s.ok)], liten[#s.del])).flatten(),
+)
+
+#if not r.forankring.ok [*Rött:* #(r.forankring.bitar.filter(b => not b.ok).map(b => "syllen " + b.syll) + r.forankring.beslag_rader.filter(b => not b.ok).map(b => b.del + " (" + b.eta + ")")).join(", "). Förstärkningarna tas upp i \#146–\#148 och förankringsbeslagens kantavstånd i \#141. ]Bultarna och beslagen per syllbit och upplag står i @bilaga-forankring.
+
+#figure(image("fig_forankring.svg", width: 100%), caption: [Förankringen i plan: betongbultarna genom syllarna och modellens beslag.]) <fig-forankring>
+
+= Förband i knutpunkterna <forband>
+
+Balkmodellen har delarna ledat sammanfogade. Varje slag av knutpunkt har ett förband som ska föra över den största kraften i alla kombinationer:
+
+#text(size: 8pt)[#table(
+  columns: (1.15fr, auto, 1.35fr, 1.25fr, 1.15fr, auto),
+  align: (left, right, left, left, left, right),
+  [Knutpunkt], [Antal], [Förband], [Bärförmåga (vind)], [Största kraft], [Utn.],
+  ..r.forband.rader.map(k => ([#k.knut], [#k.antal], [#k.forband#if k.mer != "–" [ \ #text(fill: luma(90))[#k.mer]]], [#k.bar], [#k.kraft], [#eta(k.eta, k.ok)])).flatten(),
+  ..if r.forband.sidled_max != none { let s = r.forband.sidled_max; ([Nock- och dalbalk böjd i sidled], [#r.forband.sidled.len()], [limträet med plåtarna (K-01)], [med K-01:s utnyttjande lodrätt], [$M_z$ #s.Mz kNm, $V_y$ #s.Vy kN (#s.del)], [#eta(s.eta, s.ok)]) },
+)]
+
+Förbanden per knutpunkt står på R-02.
+// Takbalken vid takfoten: lyft, kraft längs och tvärs takbalken (längs väggen, r.forband.e mm över hammarbandet) med
+// samverkan F1/R1 + F2/R2 + F4/R4 ≤ 1 (r.forband.beslag). Vid nock- och dalbalkarna tar stålbandet över balken draget
+// mellan takbalkarna på var sida (utan takbalk mitt emot spikas bandet i limträets sida), trycket går i anliggning och
+// skruven snett in i balken tar lyftet (K-03). Där ett av takfallens band slutar på en takbalk nära takfoten drar
+// bandet takbalkens överkant längs väggen, 2–7 kN: isolerstoppet (45 mm på hammarbandet i varje fack) på den sida
+// takbalken dras mot skruvas ned i hammarbandet med r.forband.stopp_skruv; med n par dragkraften (F/n)/(2 cos 45°) i
+// sidled och vältningen F (h/2)/a i ändparet, a = 400 mm. Regelns topp prövas för delens ändkraft med väggskivornas
+// hörnkraft; skikten i en sammansatt stolpe tillsammans. Takbalkarnas krafter längs nock- och dalbalkarna böjer
+// balkarna i sidled, vilket K-01 inte räknar: limträets böjning max(η_K-01 + 0,7 η_sidled, 0,7 η_K-01 + η_sidled)
+// (6.1.6), skjuvningen sqrt(η_K-01² + η_sidled²) och plåtarnas normalspänning som summa (r.forband.sidled). Listorna
+// per takbalk och regel (fler spik, två skruvar, fyra skruv, vinkelbeslag, isolerstoppen) står på R-02. Regeln på
+// innerväggen 1A:s hammarband mot takbalken 1SO-T07 (forband_h02 i indata, R-02) för takfallets kraft i x, ca 11 kN.
+
+= Bruksgränstillståndet
+
+Takbalkarna: $w_"fin"$ = #r.bruks.tak.wfin mm ($w_G$ #r.bruks.tak.wG mm med krypning och $w_S$ #r.bruks.tak.wS mm) över spannet #r.bruks.tak.L mm, #r.bruks.tak.del: #eta(r.bruks.tak.eta, r.bruks.tak.ok) av $L slash 300$. Väggarnas överkant i karakteristisk vind: #r.bruks.drift.u mm vid höjden #r.bruks.drift.H mm (#r.bruks.drift.del, #r.bruks.drift.komb): #eta(r.bruks.drift.eta, r.bruks.drift.ok) av $H slash 300$.
+
+// Förutsättningar (utanför handlingen): stålbanden spikas i varje del de korsar och i ändarna (@band); skivorna som
+// räknas som skjuvskivor fästs som i @skivor (utegipsen, OSB:n i de bärande innerväggarna och i gaveln 1SV fram till
+// hörnstolparna, råsponten med två spikar per bräda och ströläkt, ströläkten fäst i varje takbalk); övriga skivor
+// monteras som vanligt och stagar reglarna och takbalkarna i den veka riktningen; gavelns och takets skivor håller
+// gavelns överkant och takstolens överram i sidled; takstolarnas ståndare fästs när taket är lagt, utan att
+// diagonalerna vilar på dem. Delar i rött förstärks eller ändras i modellen och K-04 räknas om.
+
+#pagebreak(weak: true)
+#counter(heading).update(0)
+#set heading(numbering: "A.1")
+#show heading.where(level: 1): it => {
+  v(4pt)
+  block(below: 5pt, text(size: 11pt, weight: "bold")[Bilaga #counter(heading).display() #h(4pt) #it.body])
+}
+
+= Förankringen per syllbit och upplag <bilaga-forankring>
 
 *Syllbitarna.* Böjningen och bultarnas drag av lyftet som syllen bär (vid upplagen utan beslag), horisontalkraften per bult och betongen kring bultarna:
 
@@ -235,8 +315,6 @@ Beslagen står i modellen (#r.forankring.n_beslag beslag vid #r.forankring.n_upp
 
 #liten[Bultarnas drag är andel av #r.forankring.Nbricka kN (betongbulten eller brickan, lodrätt för de sneda). Största drag i en bult #r.forankring.N_max kN, största skjuvning #r.forankring.V_max kN.]
 
-#figure(image("fig_forankring.svg", width: 100%), caption: [Förankringen i plan: betongbultarna genom syllarna och modellens beslag.])
-
 *Beslagen.* $u$ från väggens början (K-05:s system, väggens origo); kravet är beslagen som upplaget behöver, och utnyttjandet är lyftet (och för stolparna sidkraften) mot modellens beslag:
 
 #text(size: 8pt)[#table(
@@ -246,39 +324,4 @@ Beslagen står i modellen (#r.forankring.n_beslag beslag vid #r.forankring.n_upp
   ..r.forankring.beslag_rader.map(b => ([#b.del], [#b.u], [#b.lyft], [#b.H], [#b.modell], [#b.krav], [#eta(b.eta, b.ok)], [#b.komb])).flatten(),
 )]
 
-#liten[Förankringsbeslagen på ytterväggarnas reglar har ankaret 35 mm från plattans kant, där betongens konbrott begränsar dem (@betong); de som inte räcker och kantavståndet tas upp i \#141.]
-
-= Förband i knutpunkterna <forband>
-
-Balkmodellen har delarna ledat sammanfogade. Kraften som en del får av sin knutpunkt ska föras över av delens förband, och varje slag av knutpunkt har ett fästdon som prövas mot den största kraften i alla kombinationer. Takbalken vid takfoten prövas för lyft, kraft längs takbalken och kraft tvärs den (längs väggen, #r.forband.e mm över hammarbandet) med samverkan $F_1 slash R_1 + F_2 slash R_2 + F_4 slash R_4 <= 1$ (#r.forband.beslag). Vid nock- och dalbalkarna tar ett stålband över balken draget mellan takbalkarna på var sida (utan takbalk mitt emot spikas bandet i limträets sida på andra sidan), trycket går i anliggning mot balken och skruven snett in i balken tar lyftet (K-03). En takbalk som vilar på en nock- eller dalbalk prövas mot balken, också där en innervägg eller takstol når samma knutpunkt. Där ett av takfallens stålband slutar på en takbalk nära takfoten drar bandet takbalkens överkant längs väggen, 2–7 kN. Isolerstoppen (45 mm på hammarbandet i varje fack, upp till takbalkarnas överkant) ligger an mot takbalkens sidor i hela höjden: stoppet på den sida takbalken dras mot tar kraften och skruvas ned i hammarbandet med #r.forband.stopp_skruv (#r.forband.Fax_stopp kN axiellt per skruv vid vind). Med $n$ par: dragkraften i en skruv $(F slash n) slash (2 cos 45°)$ i sidled och vältningen $F (h slash 2) slash a$ i ändparet, $a$ = 400 mm mellan de yttre paren. Takbalkens beslag prövas då för lyftet och kraften längs takbalken. Regelns topp prövas för delens ändkraft med väggskivornas hörnkraft i knutpunkten från delens egen vägg (balkmodellen samlar skivans kantkraft i hörnen, och skivan är spikad i både regeln och hammarbandet); skikten i en sammansatt stolpe prövas tillsammans och andra delar i samma knutpunkt var för sig.
-
-Takbalkarnas krafter längs nock- och dalbalkarna böjer balkarna i sidled, vilket K-01 inte räknar. Balkmodellens böjning i sidled prövas i det samverkande tvärsnittet (limträet med plåtarna, limmade enligt K-01) och tvärkraften i limträet ensamt, tillsammans med K-01:s utnyttjande lodrätt: limträets böjning $max(η_"K-01" + 0.7 η_"sidled", 0.7 η_"K-01" + η_"sidled")$ (6.1.6), skjuvningen $sqrt(η_"K-01"^2 + η_"sidled"^2)$ (spänningarna möts i tvärsnittets mitt) och plåtarnas normalspänning som en summa.
-
-#text(size: 8pt)[#table(
-  columns: (auto, auto, auto, auto, auto, auto, auto),
-  align: (left, right, right, right, right, right, right),
-  [Balk], [$M_z$ (kNm)], [$V_y$ (kN)], [I sidled], [Limträ, böjning], [Limträ, skjuvning], [Plåtarna],
-  ..r.forband.sidled.map(s => ([#s.del], [#s.Mz], [#s.Vy], [#s.u], [#eta(s.eta_m, s.ok)], [#eta(s.eta_v, s.ok)], [#eta(s.eta_p, s.ok)])).flatten(),
-)]
-
-#text(size: 8pt)[#table(
-  columns: (1.1fr, auto, 1.3fr, 1.2fr, 1.1fr, auto, 1.1fr),
-  align: (left, right, left, left, left, right, left),
-  [Knutpunkt], [Antal], [Förband], [Bärförmåga (vind)], [Största kraft], [Utnyttjande], [Utöver det],
-  ..r.forband.rader.map(k => ([#k.knut], [#k.antal], [#k.forband], [#k.bar], [#k.kraft], [#eta(k.eta, k.ok)], [#k.mer])).flatten(),
-)]
-
-#liten[#if r.forband.stoppen != "" [Isolerstopp skruvat vid bandets ände (takbalk, stoppets sida, skruvpar, kraft längs väggen): #r.forband.stoppen. ]#if r.forband.utan_mittemot != "" [Bandet spikat i limträets sida (ingen takbalk mitt emot): #r.forband.utan_mittemot. ]Bandet över balken med fler spik per takbalk: #r.forband.fler_spik. Två skruvar för lyftet: #r.forband.tva_skruvar. Fyra skruv (två på var sida) i regelns topp (drag, kN): #r.forband.fyra_skruv. Vinkelbeslag i regelns topp (drag, kN): #r.forband.med_beslag.#if r.forband.over != "" [ Takbalkar vid takfoten där två universalbeslag inte räcker: #r.forband.over. De får ett förstärkt förband (\#119).]]
-
-= Bruksgränstillståndet
-
-Takbalkarna: $w_"fin"$ = #r.bruks.tak.wfin mm ($w_G$ #r.bruks.tak.wG mm med krypning och $w_S$ #r.bruks.tak.wS mm) över spannet #r.bruks.tak.L mm, #r.bruks.tak.del: #eta(r.bruks.tak.eta, r.bruks.tak.ok) av $L slash 300$. Väggarnas överkant i karakteristisk vind: #r.bruks.drift.u mm vid höjden #r.bruks.drift.H mm (#r.bruks.drift.del, #r.bruks.drift.komb): #eta(r.bruks.drift.eta, r.bruks.drift.ok) av $H slash 300$.
-
-= Förutsättningar och åtgärder <atgarder>
-
-- Stålbanden spikas i varje del de korsar och i ändarna med spiken i @band. Syllarna, reglarna och stolparna förankras i bjälklaget enligt @forankring: betongbultarna genom syllarna, skruvarna i reglarnas fötter, vinkelbeslagen och de särskilda förankringsbeslagen.
-- Skivorna som räknas som skjuvskivor (@skivor) fästs som där: utegipsen, OSB:n i de bärande innerväggarna och i gaveln 1SV (fram till hörnstolparna) och råsponten med två spikar per bräda och ströläkt, ströläkten fäst i varje takbalk. Övriga skivor monteras som vanligt; alla stagar reglarna och takbalkarna i den veka riktningen.
-- Gavelns och takets skivor håller gavelns överkant och takstolens överram i sidled och för krafterna i @modell till gavelns hörn och till takplanet.
-- Regeln 45×95 på innerväggen 1A:s hammarband (#r.forband_h02.regel) ligger an mot takbalken #r.forband_h02.takbalk och för takfallets kraft i x till 1A längs lutningen (balkmodellen har dem på en systemlinje). Förbanden tar takbalkens kraft vid takfoten, ca 11 kN längs lutningen: #r.forband_h02.ned och #r.forband_h02.at("in"), mitt i anliggningen (18 mm över takbalkens underkant, kantavstånd minst 3$d$, SS-EN 1995-1-1 tabell 8.2), $F_"v,Rd"$ ≈ 1,1 kN per skruv (8.6, k#sub[mod] 0,9), #r.forband_h02.antal skruv i varje förband.
-- Takstolarnas ståndare bär inte takstolen: de fästs när taket är lagt, utan att diagonalerna vilar på dem.
-#if not r.alla_ok [- Delarna i rött i avsnitt 1 och 5 ska förstärkas eller ändras i modellen, och K-04 räknas om.]
+#liten[Förankringsbeslagen på ytterväggarnas reglar har ankaret 35 mm från plattans kant, där betongens konbrott begränsar dem; de som inte räcker och kantavståndet tas upp i \#141.]

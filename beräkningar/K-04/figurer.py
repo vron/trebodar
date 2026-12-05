@@ -1,4 +1,5 @@
-"""Figurerna i K-04: balkmodellen i 3D med stålbanden och utnyttjandet, och planen med väggarnas band."""
+"""Figurerna i K-04: balkmodellen i 3D med stålbanden och utnyttjandet, planen med väggarnas band, förankringen i
+plan och en principskiss av förankringen vid väggens fot."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -78,7 +79,7 @@ def plan(N: Natverk, K: dict[str, Any], fil: Path) -> None:
             ax.plot([b.a[0], b.b[0]], [b.a[1], b.b[1]], color="k", lw=0.8, ls=(0, (4, 2)), zorder=2)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.plot([], [], color=BLA, lw=1.4, label="stålband i väggen (i plan)")
+    ax.plot([], [], color=BLA, lw=1.4, label="väggfält med stålband i kryss")
     ax.plot([], [], color=BLA, lw=0.6, alpha=0.6, label="stålband i takfallet")
     ax.plot([], [], color="k", lw=0.8, ls=(0, (4, 2)), label="nock- och dalbalkar")
     ax.legend(loc="upper right", frameon=False, fontsize=7)
@@ -204,5 +205,86 @@ def forankring(N: Natverk, FA: dict[str, Any], BV: dict[str, Any], fil: Path) ->
     ax.axis("off")
     ax.legend(loc="upper right", frameon=False, fontsize=7)
     fig.tight_layout(pad=0.1)
+    fig.savefig(fil)
+    plt.close(fig)
+
+
+BETONG, CELLPLAST, TRA = "#d6d6d2", "#f1ede4", "#e8d3a6"
+
+
+def forankring_princip(c_syll: float, fil: Path) -> None:
+    """Principskiss av förankringen vid ytterväggens fot: till vänster en sektion mellan reglarna (syllen 45×120 på
+    syllisolering, betongbulten c_syll mm från plattans kant, väggen 30 mm utanför kanten), till höger väggen sedd
+    utifrån med ett kryss av stålband, lyftet vid bandets ände, bultarna i syllen och beslagen."""
+    from matplotlib.patches import Polygon, Rectangle
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": (1.0, 1.7)})
+
+    def box(ax, x0, y0, b, h, fc, ls="-", lw=0.6, ec="#444", z=1):
+        ax.add_patch(Rectangle((x0, y0), b, h, facecolor=fc, edgecolor=ec, lw=lw, ls=ls, zorder=z))
+
+    # sektionen, mm; x från plattans kant inåt, y från plattans överkant
+    box(a1, 0, -150, 230, 150, BETONG)
+    box(a1, -30, -150, 30, 150, CELLPLAST)
+    box(a1, -30, 0, 120, 5, "#555", lw=0)
+    box(a1, -30, 5, 120, 45, TRA)
+    box(a1, -30, 50, 95, 170, "none", ls=(0, (3, 2)))
+    box(a1, 65, 50, 45, 170, "none", ec="#999", ls=(0, (1, 2)))
+    box(a1, c_syll - 25, 50, 50, 5, "#666", lw=0)
+    a1.plot([c_syll, c_syll], [62, -90], color="#222", lw=2.2, solid_capstyle="butt", zorder=4)
+    box(a1, c_syll - 9, 55, 18, 9, "#333", lw=0, z=5)
+    a1.annotate("", xy=(0, -118), xytext=(c_syll, -118), arrowprops=dict(arrowstyle="<->", lw=0.6))
+    a1.text(c_syll / 2, -112, f"{c_syll:.0f}", ha="center", fontsize=7)
+    a1.annotate("", xy=(-30, 238), xytext=(0, 238), arrowprops=dict(arrowstyle="<->", lw=0.6))
+    a1.text(-15, 244, "30", ha="center", fontsize=7)
+    a1.plot([0, 0], [0, 250], color="#888", lw=0.4, ls=(0, (2, 2)))
+    for txt, xy, xt in (("regel 45×95 (bakom)", (10, 160), (125, 190)),
+                        ("installationsskikt", (88, 120), (125, 140)),
+                        ("syll 45×120 på syllisolering", (60, 28), (125, 88)),
+                        ("betongbult M12 med bricka", (c_syll, 20), (125, 40)),
+                        ("betongplattan", (180, -70), (125, -40)),
+                        ("kantisolering", (-15, -75), (-110, -130))):
+        a1.annotate(txt, xy=xy, xytext=xt, fontsize=6.8, va="center",
+                    arrowprops=dict(arrowstyle="-", lw=0.4, color="#555"))
+    a1.set_xlim(-120, 330)
+    a1.set_ylim(-160, 260)
+    a1.set_aspect("equal")
+    a1.axis("off")
+    a1.set_title("Sektion mellan reglarna (mm)", fontsize=8)
+
+    # väggen sedd utifrån, princip (beslagen förstorade)
+    L, H, cc = 2400.0, 2400.0, 600.0
+    a2.add_patch(Rectangle((-150, -170), L + 300, 170, facecolor=BETONG, edgecolor="#444", lw=0.6, zorder=0))
+    box(a2, 0, 0, L, 45, TRA)
+    box(a2, 0, H - 45, L, 45, TRA)
+    for x in np.arange(0, L + 1, cc):
+        box(a2, min(max(x - 22.5, 0), L - 45), 45, 45, H - 90, TRA)
+    a2.plot([45, 1177.5], [45, H - 45], color=BLA, lw=1.6, zorder=3)
+    a2.plot([45, 1177.5], [H - 45, 45], color=BLA, lw=1.6, zorder=3)
+    for x in (300, 900, 1500, 2100):
+        a2.plot([x, x], [-110, 70], color="#222", lw=1.8, zorder=4)
+    # vinkelbeslag vid bandets nedre ände (på regelns sida) och förankringsbeslag vid regeln mitt i väggen
+    a2.add_patch(Polygon([(45, 45), (45, 330), (75, 330), (75, 75), (260, 75), (260, 45)], closed=True,
+                         facecolor="#6b6b6b", edgecolor="none", zorder=5))
+    a2.plot([170, 170], [-110, 95], color="#222", lw=1.8, zorder=6)
+    box(a2, 1222.5, 45, 70, 520, "#6b6b6b", lw=0, z=5)
+    a2.plot([1257, 1257], [-130, 80], color="#222", lw=2.2, zorder=6)
+    a2.annotate("", xy=(-60, 700), xytext=(-60, 150), arrowprops=dict(arrowstyle="-|>", color=ROD, lw=1.3))
+    a2.text(-110, 760, "lyft", color=ROD, fontsize=6.8, ha="center")
+    a2.annotate("", xy=(800, H + 170), xytext=(150, H + 170), arrowprops=dict(arrowstyle="-|>", color="#555", lw=1.0))
+    a2.text(150, H + 240, "vind", fontsize=6.8, color="#555")
+    xt = L + 250
+    for txt, xy, yt in (("stålband i kryss, spikat i\nvarje del och i ändarna", (870, 1900), 1950),
+                        ("förankringsbeslag där två\nvinkelbeslag inte räcker", (1292, 450), 1250),
+                        ("vinkelbeslag med bult\nvid bandets ände", (220, 180), 650),
+                        ("betongbult genom syllen,\nhögst 1 200 isär", (2100, 40), 150),
+                        ("syllen bär lyftet mellan\nbultarna i böjning", (1800, 25), -350)):
+        a2.annotate(txt, xy=xy, xytext=(xt, yt), fontsize=6.8, va="center",
+                    arrowprops=dict(arrowstyle="-", lw=0.4, color="#555"))
+    a2.set_xlim(-300, L + 1500)
+    a2.set_ylim(-500, H + 320)
+    a2.set_aspect("equal")
+    a2.axis("off")
+    a2.set_title("Väggen sedd utifrån (princip, beslagen förstorade)", fontsize=8)
+    fig.tight_layout(pad=0.2)
     fig.savefig(fil)
     plt.close(fig)

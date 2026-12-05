@@ -636,6 +636,10 @@ def _forbandsrader(utdrag: dict) -> list[list[str]]:
             k4["forband"]["med_beslag"] + " (drag, kN)", "K-04"]] if k4["forband"].get("med_beslag") else []),
         *([["Bandet över nock- och dalbalken utan takbalk mitt emot", "Bandet spikas i limträets sida på andra sidan",
             k4["forband"]["utan_mittemot"], "K-04"]] if k4["forband"].get("utan_mittemot") else []),
+        *([["Bandet över nock- och dalbalken med fler spik", f"{bd['spik']} per takbalk på var sida",
+            k4["forband"]["fler_spik"], "K-04"]] if k4["forband"].get("fler_spik") else []),
+        *([["Takbalk mot nock- och dalbalk med två förankringsskruvar", f"Två skruv {fb['lyft_skruv']} snett genom "
+            "takbalken in i balken", k4["forband"]["tva_skruvar"], "K-04"]] if k4["forband"].get("tva_skruvar") else []),
         ["Takstolarnas fötter och topp", f"Prefabricerade, {fb['plat']} på båda sidor",
          "Plåt i fötterna: " + ", ".join(f"{k} {r['platfot']}" for k, r in st)
          + "; i toppen " + ", ".join(sorted({r['plattopp'] for _, r in st if r['plattopp'] != '–'})), "K-03"],

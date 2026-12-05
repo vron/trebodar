@@ -411,6 +411,8 @@ forb = {
     "sidled": [{"del": r["del"], "Mz": fmt(r["Mz"] / 1e6, 1), "Vy": fmt(r["Vy"] / 1e3, 1), "u": pct(r["u_sidled"]),
                 "eta_m": pct(r["eta_m"]), "eta_v": pct(r["eta_v"]), "eta_p": pct(r["eta_p"]), "ok": r["eta"] <= 1.0}
                for r in SIDLED],
+    "sidled_max": ({"del": (_sm := max(SIDLED, key=lambda r: r["eta"]))["del"], "Mz": fmt(_sm["Mz"] / 1e6, 1),
+                    "Vy": fmt(_sm["Vy"] / 1e3, 1), "eta": pct(_sm["eta"]), "ok": _sm["eta"] <= 1.0} if SIDLED else None),
     "ok": FB["ok"]}
 forb["sammanf"] = [{"grupp": "Förband: " + r["knut"][0].lower() + r["knut"][1:], "kontroll": r["forband"].split(",")[0].split(";")[0],
                     "eta": r["eta"], "ok": r["ok"],
@@ -425,6 +427,7 @@ bruks["drift"]["ok"] = B["drift"]["eta"] <= 1
 alla_ok = all(r["ok"] for r in sammanf) and bruks["tak"]["ok"] and bruks["drift"]["ok"] and fa_ok and forb["ok"]
 figurer.modell(N, K, HERE / "fig_modell.svg")
 figurer.forankring(N, FA, BV, HERE / "fig_forankring.svg")
+figurer.forankring_princip(min(b["kant"] for b in FA["bitar"]), HERE / "fig_forankring_princip.svg")
 figurer.plan(N, K, HERE / "fig_plan.svg")
 
 # snitt genom delarna som inte klarar lasterna: väggen (med takstolen) som delen står i, annars ett lodrätt snitt
