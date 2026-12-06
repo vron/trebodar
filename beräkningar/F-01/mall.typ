@@ -24,7 +24,6 @@
 #set table(stroke: (x, y) => (top: if y == 0 { 0.6pt } else { 0.3pt + luma(170) }, bottom: 0.6pt), inset: (x: 4pt, y: 2.4pt))
 #show table.cell.where(y: 0): set text(weight: "bold")
 #show table: it => pad(top: 3pt, bottom: 3pt, it)
-#let liten(body) = text(size: 8.5pt, body)
 
 // ---------------------------------------------------------------- titelblock
 #table(

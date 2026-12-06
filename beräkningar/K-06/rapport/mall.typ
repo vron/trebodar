@@ -139,7 +139,7 @@ TG 2216 godkänner Kub för väggar mot jord. Ett av de redovisade fallen är v�
   [Lodräta järn], [På insidan, från bottenplattan upp till bjälklagets överkantsnät: #A.txt i #D.armlist.tat\; #D.armlist.gles_txt i #D.armlist.gles], [TG 2216 anger Ø10 s300; tätare där packningstrycket kräver det (@barformaga, @fasad)],
   [Startjärn], [#A.start på utsidan, #M.start_ned mm ned i kantbalken (bockade) och 1 200 mm upp i väggen], [TG 2216],
   [Vinkeljärn till bjälklaget], [Ø10 med samma avstånd som de lodräta järnen, 650 mm ned i väggen och 500 mm in i bjälklaget under överkantsnätet; gjuts in med väggen], [TG 2216 anger Ø10 s300; pos 14 på R-06],
-  [Hörn och anslutningar], [Vinkeljärn Ø10, 750 mm åt var håll, vid båda ytorna; skarvar minst #M.skarv mm], [TG 2216 figur 5–7; R-05 detalj C och D],
+  [Hörn och anslutningar], [Vinkeljärn Ø10, 750 mm åt var håll, i anslutningarna 900 mm längs den genomgående väggen, vid båda ytorna; skarvar minst #M.skarv mm], [TG 2216 figur 5–7; R-05 detalj C och D],
   [Öppningar], [2 Ø12 längs sidorna och under bröstningen, förankrade 600 mm förbi öppningen. Öppningarna går upp till bjälklaget, som har fri kant över dem (K-05)], [TG 2216],
   [Innerväggar], [Vågräta järn som ovan, startjärn #A.start och lodräta järn #D.inre.arm i kärnans mitt, de lodräta från bottenplattan upp under bjälklagets överkantsnät], [Inget jordtryck; gjuts med ytterväggarna (@vert)],
 )
@@ -296,7 +296,7 @@ Dygn efter gjutningen, minst 3. Frostfri: betongen ska skyddas mot frost tills d
 
 Utförandet står på R-04 (sektionerna A–C och detalj D) och R-05 (sektion A och detalj C–D).
 // Det undre skiktet (lika tjockt som L-elementens fot) ligger helt i hela källaren, också under balkarna och plintarna,
-// så att inget skärs ur det; S300 i hörnet inom M.zon × M.zon m, två skivor 600 × 1 200 (figur 6). Plastfolien ligger i
+// så att inget skärs ur det; S300 i hörnet inom M.zon × M.zon m, två skivor 600 × 1 200 (figuren med bottenplattan). Plastfolien ligger i
 // ett plan över hela ytan, U.folie mm under överkant: mellan det undre skiktet och de övre (Plattor.pdf), under balkarna
 // och plintarna och ut över L-elementens fot, med minst 200 mm tejpade överlapp (R-04). Bottenplattan är U.H mm hög.
 // L-elementet: ryggen U.l_ben mm, avfasad 45° i ovankant, U.fas mm bred upptill; betongen börjar innanför ryggen och
@@ -306,7 +306,7 @@ Utförandet står på R-04 (sektionerna A–C och detalj D) och R-05 (sektion A 
 // Plintarna: trycket på cellplasten under dem blir ungefär lika stort som under väggarna. Fotplåt 200 × 200 × 15 S355
 // med fyra svetsbultar Ø13, L = 75 mm, ingjutna i plintens överkant; vid P7 två rör på en gemensam fotplåt
 // 280 × 200 × 15 (K-05); röret bär bara tryck, och bultarna håller det på plats. Golvvärmeslangarna fästs i
-// underkantsnätet. Detaljsektionen (förr figur 4) och den lokala armeringen (förr figur 7) står på R-04 och R-05.
+// underkantsnätet. Detaljsektionen vid kantbalken och den lokala armeringen står på R-04 och R-05.
 
 == Beräkningsmodell
 
@@ -394,7 +394,7 @@ Väggarna sätter sig långtid #P3.w.vagg mm och rören #P3.w.ror mm, alltså v�
 
 Med väggarna och rören som fjädrar på en bottenplatta som sätter sig blir K-05:s stödmoment vid väggändarna mindre, eftersom de är toppar från stela upplagslinjer. Lasterna fördelas också om något mellan rör och väggar.
 - *Böjning:* moment utjämnat över 250 mm mot K-05:s armering med tilläggsjärn ger #P3.topp.ok i överkant och #P3.topp.uk i underkant. Samma mått med K-05:s egen omhyllning ger #P3.topp.ok5 och #P3.topp.uk5. K-05:s armering räcker alltså även med sättningar och kärnans krympning.
-- *Rörlaster:* de blir högst #D.ror.max_kvot större än i K-05 (#D.ror.namn), för de lätt belastade rören #D.ror.okade (kN, samverkan / K-05). Med lasten här blir genomstansningen i K-05 som mest #D.ror.utn (#D.ror.utn_namn) och med armeringen 10 mm för lågt #D.ror.lag (#D.ror.lag_namn).
+- *Rörlaster:* de blir högst #D.ror.max_kvot större än i K-05 (#D.ror.namn), för de lätt belastade rören #D.ror.okade (kN, samverkan / K-05). Med lasten här blir genomstansningen i K-05 som mest #D.ror.utn (#D.ror.utn_namn) och med armeringen 10 mm för lågt #if D.ror.ok [#D.ror.lag] else [#text(fill: rgb("#b5463a"), weight: "bold")[#D.ror.lag]] (#D.ror.lag_namn).
 // K-05:s krav: 5 % marginal och under 100 % med armeringen 10 mm för lågt. Uppfyllt med lasterna här: D.ror.ok; vid
 // P4 är det inte uppfyllt, tilläggsjärnen i överkant vid röret ska ökas (#118).
 - *Väggarna:* lasten fördelas om mellan väggarna. Väggar som får mer last än med K-05:s stela upplagslinjer: #D.vagglast.storre. Kontrollen i @vert använder det största av de två.

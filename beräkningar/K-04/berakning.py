@@ -291,8 +291,14 @@ bit_ut = [{"vagg": b["vagg"], "syll": b["syll"], "langd": fmt(b["langd"], 0),
            "M": pct(b["eta_M"]) if b["eta_M"] else "–", "N": pct(b["eta_N"]) if b["eta_N"] else "–",
            "H": fmt(b["H"] / 1e3, 1), "V": fmt(b["V_bult"] / 1e3, 1), "uH": pct(b["eta_H"]), "beslag": str(b["beslag"]),
            "uB": pct(b["eta_B"]) if b["eta_B"] else "–", "kant": fmt(b["kant"], 0) if b["kant"] < 1000 else "–",
+           "okM": b["eta_M"] <= 1.0, "okN": b["eta_N"] <= 1.0, "okH": b["eta_H"] <= 1.0, "okB": b["eta_B"] <= 1.0,
            "ok": (max(b["eta_M"], b["eta_N"], b["eta_H"], b["eta_S"], b["eta_B"]) <= 1.0
-                  and b["kant"] >= IN["forankring"]["bult_cmin"] - 0.5)}
+                  and b["kant"] >= IN["forankring"]["bult_cmin"] - 0.5),
+           # det som inte räcker, till rapportens röda lista
+           "fel": ", ".join([f"böjning {pct(b['eta_M'])}"] * (b["eta_M"] > 1.0) + [f"bultens drag {pct(b['eta_N'])}"] * (b["eta_N"] > 1.0)
+                            + [f"skjuvning {pct(b['eta_H'])}"] * (b["eta_H"] > 1.0) + [f"betongen {pct(b['eta_B'])}"] * (b["eta_B"] > 1.0)
+                            + [f"regelns skruvar {pct(b['eta_S'])}"] * (b["eta_S"] > 1.0)
+                            + [f"bultens kantavstånd {fmt(b['kant'], 0)} mm"] * (b["kant"] < IN["forankring"]["bult_cmin"] - 0.5))}
           for b in sorted(FA["bitar"], key=lambda b: (b["vagg"], b["syll"]))]
 beslag_ut = [{"del": b["del"], "u": fmt(b["u"], 0) if b["u"] == b["u"] else "–", "lyft": fmt(b["lyft"] / 1e3, 1),
               "H": fmt(b["Hmax"] / 1e3, 1) if b["sidled"] else "–", "komb": b["komb"], "modell": b["modell"],
@@ -345,7 +351,7 @@ _bs = max(FA["beslag"], key=lambda b: b["eta"])
 forank["sammanf"] = [
     {"grupp": "Förankring: syllarna", "kontroll": "Böjning mellan bultarna", "eta": pct(_bM["eta_M"]),
      "ok": _bM["eta_M"] <= 1.0, "del": _bM["syll"]},
-    {"grupp": "Förankring: betongbultarna", "kontroll": "Drag och skjuvning, skruvarna",
+    {"grupp": "Förankring: bultarna och regelns skruvar", "kontroll": "Drag och skjuvning",
      "eta": pct(max(_bN["eta_N"], _bN["eta_H"], _bN["eta_S"])),
      "ok": max(_bN["eta_N"], _bN["eta_H"], _bN["eta_S"]) <= 1.0, "del": _bN["syll"]},
     {"grupp": "Förankring: betongen kring syllarnas bultar", "kontroll": "Konbrott och kantbrott",

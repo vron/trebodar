@@ -62,8 +62,8 @@ STOLPLAGEN = {
     "LA1": (4540, 40), "LA2": (9270, 40), "LA3": (9342, 1018), "LA4": (13770, 1040), "LA5": (40, 3630),
     "LA6": (4495, 3585), "LA7": (9540, 12470), "LA8": (13770, 12470), "LA9": (40, 15835), "LA10": (4270, 15835),
 }
-# Trappan (trä, brant, i trapphålet): står på källarens golv vid hålets västra kortsida och hänger i överkant på den
-# östra, vid väggen 2B; halva trappan på den östra kortsidan.
+# Trappan (trä, brant, i trapphålet): står på källarens golv vid hålets ena kortsida och hänger i överkant på den
+# andra, vid väggen 2B; halva trappan på den kortsidan.
 TRAPPA = dict(langd=2.07, bredd=0.83, g=1.0, q=2.0)      # horisontell längd [m], bredd [m], kN/m² i plan
 # Kaminen och dess murade skorsten på plan 1 (modellen: 1 055 × 502 mm i allrummets hörn mellan väggarna 2C och 2B,
 # från golvet till innertaket, #145): insatsen Rais 600:2 ca 130 kg, lättbetong 100 ca 30 kg, kalciumsilikat ca 160 kg,
@@ -330,7 +330,7 @@ def ytterväggar():
 
 # ------------------------------------------------------------------ övriga linjelaster
 def linjelaster():
-    """qD2 från dalbalk 2 via bärande vägg på plan 1 (K-01), trappan på trapphålets östra kortsida och kaminen."""
+    """qD2 från dalbalk 2 via bärande vägg på plan 1 (K-01), trappan på trapphålets kortsida vid väggen 2B och kaminen."""
     ll = G["linjelaster"]
     L = []
     lyft = K01["D2"]["vagg_lyft"] / (K01["D2"]["vagg"][1] / 1000)      # kN/m
@@ -346,7 +346,7 @@ def linjelaster():
     qk = 0.5 * tr["langd"] * tr["q"] * tr["bredd"] / (abs(y1 - y0) / 1000)
     x = max(x0, x1)
     L.append(dict(namn="qT", pl=[(x, y0), (x, y1)], gk=gk, sk=0.0, qk=qk, wd=0.0, skropp={},
-                  text="trappan, halva trappan hänger på hålets östra kortsida"))
+                  text="trappan, halva trappan hänger på hålets kortsida vid väggen 2B"))
     km = KAMIN
     L.append(dict(namn="qK", pl=[(km["x"], km["y0"]), (km["x"], km["y1"])], gk=km["G"] / ((km["y1"] - km["y0"]) / 1000),
                   sk=0.0, qk=0.0, wd=0.0, skropp={}, text="kaminen och dess murade skorsten"))

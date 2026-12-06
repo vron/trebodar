@@ -91,7 +91,7 @@ Lasterna läggs på stommens ytor och förs till de bärande delarna.
 
 == Vertikala laster till bjälklaget
 
-Stolparna och takstolarna, bjälklaget under dem och plintarna är dimensionerade med handräkningarna i K-03 och K-05. Här jämförs de med balkmodellens krafter. #if r.kvot_over.len() == 0 [Balkmodellen ger högst #r.kvot_max av K-05:s last i stolparna (kolumnen _Kvot_), så handräkningarna ligger på säker sida och deras laster används.] else [Balkmodellen ger mer än K-05:s last i #r.kvot_over.join(", ", last: " och ") (rött); K-05 räknas om med dem.] Väggar som står under nock- och dalbalkarna bär en del av balkarnas last, som handräkningarna lägger på stolparna och takstolarna. För takstolarna räknar K-03 dragbandet och fotens förband för det största av handräkningen och balkmodellen.
+Stolparna och takstolarna, bjälklaget under dem och plintarna är dimensionerade med handräkningarna i K-03 och K-05. Här jämförs de med balkmodellens krafter. #if r.kvot_over.len() == 0 [Balkmodellen ger högst #r.kvot_max av K-05:s last i stolparna (kolumnen _Kvot_), så handräkningarna ligger på säker sida och deras laster används.] else [Balkmodellen ger mer än K-05:s last i #r.kvot_over.join(", ", last: " och ") (rött); K-05 räknas om med dem.] Väggar som står under nock- och dalbalkarna bär en del av balkarnas last, som handräkningarna lägger på stolparna och takstolarna. För takstolarna räknar K-03 dragbandet och fotens förband för det största av handräkningen och balkmodellen. Kolumnen _Max_ är det största $N_"Ed"$ i alla kombinationer, också med vind som huvudlast.
 // Kolumnerna: karakteristiska G och S1 i balkmodellen, dimensionerande N_Ed med snö som huvudlast mot K-05:s last, och det
 // största N_Ed i alla kombinationer (Max; med vind som huvudlast får stolparna i stålbandens fält bandens vertikala kraft).
 // Rött: stolpar där balkmodellen ger mer än K-05 (beräkningen stoppar då) och takstolar där den ger mer än K-03.
@@ -198,6 +198,7 @@ Stålband #r.band.b × #r.band.t mm S350GD+Z275, infällda och spikade med #r.ba
   [Band], [$N_"Ed"$ (kN)], [$F_"v,Rd"$ (kN)], [Spik per ände], [Del],
   ..r.band.rader.map(b => ([#b.grupp], [#b.N], [#b.FvRd], [#b.n], liten[#b.del])).flatten(),
 )
+// Så många spik får inte plats i en rad på 45 mm vid regelns och syllens ände: #153.
 
 = Förankring i bjälklaget <forankring>
 
@@ -253,7 +254,7 @@ Vinden vill lyfta och skjuta stommen, mest där stålbanden slutar. Balkmodellen
   ..r.forankring.sammanf.map(s => ([#s.grupp.replace("Förankring: ", "")], [#s.kontroll], [#eta(s.eta, s.ok)], liten[#s.del])).flatten(),
 )
 
-#if not r.forankring.ok [*Rött:* #(r.forankring.bitar.filter(b => not b.ok).map(b => "syllen " + b.syll) + r.forankring.beslag_rader.filter(b => not b.ok).map(b => b.del + " (" + b.eta + ")")).join(", "). Förstärkningarna tas upp i \#146–\#148 och förankringsbeslagens kantavstånd i \#141. ]Bultarna och beslagen per syllbit och upplag står i @bilaga-forankring.
+#if not r.forankring.ok [*Rött:* #(r.forankring.bitar.filter(b => not b.ok).map(b => "syllen " + b.syll + " (" + b.fel + ")") + r.forankring.beslag_rader.filter(b => not b.ok).map(b => "upplaget " + b.del + " vid " + b.u + " mm (" + (if b.eta == "saknas" { "beslag saknas" } else { b.eta }) + ")")).join(", "). Förstärkningarna tas upp i \#146–\#148 och förankringsbeslagens kantavstånd i \#141. ]Bultarna och beslagen per syllbit och upplag står i @bilaga-forankring.
 
 #figure(image("fig_forankring.svg", width: 100%), caption: [Förankringen i plan: betongbultarna genom syllarna och modellens beslag.]) <fig-forankring>
 
@@ -297,7 +298,7 @@ Takbalkarna: $w_"fin"$ = #r.bruks.tak.wfin mm ($w_G$ #r.bruks.tak.wG mm med kryp
 
 #pagebreak(weak: true)
 #counter(heading).update(0)
-#set heading(numbering: "A.1")
+#set heading(numbering: "A.1", supplement: [bilaga])
 #show heading.where(level: 1): it => {
   v(4pt)
   block(below: 5pt, text(size: 11pt, weight: "bold")[Bilaga #counter(heading).display() #h(4pt) #it.body])
@@ -311,7 +312,7 @@ Takbalkarna: $w_"fin"$ = #r.bruks.tak.wfin mm ($w_G$ #r.bruks.tak.wG mm med kryp
   columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: (left, left, right, right, right, right, right, right, right, right, right),
   [Vägg], [Syll], [Längd (mm)], [Bultar], [Böjning], [Bultens drag], [$H$ (kN)], [per bult (kN)], [Skjuvning], [Betongen], [Beslag],
-  ..r.forankring.bitar.map(b => ([#b.vagg], [#b.syll], [#b.langd], [#b.bultar], [#eta(b.M, b.ok)], [#b.N], [#b.H], [#b.V], [#b.uH], [#b.uB], [#b.beslag])).flatten(),
+  ..r.forankring.bitar.map(b => ([#b.vagg], [#b.syll], [#b.langd], [#b.bultar], [#eta(b.M, b.okM)], [#eta(b.N, b.okN)], [#b.H], [#b.V], [#eta(b.uH, b.okH)], [#eta(b.uB, b.okB)], [#b.beslag])).flatten(),
 )
 
 #liten[Bultarnas drag är andel av #r.forankring.Nbricka kN (betongbulten eller brickan, lodrätt för de sneda). Största drag i en bult #r.forankring.N_max kN, största skjuvning #r.forankring.V_max kN.]

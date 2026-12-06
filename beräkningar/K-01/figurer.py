@@ -248,10 +248,7 @@ def rita_balk(path, B, A, env, rad, BOKST):
         elif strava and abs(s - strava[1]) < 1e-6:
             pw = 0.0055 * L
             x0, y0 = strava[0] + pw, -1.05
-            dx, dy = s - x0, 0 - y0
-            n = math.hypot(dx / L * 12, dy) or 1
-            ox, oy = 0.0045 * L * dy / n, -0.09 * (dx / L * 12) / n
-            ax.add_patch(Polygon([(x0, y0 - 0.12), (x0, y0 + 0.12), (s + ox * 0, 0.0), (s + 0.009 * L, 0.0)], closed=True,
+            ax.add_patch(Polygon([(x0, y0 - 0.12), (x0, y0 + 0.12), (s, 0.0), (s + 0.009 * L, 0.0)], closed=True,
                                  fc="#e6ddc8", ec=INK, lw=0.5, zorder=1))
         else:
             ax.add_patch(Polygon([(s, 0), (s - tw, -0.62), (s + tw, -0.62)], closed=True, fc="white", ec=INK, lw=0.6, zorder=5))

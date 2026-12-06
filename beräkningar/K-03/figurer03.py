@@ -8,7 +8,6 @@ matplotlib.use("svg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import Polygon, Rectangle  # noqa: E402
-import numpy as np  # noqa: E402
 
 FONTS = Path(__file__).parent.parent / ".fonts"
 for _f in sorted(FONTS.glob("*.ttf")) if FONTS.is_dir() else []:

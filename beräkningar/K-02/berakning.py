@@ -6,7 +6,6 @@ K-02: stationär värmeledning i 2D kring nockbalken vintertid.
 Läser indata.toml, räknar temperaturfältet med finita element (termik.py), ritar figurer och
 sätter ihop PDF via Typst (mall.typ). Kräver: pip install typst matplotlib numpy scipy triangle
 """
-import copy
 import json
 import math
 import tomllib
@@ -153,7 +152,7 @@ def rita_geometri(path):
         for p in (poly, spegla(poly)):
             ax.add_patch(Polygon(p, closed=True, fc=FARG[k], ec="#333", lw=0.35, hatch=("////" if k.startswith("plat") else None)))
     # luftspalt ovanför taket och rum under gipsen
-    E0, E4 = info["E"][0], info["E"][4]
+    E0 = info["E"][0]
     top = [(-E0[0], E0[1]), (-B, 0), (B, 0), (E0[0], E0[1])]
     ax.fill([p[0] for p in top] + [E0[0], -E0[0]], [p[1] for p in top] + [E0[1] + 90, E0[1] + 90], color="#cfe0f2", lw=0, zorder=0)
     ax.fill([p[0] for p in top][::-1] + [-E0[0]], [y + 90 for y in [p[1] for p in top]][::-1] + [E0[1] + 90], color="#cfe0f2", lw=0, zorder=0)

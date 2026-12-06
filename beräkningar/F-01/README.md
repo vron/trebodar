@@ -1,6 +1,6 @@
 # F-01 rev A – Förutsättningar, referenser och laster
 
-Översiktshandling inför tekniskt samråd: objekt, bärande system, regelverk och klasser, karakteristiska laster samt förteckning över reviderade bygglovsritningar, handlingarna till samrådet och nummerserierna. Detaljhandlingarna (K-01, K-02 …) bygger på förutsättningarna här.
+Översiktshandling inför tekniskt samråd: objekt, bärande system, regelverk och klasser, karakteristiska laster samt förteckning över reviderade bygglovsritningar och handlingarna till samrådet. Nummerserierna står i `indata.toml` och visas på webbplatsen. Detaljhandlingarna (K-01, K-02 …) bygger på förutsättningarna här.
 
 | Fil | Innehåll |
 |---|---|

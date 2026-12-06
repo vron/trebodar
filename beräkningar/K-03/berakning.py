@@ -426,7 +426,7 @@ def stolpe(namn):
     u_syll = Nd * 1e3 / (1.25 * C24.fc90d * A90) if pa_syll else 0.0
     u_ham = Nd * 1e3 / (1.5 * C24.fc90d * A90) if not direkt else 0.0
     return dict(namn=namn, p=p, Nd=Nd, mat=mat.namn, utf=utf, kalla=kalla, L=L, A=A, kc=kc, e=e, u=u, knack=knack,
-                u_syll=u_syll, u_ham=u_ham, Wd=p["Wd"], gamla=S.get("gamla", ""), stag=stag, n=len(delar), saknas=False)
+                u_syll=u_syll, u_ham=u_ham, Wd=p["Wd"], stag=stag, n=len(delar), saknas=False)
 
 
 def beskriv(delar, mat):
@@ -446,7 +446,7 @@ for namn in PL:
     if s["saknas"]:
         print(f"stolpe {namn}: SAKNAS, N_d {s['Nd']:.1f}")
         continue
-    print(f"stolpe {namn:6s} ({s['gamla']:1s}) {s['utf']:34s} [{s['kalla']}] L {s['L']:.0f} {s['knack']:24s} N_d {s['Nd']:5.1f} "
+    print(f"stolpe {namn:6s} {s['utf']:34s} [{s['kalla']}] L {s['L']:.0f} {s['knack']:24s} N_d {s['Nd']:5.1f} "
           f"e {s['e']:.0f} -> {s['u']:.0%}  syll {s['u_syll']:.0%} hammarband {s['u_ham']:.0%}  lyft {s['Wd']:.1f}")
 # huvudstolpen (LN1_3): K-01:s krafter, knäckning i strävornas plan
 gH = SG["LN1_3"]
@@ -479,7 +479,6 @@ print(f"huvudstolpen: {nH} st 45×{hH:.0f}, b {bH:.0f}, L {HS['L']} kc {kcH:.2f}
 # stolen TOPPLAT_SPEL under balken, i huvudstolpen längs strävans mittlinje (vid foten med det övre hörnet i stolpens
 # mitt, i toppen med det yttre hörnet vid topregelns ände) och mitt på stolpens topp. Tryck går genom kontakt mellan
 # stavarna, drag och skjuvning genom plåtarna.
-from shapely.affinity import rotate as _rot  # noqa: E402
 from shapely.geometry import LineString, Polygon as _Poly, box as _box  # noqa: E402
 from shapely.ops import unary_union as _union  # noqa: E402
 
@@ -618,7 +617,7 @@ for t in ST:
 # ------------------------------------------------------------------ brister i modellen (det som inte räcker eller saknas)
 # stolpar med krav i indata (modellens utförande räcker inte eller saknas), takfönster utan kortlingar, toppar som inte
 # räcker och huvudstolpen utan strävor på båda sidor
-huvud = dict(p=PL["LN1_3"], namn="LN1_3", gamla="F")
+huvud = dict(p=PL["LN1_3"], namn="LN1_3")
 BRISTER, BRIST_STOLPAR = [], set()
 for namn, S in SI.items():
     if "krav" not in S or namn not in SG:
@@ -669,7 +668,7 @@ STAG = {"x": "vägg, x-led", "y": "vägg, y-led", "xy": "båda håll", "": "fris
 
 def stolprad(s):
     bar = BAR.get(s["namn"], s["p"]["delar"].replace(" + takstolens takremsa", "").replace("takstolens takremsa", ""))
-    return dict(namn=s["namn"], gamla=s["gamla"], bar=bar, utf=s["utf"],
+    return dict(namn=s["namn"], bar=bar, utf=s["utf"],
                 krav=s["kalla"] == "krav", L=fmt(s["L"], 0), stag=STAG[s["stag"]], Nd=fmt(s["Nd"], 1),
                 e=fmt(s["e"], 0), u=pct(s["u"]), syll=pct(s["u_syll"]) if s["u_syll"] else "–",
                 ham=pct(s["u_ham"]) if s["u_ham"] else "–", lyft=fmt(-s["Wd"], 1),
@@ -678,7 +677,7 @@ def stolprad(s):
 
 rader = [stolprad(s) for s in STOLPAR if not s["namn"].startswith("LA")]
 LAs = [s for s in STOLPAR if s["namn"].startswith("LA")]
-la = dict(namn="LA1–LA10", gamla="A", bar="gavlarnas hörn", utf="3 st 45×95 C24", krav=False,
+la = dict(namn="LA1–LA10", bar="gavlarnas hörn", utf="3 st 45×95 C24", krav=False,
           L=fmt(max(s["L"] for s in LAs), 0), stag="hörn", Nd=fmt(max(s["Nd"] for s in LAs), 1), e="0",
           u=pct(max(s["u"] for s in LAs)), syll=pct(max(s["u_syll"] for s in LAs)), ham=pct(max(s["u_ham"] for s in LAs)),
           lyft=fmt(max(-s["Wd"] for s in LAs), 1), umax=max(max(s["u"], s["u_syll"], s["u_ham"]) for s in LAs))

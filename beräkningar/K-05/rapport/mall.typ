@@ -147,7 +147,7 @@ I modellen läggs lasterna över en källarvägg på upplagslinjen i kärnans mi
   table.header([Last], [Vägg], [Läge (mm)], [$g_k$], [$s_k$], [$Sigma G_k$], [$Sigma S_k$], [Står på]),
   ..D.vaggar.map(r => ([#r.namn], [#r.text], [#r.str], [#r.gk], [#r.sk], [#r.G], [#r.S], [#r.plats])).flatten(),
   [qD2], [dalbalk 2 via bärande vägg], [x = #D.qD2.x, y #D.qD2.str], [#D.qD2.gk], [#D.qD2.sk], [], [], [plattan],
-  [qT], [trappan, hålets östra kortsida], [x = #D.qT.x], [#D.qT.gk], [$q_k$ #D.qT.qk], [], [], [plattan],
+  [qT], [trappan, hålets kortsida vid väggen 2B], [x = #D.qT.x], [#D.qT.gk], [$q_k$ #D.qT.qk], [], [], [plattan],
   [qK], [kaminen och dess murade skorsten], [x = #D.qK.x, y #D.qK.y], [#D.qK.gk], [], [#D.qK.G], [], [plattan],
 )
 Vindlyft på dalbalk 2:s vägg: #D.qD2.wd kN/m längs qD2. Totalt från plan 1: $G_k$ = #D.tot.ovanG kN och $S_k$ = #D.tot.ovanS kN. Snölasten är större än snö på hela taket, #D.snotak kN, eftersom K-01 räknar med att snön samlas i dalarna och med 2,5 m lastbredd för nockbalkarna (på säker sida).

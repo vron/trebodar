@@ -158,7 +158,8 @@ Yttertaket hålls mot vindsuget i tre led. Plåten sitter med klammer i råspont
 
 - *Ströläkten* #r.yt.lakt skruvas i varje takbalk och takstol med #r.yt.skruv (försänkt, C4), c/c #r.yt.cc_rand i randzonerna och c/c #r.yt.cc_ovrigt i övrigt. Huvudets genomdragning i läkten styr: $f_"head,k" d_h^2$ = #r.yt.Rhead kN ($f_"head,k"$ = #r.yt.fhead MPa, $d_h$ = #r.yt.dh mm). Gängans utdrag ur takbalken är #r.yt.Rax kN (#r.yt.lef mm gänga, $f_"ax,k"$ = #r.yt.fax MPa). $R_d$ = #r.yt.Rd kN med $k_"mod"$ = #r.kl.kmodw och $gamma_M$ = 1,3. Skruven sätts mitt i läkten och takbalken.   // r.yt.a2 mm från takbalkens kant, minst 4d = r.yt.a2krav mm (8.7.2)
 - *Råsponten* spikas, eller skruvas med minst samma utdragsbärförmåga, med #r.yt.spik_n spik per bräda (#r.yt.spik) i varje läkt som ligger på en takbalk eller takstol (K-04). Spetsen sitter #r.yt.tpen mm i läkten, #r.yt.tpen_d $d$ (minst 12 $d$ för fullt värde, 8.3.2): $F_"ax,Rk"$ = #r.yt.Rspik_k N och $F_"ax,Rd"$ = #r.yt.Rspik_d N per spik. Släta spik får bara bära kortvarig last i utdrag, som vinden. Spiken räcker också med två tredjedelar av värdet, som gäller virke som torkar efter montaget (8.3.2): då är den utnyttjad till högst #r.yt.u_spik23.
-- *Mellanläkten* bär ingenting och räknas inte i bärförmågan. Råsponten spikas i dem bara så att de ligger kvar, med kortare spik som inte går igenom läkten.
+// Mellanläkten räknas inte i bärförmågan; råsponten spikas i dem bara så att de ligger kvar, med kortare spik som inte
+// går igenom läkten.
 // Samma spik som på takbalkarna skulle sticka ut r.yt.ut_mellan mm under mellanläkten och gå igenom hårdboarden; där
 // används r.yt.spik_mellan (står på R-02).
 - *Plåten:* plåtslagaren dimensionerar klammerns delning för $w_d$ i tabellen.
@@ -177,7 +178,10 @@ Takstolarna är trianglar av två diagonaler och ett dragband, prefabricerade me
 
 #figure(image("fig_takstol.svg", width: 100%), caption: [Mittakstolen L2M i elevation ur modellen, med last och krafter. Gaveltakstolarna har samma form men bär mindre.])
 
-*Mittakstolen L2M* bär nockbalk 3:s stöd C, $P_d$ = #r.L2M.P kN, och en takremsa på #r.L2M.bredd m, $q_d$ = #r.L2M.q kN/m. Med $a$ = #r.L2M.a m blir $V$ = #r.L2M.V kN, $H$ = #r.L2M.H kN och $N$ = #r.L2M.N kN. Diagonalen 45×#r.L2M.hd ($L$ = #r.L2M.Ld mm, $k_c$ = #r.L2M.kc) och $M$ = #r.L2M.M kNm ger #r.L2M.ud. Dragbandet 45×#r.L2M.hb räknas för #r.L2M.Hdim kN: #r.L2M.ub. Varje fot har en spikplåt #r.L2M.platfot på båda sidor: #r.L2M.ufot. Foten behöver minst #r.L2M.lfot mm upplag på hammarbandet. Toppen med toppklossen, fäst med #r.L2M.nk skruv Ø6×90, är utnyttjad till #r.L2M.ut.
+*Mittakstolen L2M* bär nockbalk 3:s stöd C, $P_d$ = #r.L2M.P kN, och en takremsa på #r.L2M.bredd m, $q_d$ = #r.L2M.q kN/m. Med $a$ = #r.L2M.a m blir $V$ = #r.L2M.V kN, $H$ = #r.L2M.H kN och $N$ = #r.L2M.N kN. Diagonalen 45×#r.L2M.hd ($L$ = #r.L2M.Ld mm, $k_c$ = #r.L2M.kc) och $M$ = #r.L2M.M kNm ger #r.L2M.ud. Dragbandet 45×#r.L2M.hb räknas för #r.L2M.Hdim kN: #r.L2M.ub. Varje fot har en spikplåt #r.L2M.platfot på båda sidor: #r.L2M.ufot. Foten behöver minst #r.L2M.lfot mm upplag på hammarbandet.
+// Upplaget är fotens hela längd på hammarbandet, dragbandet och diagonalen hopspikade med plåtarna: cirka 395 mm i
+// modellen (diagonalens egen sits 144–189 mm).
+ Toppen med toppklossen, fäst med #r.L2M.nk skruv Ø6×90, är utnyttjad till #r.L2M.ut.
 // Dragbandets kraft ur K-04:s balkmodell, där takbalkarna bär som sparrar mot dalbalkarna.
 
 == Spikplåtar <spikplatar>
@@ -226,7 +230,7 @@ LD4_1 bär dalbalk 4 och mittakstolens fot, $N_d$ = #r.B.N kN. Dalbalkens centru
 
 == Andra stolpar
 
-Knäckning räknas med stolpens hela höjd. En vägg stagar stolpen i väggens plan. Fristående stolpar av flera reglar skruvas ihop så att de verkar som ett tvärsnitt. LN3_1 och LN5_2 står i väggarnas ände med 83 mm under nockbalken, så att balken ligger mitt i takets spets: lasten verkar excentriskt i väggens plan (LN3_1 fyra reglar, 48,5 mm; LN5_2 fem reglar, 71 mm), och stolpen räknas för tryck med knäckning ut ur väggens plan, med reglarna skruvade ihop så att lasten fördelas på alla. Stolpar som står på syll eller under hammarband kontrolleras för tryck vinkelrätt fibrerna med 30 mm lastspridning åt båda håll (6.1.5), $k_"c,90"$ = 1,25 i syllen och 1,5 i hammarbandet.
+Knäckning räknas med stolpens hela höjd. En vägg stagar stolpen i väggens plan. Fristående stolpar av flera reglar skruvas ihop så att de verkar som ett tvärsnitt. LN3_1 och LN5_2 står i väggarnas ände med 83 mm under nockbalken, så att balken ligger mitt i takets spets: lasten verkar excentriskt i väggens plan (LN3_1 och LN5_2 fem reglar, 71 mm), och stolpen räknas för tryck med knäckning ut ur väggens plan, med reglarna skruvade ihop så att lasten fördelas på alla. Stolpar som står på syll eller under hammarband kontrolleras för tryck vinkelrätt fibrerna med 30 mm lastspridning åt båda håll (6.1.5), $k_"c,90"$ = 1,25 i syllen och 1,5 i hammarbandet.
 
 #table(
   columns: (auto, 1.3fr, 1.2fr, auto, auto, auto, auto, auto, auto, auto),

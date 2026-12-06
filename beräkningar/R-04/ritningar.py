@@ -701,7 +701,7 @@ def blad_plan():
     kol = [
         dict(typ="rubrik", text="Anvisningar"),
         dict(typ="lista", sz=6.8, rader=anvisningar() + [
-            "Dränledningen läggs runt huset innan cellplasten läggs (K-06).",
+            "Dränledningen läggs runt huset innan cellplasten läggs (VS-03).",
             "Armering R-04.2, sektioner och förteckningar R-04.3. Fotplåtar och rör R-05.5."]),
         dict(typ="rubrik", text="Teckenförklaring"),
         dict(typ="symboler", rader=[

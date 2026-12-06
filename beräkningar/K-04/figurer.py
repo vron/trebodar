@@ -237,15 +237,16 @@ def forankring_princip(c_syll: float, fil: Path) -> None:
     a1.annotate("", xy=(-30, 238), xytext=(0, 238), arrowprops=dict(arrowstyle="<->", lw=0.6))
     a1.text(-15, 244, "30", ha="center", fontsize=7)
     a1.plot([0, 0], [0, 250], color="#888", lw=0.4, ls=(0, (2, 2)))
+    # ledarna i höjdordning, så att de inte korsar varandra
     for txt, xy, xt in (("regel 45×95 (bakom)", (10, 160), (125, 190)),
                         ("installationsskikt", (88, 120), (125, 140)),
-                        ("syll 45×120 på syllisolering", (60, 28), (125, 88)),
-                        ("betongbult M12 med bricka", (c_syll, 20), (125, 40)),
-                        ("betongplattan", (180, -70), (125, -40)),
-                        ("kantisolering", (-15, -75), (-110, -130))):
-        a1.annotate(txt, xy=xy, xytext=xt, fontsize=6.8, va="center",
+                        ("betongbult M12 med bricka", (c_syll + 5, 60), (125, 88)),
+                        ("syll 45×120 på syllisolering", (80, 28), (125, 40)),
+                        ("kantisolering", (-15, -40), (-118, -40))):
+        a1.annotate(txt, xy=xy, xytext=xt, fontsize=6.8, va="center", ha="right" if xt[0] < 0 else "left",
                     arrowprops=dict(arrowstyle="-", lw=0.4, color="#555"))
-    a1.set_xlim(-120, 330)
+    a1.text(150, -60, "betongplattan", fontsize=6.8, va="center")
+    a1.set_xlim(-210, 330)
     a1.set_ylim(-160, 260)
     a1.set_aspect("equal")
     a1.axis("off")
@@ -274,14 +275,14 @@ def forankring_princip(c_syll: float, fil: Path) -> None:
     a2.text(150, H + 240, "vind", fontsize=6.8, color="#555")
     xt = L + 250
     for txt, xy, yt in (("stålband i kryss, spikat i\nvarje del och i ändarna", (870, 1900), 1950),
-                        ("förankringsbeslag där två\nvinkelbeslag inte räcker", (1292, 450), 1250),
-                        ("vinkelbeslag med bult\nvid bandets ände", (220, 180), 650),
+                        ("förankringsbeslag där två\nvinkelbeslag inte räcker", (1292, 450), 750),
+                        ("vinkelbeslag med bult\nvid bandets ände", (75, 320), 1350),
                         ("betongbult genom syllen,\nhögst 1 200 isär", (2100, 40), 150),
-                        ("syllen bär lyftet mellan\nbultarna i böjning", (1800, 25), -350)):
+                        ("syllen bär lyftet mellan\nbultarna i böjning", (2300, 22), -350)):
         a2.annotate(txt, xy=xy, xytext=(xt, yt), fontsize=6.8, va="center",
                     arrowprops=dict(arrowstyle="-", lw=0.4, color="#555"))
     a2.set_xlim(-300, L + 1500)
-    a2.set_ylim(-500, H + 320)
+    a2.set_ylim(-500, H + 420)
     a2.set_aspect("equal")
     a2.axis("off")
     a2.set_title("Väggen sedd utifrån (princip, beslagen förstorade)", fontsize=8)
