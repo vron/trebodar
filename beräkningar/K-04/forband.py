@@ -144,7 +144,9 @@ def kontrollera(N: Any, L: Any, A: Any, IN: dict[str, Any], skruv: tuple[float, 
                     n_spik = max(int(P["spik_min"]), int(np.ceil((drag / FvRd).max() - 1e-9)))
                     k = int(np.argmax(drag / FvRd))
                     n_skruv = max(1, int(np.ceil((lyft / Fax).max() - 1e-9)))
-                    balk.append({"del": b.namn, "x": float(m.x[nod, 0]), "y": float(m.x[nod, 1]), "drag": float(drag[k]),
+                    vid = next((a.namn for a in andra if a.grupp == "balk"), "")
+                    balk.append({"del": b.namn, "vid": vid, "x": float(m.x[nod, 0]), "y": float(m.x[nod, 1]),
+                                 "drag": float(drag[k]),
                                  "tvars": float(tv.max()), "mittemot": mittemot,
                                  "komb": kn[k], "spik": n_spik, "eta_band": float(drag.max() / band["NtRd"]),
                                  "tryck": float(np.maximum(-ax, 0.0).max()), "lyft": float(lyft.max()),

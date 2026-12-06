@@ -261,12 +261,13 @@ Vinden vill lyfta och skjuta stommen, mest där stålbanden slutar. Balkmodellen
 
 Balkmodellen har delarna ledat sammanfogade. Varje slag av knutpunkt har ett förband som ska föra över den största kraften i alla kombinationer:
 
+#let sl = r.forband.sidled_max
 #text(size: 8pt)[#table(
   columns: (1.15fr, auto, 1.35fr, 1.25fr, 1.15fr, auto),
   align: (left, right, left, left, left, right),
   [Knutpunkt], [Antal], [Förband], [Bärförmåga (vind)], [Största kraft], [Utn.],
   ..r.forband.rader.map(k => ([#k.knut], [#k.antal], [#k.forband#if k.mer != "–" [ \ #text(fill: luma(90))[#k.mer]]], [#k.bar], [#k.kraft], [#eta(k.eta, k.ok)])).flatten(),
-  ..if r.forband.sidled_max != none { let s = r.forband.sidled_max; ([Nock- och dalbalk böjd i sidled], [#r.forband.sidled.len()], [limträet med plåtarna (K-01)], [med K-01:s utnyttjande lodrätt], [$M_z$ #s.Mz kNm, $V_y$ #s.Vy kN (#s.del)], [#eta(s.eta, s.ok)]) },
+  [Nock- och dalbalk böjd i sidled], [#r.forband.sidled.len()], [limträet med plåtarna (K-01)], [med K-01:s utnyttjande lodrätt], [$M_z$ #sl.Mz kNm, $V_y$ #sl.Vy kN (#sl.del)], [#eta(sl.eta, sl.ok)],
 )]
 
 Förbanden per knutpunkt står på R-02.

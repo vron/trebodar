@@ -1,6 +1,6 @@
 # U-01 rev A – Bottenplattan, temperatur och fukt under året
 
-Eget underlag, ingår inte i handlingarna till tekniskt samråd (F-01 avsnitt 6). Transient 2D-värmeledning genom källaren i sektion A–A (y = 6 000 i K-05:s koordinater, husets största bredd) under ett år med golvvärme oktober–april och ingen golvvärme på sommaren. Resultatet är det periodiska tillståndet, alltså det som marken når efter många år. Plattans och markens temperatur bedöms mot tre fuktkriterier: årsmedel, varje dygn och kondens enligt Glaser när gradienten vänder. Antagandena ligger på säker sida, och känslighetsfall visar vad som avgör.
+Eget underlag, ingår inte i handlingarna till tekniskt samråd. Transient 2D-värmeledning genom källaren i sektion A–A (y = 6 000 i K-05:s koordinater, husets största bredd) under ett år med golvvärme oktober–april och ingen golvvärme på sommaren. Resultatet är det periodiska tillståndet, alltså det som marken når efter många år. Plattans och markens temperatur bedöms mot tre fuktkriterier: årsmedel, varje dygn och kondens enligt Glaser när gradienten vänder. Antagandena ligger på säker sida, och känslighetsfall visar vad som avgör.
 
 | Fil | Innehåll |
 |---|---|

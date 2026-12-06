@@ -45,7 +45,7 @@ D["mat"] = dict(K0=f(ind["K0"], 2), KA=f(ind["KA"], 2), fi=f(ind["fi"], 0), gamm
                 gbygg=f(ind["g_bygg"], 2), qbygg=f(ind["q_bygg"], 2), e=mm(ind["e_topp"] * 1000),
                 e_ut=f(ind["e_topp"] * 1000 - I.T_KARNA / 2, 1), fck=f(I.FCK_V, 0), kryp=f(I.KRYP_V, 1),
                 svinn=f(I.SVINN_V * 1e3, 2), sv_mm=f(I.SVINN_V * I.H_VAGG, 2), gkub=f(I.G_KUB, 2), gsten=f(I.G_STEN, 1),
-                c_in=mm(I.C_IN), c_ut=mm(I.C_UT), gjut1=mm(I.H_GJUT1), skarv=mm(I.SKARV), Ecm=mm(round(M.BV.Ecm, -2)),
+                c_in=mm(I.C_IN), c_ut=mm(I.C_UT), skarv=mm(I.SKARV), Ecm=mm(round(M.BV.Ecm, -2)),
                 Ev_l=mm(round(M.BV.Ecm / (1 + I.KRYP_V), -2)), start_fot=mm(I.START_FOT), l_mark=mm(I.H_L_MARK),
                 start_ned=mm(I.STARTJARN["ned"]))
 # bottenplattans utförande (indata.UTFORANDEN): höjder och cellplast
@@ -120,7 +120,7 @@ D["vert"] = dict(ynamn=ym["namn"], yN=f(ym["vert"]["N"]), yutn=pr(ym["vert"]["ut
                  iMRd=f(im["vert"]["MRd"]), iM2=f(im["vert"]["M2"]), iutn=pr(im["vert"]["utn"]), Nmax=f(nm["vert"]["N"]), Nnamn=nm["namn"],
                  lam=f(ym["vert"]["lam"], 0), lam_lim=f(min(v["vert"]["lam_lim"] for v in yv if "dim" in v), 0),
                  M2=", ".join(v["namn"] for v in yv if v["vert"]["M2"] > 0) or "inga")
-# innerväggarna gjutna i ett med bjälklaget (innervaggar.py)
+# innerväggarna med de lodräta järnen upp i bjälklaget (innervaggar.py)
 IN = R["innervaggar"]
 _mt = max(iv, key=lambda v: v["vert"]["Mtopp"])
 _nt = min(iv, key=lambda v: v["vert"]["Nt"])
@@ -138,10 +138,10 @@ D["horn"] = dict(F=f(h["F"], 0), av=mm(h["av"]), ax=mm(h["ax"]), ay=mm(h["ay"]),
 # toppens moment av linjelasterna över väggarna: konsol i plattan till kärnans yta
 qo = max(v["dim"]["q_ovan"] for v in fyllda)
 D["kant"] = dict(q=f(qo), M=f(qo * (ind["e_topp"] - I.T_KARNA / 2000), 2), MRd=f(VG.MRd(VG.As(8, 150), 150 - 25 - 12, 25)))
-# fogen mot bjälklaget i färdigt läge (väggarna gjuts i full höjd, H_GJUT1 = H_VAGG)
-Vfog = max(v["dim"]["Vfog"] for v in fyllda)
-fogt = VG.fog(Vfog, 0.0, VG.As(*arm), 0.7 * 0.3 * I.FCK_V ** (2 / 3) / 1.5, I.FCK_V / 1.5)
-D["fog"] = dict(Vtopp=f(Vfog), utntopp=pr(fogt["utn"]), vrtopp=f(fogt["vr"], 2),
+# fogen mot bjälklaget i färdigt läge, i väggens överkant
+fogt = VG.fog(max(v["dim"]["Vfog"] for v in fyllda), 0.0, VG.As(*arm), 0.7 * 0.3 * I.FCK_V ** (2 / 3) / 1.5,
+              I.FCK_V / 1.5)
+D["fog"] = dict(utntopp=pr(fogt["utn"]),
                 utnb=pr(max(v["dim"]["fog_botten"]["utn"] for v in fyllda)),
                 vrb=f(min(v["dim"]["fog_botten"]["vr"] for v in fyllda), 2))
 
@@ -224,7 +224,7 @@ for u in I.UTFORANDEN:
                   utnM=pr(max(max(b["Msag"] / b["uk"]["MRd"], b["Mhog"] / b["ok"]["MRd"]) for b in inre)),
                   utnV=pr(max(b["skjuv"]["utn"] for b in inre))),
         plint=dict(stans=pr(max(x["utn_stans"] for x in pl)), namn=max(pl, key=lambda x: x["utn_stans"])["namn"],
-                   ute=pr(max(x["utn_ute"] for x in pl)), ute_namn=max(pl, key=lambda x: x["utn_ute"])["namn"],
+                   ute=pr(max(x["utn_ute"] for x in pl)),
                    max=pr(max(max(x["utn_stans"], x["utn_ute"]) for x in pl)),
                    boj=pr(max(x["utn_boj"] for x in pl)), Nmax=f(max(x["N"] for x in pl)),
                    d=mm(pl[0]["d"]), dt=mm(pl[0]["ute"]["d"]), beff=mm(pl[0]["beff"])),

@@ -1,6 +1,6 @@
 # U-05 rev A – Värmeförluster och energibehov
 
-Eget underlag, ingår inte i handlingarna till tekniskt samråd (F-01 avsnitt 6). Utredningen visar hur stor del av värmen som går ut genom varje byggdel och hur mycket energi huset behöver under ett år på platsen. Huset värms bara med golvvärmen i mellanbjälklaget, och källaren värms av bjälklaget ovanför. Utformningen är modellens: mineralull i gavelspetsarna och i ytterväggarnas installationsskikt, men ingen isolering i takets installationsskikt (U-03). Huset används helgerna, inne hålls minst 20 °C, och elens kostnad räknas med månadens elpris. Jämförelsefallen är räkneexempel. Värmen genom kantisoleringen vid mellanbjälklagets kanter redovisas för sig.
+Eget underlag, ingår inte i handlingarna till tekniskt samråd. Utredningen visar hur stor del av värmen som går ut genom varje byggdel och hur mycket energi huset behöver under ett år på platsen. Huset värms bara med golvvärmen i mellanbjälklaget, och källaren värms av bjälklaget ovanför. Utformningen är modellens: mineralull i gavelspetsarna och i ytterväggarnas installationsskikt, men ingen isolering i takets installationsskikt (U-03). Huset används helgerna, inne hålls minst 20 °C, och elens kostnad räknas med månadens elpris. Jämförelsefallen är räkneexempel. Värmen genom kantisoleringen vid mellanbjälklagets kanter redovisas för sig.
 
 Beräkningen går i fyra steg:
 

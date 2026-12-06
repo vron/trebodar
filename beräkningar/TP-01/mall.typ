@@ -76,15 +76,17 @@ Byggherren samordnar entreprenörerna och leverantörerna. Kontrollansvarig föl
   #block(breakable: f.steg.len() > 7)[
   == #f.namn #h(1fr) #text(size: 8.5pt, weight: "regular", fill: grå)[#f.tid#if f.prel [, preliminärt]]
   #set text(size: 8.5pt)
+  // Anmärkningskolumnen bara i faser där något steg har en anmärkning
+  #let anm = f.steg.any(s => s.anm != "")
   #table(
-    columns: (3.5cm, 2.7cm, 2.2cm, 2.6cm, 1fr),
-    table.header([Steg], [Tid], [Ansvarig], [Inblandade], [Anmärkning]),
+    columns: if anm { (3.5cm, 2.7cm, 2.2cm, 2.6cm, 1fr) } else { (1fr, 3.6cm, 3.2cm, 4cm) },
+    table.header([Steg], [Tid], [Ansvarig], [Inblandade], ..if anm { ([Anmärkning],) }),
     ..f.steg.map(s => (
       [#if s.milstolpe [*#s.namn*] else [#s.namn]#if s.klar [ #text(fill: grå)[(klar)]]],
       [#s.tid],
       if s.ansvarig == "" { text(fill: varning)[ej bestämt] } else [#s.ansvarig#if s.forslag [ \ #text(size: 7.5pt, fill: grå)[förslag]]],
       [#s.inblandade],
-      text(size: 7.5pt, fill: luma(60), s.anm),
+      ..if anm { (text(size: 7.5pt, fill: luma(60), s.anm),) },
     )).flatten(),
   )
   ]

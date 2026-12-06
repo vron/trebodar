@@ -2,7 +2,6 @@
 Sätter ihop K-05 som PDF: läser resultat.json, ritar figurerna och kompilerar rapport/mall.typ.
 """
 import json
-import math
 import os
 
 import numpy as np
@@ -49,8 +48,7 @@ D["enh"] = dict(g_betong=f(LA.G_BETONG, 2), g_golv=f(LA.G_GOLV, 2), gk=f(LA.G_BE
                 takstol=f(LA.G_TAKSTOL, 2), vinkel=f(LA.TAKVINKEL, 0), vagg_in=f(LA.VAGG_IN, 1),
                 tr_l=f(LA.TRAPPA["langd"]), tr_b=f(LA.TRAPPA["bredd"], 2), tr_g=f(LA.TRAPPA["g"]), tr_q=f(LA.TRAPPA["q"]),
                 t_mitt=f(2.405 / 2 + LA.UTSPRANG, 2), t_sida=f(2.155 / 2 + LA.UTSPRANG, 2),
-                k01_nock=[f(v, 2) for v in LA.K01_LAST["nock"]], k01_dal=[f(v, 2) for v in LA.K01_LAST["dal"]],
-                k01_lyft=f(LA.K01["D2"]["vagg_lyft"], 1))
+                k01_nock=[f(v, 2) for v in LA.K01_LAST["nock"]], k01_dal=[f(v, 2) for v in LA.K01_LAST["dal"]])
 PL = {"platta": "plattan", "vägg": "källarvägg", "mark": "mark"}
 D["punkter"] = [dict(namn=p["namn"], urspr=p["urspr"], delar=p["delar"], x=mm(p["x"]), y=mm(p["y"]), Gk=f(p["Gk"]),
                      Sk=f(p["Sk"]), Rd=f(p["Rd"]), Wd=f(p["Wd"]) if p["Wd"] else "–", plats=PL[p["plats"]])
@@ -227,8 +225,7 @@ D["hand"] = dict(
               avv=pr(r["FE"] / r["Rd"] - 1)) for r in k["ror"]],
     qd=f(k["qd"], 2), L=f(k["L"]), Mf=f(k["M_falt"]), Ms=f(k["M_stod"]), FEf=f(k["FE_falt"]),
     FEs=f"{f(k['FE_stod'][0])}–{f(k['FE_stod'][1])}", inre=", ".join(k["inre"]), EI2=f(k["EI2"], 2), w=f(k["w_strimla"]),
-    wFE=f(k["w_FE"]), qk=f(k["qk"], 2), stod_namn=", ".join(k["FE_stod_namn"]),
-    stod_zon=all(any(n in z["pelare"] for z in R["zoner"]) for n in k["FE_stod_namn"]))
+    wFE=f(k["w_FE"]), qk=f(k["qk"], 2), stod_namn=", ".join(k["FE_stod_namn"]))
 si = k["sintef"]
 D["sintef"] = dict(w1=f(si["w_ec2"]), u1=pr(si["utn_ec2"]), w2=f(si["w_kons"]), u2=pr(si["utn_kons"]), lim=f(si["lim"], 0))
 # golvvärme

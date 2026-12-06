@@ -1,9 +1,9 @@
 """
-K-06: innerväggarna gjuts i ett med mellanbjälklaget (det översta halva skiftet med bjälklaget, som ytterväggarna).
-Väggarna håller då emot när plattan vrider sig över dem. K-05:s FE-modell (upplagslinjer i väggarnas mitt) får
-vridfjädrar längs innerväggarnas upplagslinjer, k = 4·E·I/h per meter (kärnan 150 mm, h = 2 100, fast inspänd fot,
-C30/37 osprucken korttid: övre gräns för momentet i väggen). Samma kombinationer som K-05 (6.10a/b, nyttig last i
-mönster, snö per huskropp) och dessutom 6.10b med permanent last gynnsam (1,0).
+K-06: innerväggarna gjuts i full höjd som ytterväggarna, och deras lodräta järn går upp i mellanbjälklaget, som
+gjuts på dem. Väggarna håller då emot när plattan vrider sig över dem. K-05:s FE-modell (upplagslinjer i väggarnas
+mitt) får vridfjädrar längs innerväggarnas upplagslinjer, k = 4·E·I/h per meter (kärnan 150 mm, h = 2 100, fast
+inspänd fot, C30/37 osprucken korttid: övre gräns för momentet i väggen). Samma kombinationer som K-05 (6.10a/b,
+nyttig last i mönster, snö per huskropp) och dessutom 6.10b med permanent last gynnsam (1,0).
 
 Redovisar per innervägg samtidiga normalkraft och moment i väggens topp i 500 mm-bitar (största moment, minsta
 normalkraft) och, som kontroll av att K-05:s fritt upplagda plattmodell fortfarande gäller, hur plattans

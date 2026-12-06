@@ -1,5 +1,5 @@
 """
-AR-01 Fasadsten på källarväggarna, infästning: egen arbetsritning för utförandet (F-01 avsnitt 6), A3 med
+AR-01 Fasadsten på källarväggarna, infästning: egen arbetsritning för utförandet, A3 med
 ../ritningsmall:
 
     AR-01.1  Sektion och detaljer                         1:10, 1:2,5, 1:2

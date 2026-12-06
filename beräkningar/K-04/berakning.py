@@ -358,7 +358,7 @@ _tf, _bk, _rg = FB["storst"]["takfot"], FB["storst"]["balk"], FB["storst"]["rege
 _fler: dict[int, list[str]] = defaultdict(list)
 for _r in FB["balk"]:
     if _r["spik"] > IN["knutpunkter"]["spik_min"]:
-        _fler[_r["spik"]].append(_r["del"].replace("-", "‑"))
+        _fler[_r["spik"]].append(f"{_r['del']} vid {_r['vid']}".replace("-", "‑"))
 _over = list({r["del"]: r for r in reversed(FB["takfot"]) if r["eta"] > 1.0}.values())[::-1]     # en rad per takbalk
 _drag = max(FB["balk"], key=lambda r: r["drag"])
 # isolerstoppen som skruvas vid takfallets bandändar: (takbalk, stopp), en rad per takbalk och sida
@@ -411,8 +411,8 @@ forb = {
     "sidled": [{"del": r["del"], "Mz": fmt(r["Mz"] / 1e6, 1), "Vy": fmt(r["Vy"] / 1e3, 1), "u": pct(r["u_sidled"]),
                 "eta_m": pct(r["eta_m"]), "eta_v": pct(r["eta_v"]), "eta_p": pct(r["eta_p"]), "ok": r["eta"] <= 1.0}
                for r in SIDLED],
-    "sidled_max": ({"del": (_sm := max(SIDLED, key=lambda r: r["eta"]))["del"], "Mz": fmt(_sm["Mz"] / 1e6, 1),
-                    "Vy": fmt(_sm["Vy"] / 1e3, 1), "eta": pct(_sm["eta"]), "ok": _sm["eta"] <= 1.0} if SIDLED else None),
+    "sidled_max": {"del": _sl["del"], "Mz": fmt(_sl["Mz"] / 1e6, 1), "Vy": fmt(_sl["Vy"] / 1e3, 1),
+                   "eta": pct(_sl["eta"]), "ok": _sl["eta"] <= 1.0},
     "ok": FB["ok"]}
 forb["sammanf"] = [{"grupp": "Förband: " + r["knut"][0].lower() + r["knut"][1:], "kontroll": r["forband"].split(",")[0].split(";")[0],
                     "eta": r["eta"], "ok": r["ok"],

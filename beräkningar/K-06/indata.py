@@ -17,7 +17,9 @@ import json  # noqa: E402
 G05 = json.load(open(os.path.join(K05, "bild", "geometri.json"), encoding="utf-8"))
 
 # ------------------------------------------------------------------ nivåer och mått
-H_VAGG = 2100.0          # fri höjd från bottenplattans överkant till mellanbjälklagets underkant (rörens längd)
+H_VAGG = 2100.0          # fri höjd från bottenplattans överkant till mellanbjälklagets underkant (rörens längd). Alla
+                         # väggar, också innerväggarna, gjuts i full höjd med vinkeljärnen och innerväggarnas lodräta
+                         # järn uppstickande, och bjälklaget gjuts sedan på dem
 T_VAGG = 350.0           # Kub 350-150: cellplast 100 + betong 150 + cellplast 100
 T_KARNA = 150.0          # betongkärnan, i väggens mitt
 T_EPS_V = 100.0          # cellplast EPS 120 på var sida om kärnan
@@ -111,9 +113,6 @@ OPPNING = dict(n=2, d=12, forankring=600)               # runt öppningar (TG 22
 # fästmassa och armeringsbruk, från 50 mm under mark till mellanbjälklagets överkant.
 G_KUB = 25 * T_KARNA / 1000 + 0.2 * 2 * T_EPS_V / 1000 + 0.11          # kN/m²
 G_STEN = 1.3                                                             # kN/m²
-H_GJUT1 = H_VAGG         # gjutning 2: alla väggar, också innerväggarna, i full höjd till bjälklagets underkant, med
-                         # vinkeljärnen och innerväggarnas lodräta järn uppstickande; bjälklaget gjuts på dem i
-                         # gjutning 3 (granskningen 2026-12-05; tidigare gjöts det översta halva skiftet med bjälklaget)
 
 # ------------------------------------------------------------------ cellplast (EPS-Sverige, WSP 10221233)
 # karakteristisk tryckhållfasthet f_ck och E-modul E_k (kPa) enligt tabell 1.2.2a

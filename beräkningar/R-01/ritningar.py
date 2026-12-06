@@ -8,7 +8,7 @@ Ritningen är tillverkningsunderlag för balkarna. Underlag: K-01 (indata.toml, 
 halbild_*.csv). Stöden ritas bara ut för orientering. Balkarnas lägen i planen ur K-03 (geometri.json), husets
 kontur ur K-05 (bild/geometri.json).
 
-Elevationerna ritas i balkens koordinater: x från balkens vänstra ände, z = 0 i balkens underkant. Sektionerna i
+Elevationerna ritas i balkens koordinater: x från balkens nordöstra ände, z = 0 i balkens underkant. Sektionerna i
 tvärsnittets: x från plåtens kant mot balkens framsida (som hålbilderna), z = 0 i underkant. Planen i K-05:s
 koordinater. ritningsmall/ritning.py skalar till papperet.
 
@@ -271,7 +271,7 @@ def plan():
             v.text(x - 1.0 * s, p["namn"][b["nyckel"]], k, a="cm", sz=6.6, b=True, rot=90, bg=True)
     with v.lager("rubrik"):
         v.rubrik(-500, -1500, "PLAN  Balkarnas lägen i huset", skala=200, sz=9)
-        v.text(-500, -3100, "Pilen visar x från balkens vänstra ände (x = 0).", a="lt", sz=6.2, col="gra")
+        v.text(-500, -3100, "Pilen visar x från balkens nordöstra ände (x = 0).", a="lt", sz=6.2, col="gra")
     return v
 
 
@@ -495,8 +495,8 @@ def blad_elevationer():
             f"Limträ {TR['kvalitet']} {LTD} i hel längd. Plattstål {PLD} {ST['kvalitet']} i över- och underkant där "
             f"plåt anges, limmat och skruvat. I övrigt distansreglar {DISTD}. Balkens höjd {H:g} mm. Sektioner och "
             "detaljer: R-01.2.",
-            "x räknas från balkens vänstra ände (x = 0). Plåtarna och skruvzonerna är inte symmetriska. Balkens "
-            "vänstra ände märks med balkens namn och x = 0, så att balken kan monteras åt rätt håll (planen).",
+            "x räknas från balkens nordöstra ände, vid gavlarna NO (x = 0). Plåtarna och skruvzonerna är inte "
+            "symmetriska. Den änden märks med balkens namn och x = 0, så att balken kan monteras åt rätt håll (planen).",
             "Skruvzonerna: c/c i varje rad och antal skruv per plåt (lika i över- och underplåt). Två rader om inget "
             "annat anges. Hålen laserskärs enligt hålbilderna (R-01.2), en skruv i varje hål.",
             "Stöden visas bara för orientering.",
@@ -571,7 +571,7 @@ def blad_sektioner():
             f"Plåtar: plattstål {PLD} {ST['kvalitet']} enligt {ST['standard']}, laserskurna enligt DXF- och STEP-filerna "
             "i modeller/balkplattor/, en fil per plåt. Bitarna skarvas inte.",
             f"Hål Ø{SK['hal']:g} genomgående, cylindriska, utan försänkning. Varje plåt har ett skuret märke vid änden mot "
-            f"balkens vänstra (nordöstra) ände: lika många hål Ø{IN['markning']['d_balk']:g} som balkens nummer, + i "
+            f"balkens nordöstra ände: lika många hål Ø{IN['markning']['d_balk']:g} som balkens nummer, + i "
             f"överplåten och − i underplåten och, på nockbalk 5, hål Ø{IN['markning']['d_bit']:g} för bitens nummer "
             "(detalj C). Över- och underplåt har speglade hålbilder och kan inte bytas.",
             f"{ST['korrosion']} Limytorna på stålet blästras eller slipas och avfettas. Träytan ska vara ren och torr.",

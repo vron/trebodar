@@ -185,7 +185,7 @@ def strimla(hf, g, q, M_topp=0.0, n=2000):
         Mt = Mj + M_topp * ys / LS                                                  # och toppmomentet
         i = int(np.argmax(Mt))
         r = dict(M=float(Mt[i]), y=float(ys[i]), Rb=float(Rb), Rt=float(Rt), komb=komb,
-                 Vfog=float(abs(Rb - p[ys < I.H_GJUT1 / 1000].sum() * dy)), ys=ys, Mlinje=Mt, Mjord=float(Mj.max()))
+                 Vfog=float(abs(Rb - p[ys < I.H_VAGG / 1000].sum() * dy)), ys=ys, Mlinje=Mt, Mjord=float(Mj.max()))
         if best is None or r["M"] > best["M"]:
             best = r
     return best
@@ -251,7 +251,7 @@ def vertikal(v, arm):
     toppmomentet från lasterna över väggen, och oavsiktlig excentricitet l0/400) mot momentkapaciteten med
     normalkraft; andra ordningens moment med nominell krökning (5.8.8, K_r = K_φ = 1) om slankheten överskrider
     gränsen i 5.8.3.1.
-    Innerväggar (gjutna i ett med bjälklaget): lodräta järn I.ARM_INRE i kärnans mitt; toppmomentet och den minsta
+    Innerväggar (de lodräta järnen går upp i bjälklaget): lodräta järn I.ARM_INRE i kärnans mitt; toppmomentet och den minsta
     normalkraften ur K-05:s modell med väggarna som vridfjädrar (innervaggar.json). Den största normalkraften med
     det största momentet, och den minsta (drag nära hörnen) med sitt moment."""
     w05 = VAGG05[v["namn"]]
@@ -374,9 +374,9 @@ L_VINKEL = 750.0                                       # vinkeljärnens ben i h�
 
 
 def bygg_v(v, t, s=0.25, lodrat=None):
-    """V3/V20 med fri överkant (gjutna i full höjd, H_GJUT1) och fyllning till H_FYLL_MARK vid ålder t: λ, spänning och
+    """V3/V20 med fri överkant i full höjd (H_VAGG) och fyllning till H_FYLL_MARK vid ålder t: λ, spänning och
     förankring i hörnen, tvärkraft."""
-    Hv = I.H_GJUT1 / 1000
+    Hv = I.H_VAGG / 1000
     hf = max(v["fyll"])
     g, q = ytlast(v, bygg=True)
     fck = fck_t(t, s=s)
@@ -401,7 +401,7 @@ def bygg_v(v, t, s=0.25, lodrat=None):
 def bygg_ovriga(dim, arm, t, s=0.25):
     """Övriga väggar när bjälklaget har gjutits: betongen vid bjälklagets ålder t, också i väggarna, som är äldre (på
     säker sida). Böjning och tvärkraft med jordtrycket, skarven mellan vinkeljärnen och de lodräta järnen (500 mm,
-    lodräta järn, god vidhäftning) och gjutfogen mot bjälklaget (H_GJUT1)."""
+    lodräta järn, god vidhäftning) och gjutfogen mot bjälklaget i väggens överkant."""
     fck = fck_t(t, s=s)
     dia, sp = arm
     A = As(dia, sp)

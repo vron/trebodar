@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
+from matplotlib.patches import Polygon, Rectangle  # noqa: E402
 
 from natverk import Natverk  # noqa: E402
 
@@ -109,7 +110,6 @@ def sektion(N: Natverk, delar: list[dict[str, Any]], plan: dict[str, Any], F: np
     fig, ax = plt.subplots(figsize=(7.2, 3.1))
     ztop = 0.0
     from scipy.spatial import ConvexHull
-    from matplotlib.patches import Polygon as Poly
     for d in delar:
         if d["material"] == "Stålband":
             continue
@@ -132,8 +132,9 @@ def sektion(N: Natverk, delar: list[dict[str, Any]], plan: dict[str, Any], F: np
             continue
         nr = nyckel.get((d["grupp"], d["element"], d["namn"]))
         fel = nr in felande
-        ax.add_patch(Poly(Q[h.vertices], closed=True, facecolor="#f2b8ad" if fel else FARG.get(d["material"], "#eee"),
-                          edgecolor=ROD if fel else "#7a7a7a", lw=1.0 if fel else 0.35, zorder=2 if fel else 1))
+        ax.add_patch(Polygon(Q[h.vertices], closed=True,
+                             facecolor="#f2b8ad" if fel else FARG.get(d["material"], "#eee"),
+                             edgecolor=ROD if fel else "#7a7a7a", lw=1.0 if fel else 0.35, zorder=2 if fel else 1))
         ztop = max(ztop, Q[:, 1].max())
         if fel:
             c = Q.mean(axis=0)
@@ -216,7 +217,6 @@ def forankring_princip(c_syll: float, fil: Path) -> None:
     """Principskiss av förankringen vid ytterväggens fot: till vänster en sektion mellan reglarna (syllen 45×120 på
     syllisolering, betongbulten c_syll mm från plattans kant, väggen 30 mm utanför kanten), till höger väggen sedd
     utifrån med ett kryss av stålband, lyftet vid bandets ände, bultarna i syllen och beslagen."""
-    from matplotlib.patches import Polygon, Rectangle
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": (1.0, 1.7)})
 
     def box(ax, x0, y0, b, h, fc, ls="-", lw=0.6, ec="#444", z=1):

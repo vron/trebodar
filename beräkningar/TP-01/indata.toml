@@ -127,7 +127,7 @@ kort    = "Kommunens mättekniker"
 roll    = "Utstakning och lägeskontroll"
 namn    = "Tanums kommun, mättekniker"
 status  = "vald"
-uppgift = "Utstakning före sprängningen och lägeskontroll när grunden är gjuten (D32); bokas hos kommunen"
+uppgift = "Grovutstakning före sprängningen, finutstakning för L-elementen och lägeskontroll före gjutningen (D32); bokas hos kommunen"
 
 [[part]]
 kod     = "besiktning"
@@ -375,7 +375,7 @@ prel       = true
 anm        = "Tidigast 28 dygn efter gjutningen, så att bjälklaget kryper mindre (R-06)."
 
 # ------------------------------------------------------------------ stomme
-# Faserna från stommen och framåt är förenklade, utan detaljer (granskningen på papper 2026-12-05): ställningen och
+# Faserna från stommen och framåt är förenklade, utan detaljer: ställningen och
 # lyftet (CTP:s maskin eller kran) ingår i stomresningen; syllisolering under alla syllar och förbanden enligt R-02;
 # ströläkten skruvas tätare i randzonerna och råsponten spikas enligt K-03 avsnitt 3.4; takplåten med klammerns delning
 # per zon i K-03 avsnitt 3.4, skorstenens inklädnad, takstegen, glidskyddet och snörasskydden (IN-01).
@@ -504,7 +504,7 @@ prel       = true
 fas        = "invandigt"
 namn       = "Spackling och målning"
 start      = "2028-03-20"
-slut       = "2028-04-14"
+slut       = "2028-04-13"          # långfredagen 14 apr
 ansvarig   = ""
 prel       = true
 
@@ -552,7 +552,7 @@ anm        = "När det är varmt nog för murbruket."
 fas        = "utvandigt"
 namn       = "Entréavsats av granit"
 start      = "2028-04-10"
-slut       = "2028-04-14"
+slut       = "2028-04-13"
 ansvarig   = "mark"
 forslag    = true
 prel       = true
@@ -560,7 +560,7 @@ prel       = true
 [[steg]]
 fas        = "utvandigt"
 namn       = "Trätrappa och altan"
-start      = "2028-04-17"
+start      = "2028-04-18"          # annandag påsk 17 apr
 slut       = "2028-04-28"
 ansvarig   = "bygg"
 prel       = true

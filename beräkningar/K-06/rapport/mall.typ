@@ -241,7 +241,7 @@ Lasten i väggens topp är det största av K-05:s värde över 1 m (med det som 
 = Byggskedet <bygg>
 
 // Ordningsföljd (TP-01, R-05, R-06): bottenplattan med startjärnen och uppruggad yta under väggarna; Kub-elementen med
-// armering, vinkeljärn i hörnen och stag; väggarna i full höjd (M.gjut1 mm), också innerväggarna, med vinkeljärnen och
+// armering, vinkeljärn i hörnen och stag; väggarna i full höjd (M.H mm), också innerväggarna, med vinkeljärnen och
 // innerväggarnas lodräta järn uppstickande; fyllning bakom V3 och V20 till M.hfm m, överst makadam, när betongen nått
 // BY.regel MPa, lager högst M.lager m packade med lätt vibroplatta inom 1 m från väggen, sedan M.eps_mark mm cellplast
 // för plattan på mark (M.eps_mark_grad, M.eps_mark_stark i de två fria hörnen); rören, bjälklagets form och armering och
@@ -252,7 +252,7 @@ Lasten i väggens topp är det största av K-05:s värde över 1 m (med det som 
 
 == V3 och V20 innan bjälklaget finns <v3>
 
-Fyllningen bakom V3 och V20 bär plattan på mark på plan 1, som är en del av mellanbjälklaget. Den måste därför ligga på plats innan bjälklaget gjuts. Väggarna har då fri överkant, #M.gjut1 mm över bottenplattan. Som fri konsol skulle V3 behöva inspänning i foten, cirka 32 kNm/m, men bottenplattan och kantbalken kan inte ta den. Väggarna räknas i stället med brottlinjeteori: de bär åt två håll, är inspända i hörnen med vinkeljärnen och ledat upplagda i botten. Lasten är fyllningen till #M.hfm m med packningstryck. På fyllningen ligger dessutom cellplasten, #M.gbygg kN/m² permanent, och färsk betong med arbetslast när plattan på mark gjuts, #M.qbygg kN/m² (SS-EN 1991-1-6), som nyttig last.
+Fyllningen bakom V3 och V20 bär plattan på mark på plan 1, som är en del av mellanbjälklaget. Den måste därför ligga på plats innan bjälklaget gjuts. Väggarna har då fri överkant, #M.H mm över bottenplattan. Som fri konsol skulle V3 behöva inspänning i foten, cirka 32 kNm/m, men bottenplattan och kantbalken kan inte ta den. Väggarna räknas i stället med brottlinjeteori: de bär åt två håll, är inspända i hörnen med vinkeljärnen och ledat upplagda i botten. Lasten är fyllningen till #M.hfm m med packningstryck. På fyllningen ligger dessutom cellplasten, #M.gbygg kN/m² permanent, och färsk betong med arbetslast när plattan på mark gjuts, #M.qbygg kN/m² (SS-EN 1991-1-6), som nyttig last.
 - *V3* ($L$ = 4,40 m): med Sundolitts vågräta järn (Ø10 s600) blir $lambda$ = #BY.lam3_std. Med #BY.hor3 i båda ytorna i hela höjden ($m_h$ = #BY.mh3 kNm/m i fält och #BY.mhn3 kNm/m vid hörnen, $m_v$ = #BY.mv3 kNm/m) blir $lambda$ = #BY.lam3, och vid återfyllningen (#BY.regel MPa) #BY.lam3_r.
 - *V20* ($L$ = 1,66 m) klarar sig med Sundolitts armering, $lambda$ = #BY.lam20.
 - *Hörnen:* vinkeljärnen Ø10 (750 + 750) i V3:s hörn får spänningen $f_"yd" slash lambda$ = #BY.sig MPa. Med sämre vidhäftning ($eta_1$ = 0,7) och alla järn skarvade i samma snitt ($alpha_6$ = 1,5) behövs förankringslängden #BY.lb mm mot #BY.l0 mm.
@@ -401,7 +401,7 @@ Med väggarna och rören som fjädrar på en bottenplatta som sätter sig blir K
 
 == Glidning
 
-- *Glidning:* fasaden med öppningarna har bara #D.fasad.h m fyllning, så jordtrycket på huset är ojämnt och vill skjuta huset i sidled på grunden. Friktionen under bottenplattan håller emot. Karakteristiskt blir det netto #D.glid.Fy kN nedåt och #D.glid.Fx kN åt höger i @fig-kallare[figur]. Dimensionerande är det #D.glid.Fd kN mot friktionen $mu G$ = #D.glid.my × #D.glid.G = #D.glid.Rd kN i det svagaste skiktet (plastfolien mellan cellplastskikten), alltså #D.glid.utn. Räknas också packningstrycket blir det #D.glid.Fdk kN, #D.glid.utnk.
+Fasaden med öppningarna har bara #D.fasad.h m fyllning, så jordtrycket på huset är ojämnt och vill skjuta huset i sidled på grunden. Friktionen under bottenplattan håller emot. Karakteristiskt blir det netto #D.glid.Fy kN nedåt och #D.glid.Fx kN åt höger i @fig-kallare[figur]. Dimensionerande är det #D.glid.Fd kN mot friktionen $mu G$ = #D.glid.my × #D.glid.G = #D.glid.Rd kN i det svagaste skiktet (plastfolien mellan cellplastskikten), alltså #D.glid.utn. Räknas också packningstrycket blir det #D.glid.Fdk kN, #D.glid.utnk.
 // Kraften förs genom mellanbjälklaget och bottenplattan som skivor; TG 2216 kräver att jordtrycket tas med i husets
 // stabilitet när väggarna hålls av bjälklaget. Tjäle: grundläggning på dränerad makadam på berg och uppvärmd källare,
 // ingen markisolering behövs, inte heller vid fasaden med öppningarna. Fukt: dränering och fuktskydd (R-05); den

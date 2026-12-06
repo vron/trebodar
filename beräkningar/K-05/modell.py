@@ -54,8 +54,8 @@ def bygg(hmax=200.0, k_ror=None, utan=(), vagg_k=None):
     G   alla permanenta laster (Gp + väggar, stolpar, qD2, trappan, kaminen)
     Q   nyttig last 2,0 kN/m² på hela plattan;  V  lätta väggar 0,7 kN/m²;  QT  trappans nyttiga last
     S   snö via stolpar, väggar och qD2 (S_V, S_M, S_H: per huskropp);  W  vindlyft (dimensionerande, K-01 R_min) på stolpar på plattan och qD2
-    Laster över källarväggarna förs till närmaste upplagslinje (ovan[stödnamn] = (Gk, Sk) i kN): plattan och
-    väggarnas betongkärna gjuts samtidigt, och lasten går direkt in i kärnan (K-06)."""
+    Laster över källarväggarna förs till närmaste upplagslinje (ovan[stödnamn] = (Gk, Sk) i kN): plattan
+    vilar på väggarnas betongkärna, och lasten går direkt in i kärnan (K-06)."""
     pel = rorstod()
     stod = G["stod"]
     stodlin = [[(a, c), (bb, c)] if ax == "h" else [(c, a), (c, bb)] for ax, c, a, bb in stod]

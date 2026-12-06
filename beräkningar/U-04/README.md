@@ -1,6 +1,6 @@
 # U-04 rev A – Ljusplaner, belysningsstyrka med all belysning tänd
 
-Eget underlag, ingår inte i handlingarna till tekniskt samråd (F-01 avsnitt 6). Belysningsstyrkan [lux] med all
+Eget underlag, ingår inte i handlingarna till tekniskt samråd. Belysningsstyrkan [lux] med all
 belysning tänd och mörkt ute (21 december kl. 22), på fyra blad i ritningsmallen:
 
 | Blad | Mätyta |

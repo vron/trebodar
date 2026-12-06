@@ -1,5 +1,5 @@
 """
-AR-02 Utsättning: egen arbetsritning för utförandet (F-01 avsnitt 6), A3 med ../ritningsmall:
+AR-02 Utsättning: egen arbetsritning för utförandet, A3 med ../ritningsmall:
 
     AR-02.1  Plan med utsättningspunkter och koordinater     1:100, 1:500
     AR-02.2  Sektion med höjder                              1:50

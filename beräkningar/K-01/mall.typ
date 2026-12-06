@@ -58,7 +58,7 @@ Nock- och dalbalkarna är limträ #r.geo.b × #r.hw mm i hel längd. I vissa fä
     [Limträ], [#r.tra.kvalitet enligt #r.tra.standard, #r.geo.b×#r.hw i hel längd. Fuktkvot #r.tra.fuktkvot.],
     [Distans], [Reglar #r.geo.b×#r.distans.tjocklek där plåt saknas, inga krav på limning. Glipa #r.distans.glipa mm mot plåtänden.],
     [Lim mot stål], [Tvåkomponents strukturepoxi för limning av stål. Heltäckande fog mot båda plåtarna i hela plåtlängden.],
-    // Skruven: leverantör, länk och datablad i indata.toml [skruv] och IN-01. Mått och värden ur tillverkarens datablad och
+    // Skruven: leverantör, länk och datablad i indata.toml [skruv]. Mått och värden ur tillverkarens datablad och
     // ETA:n; en annan skruv kräver ny kontroll av bärförmågan och av hålens diameter. Ansats under huvudet, se Hål.
     [Skruv], [#r.skruv.produkt (#r.skruv.kod, #r.skruv.eta) eller likvärdig, skruv för stålplåt. Kärndiameter #r.skruv.d1 mm, $M_"y,Rk"$ = #r.skruv.My_Rk Nm. #r.skruv.korrosion. Skruven sätts vinkelrätt mot plåten och går #r.intr mm in i limträet. Gängan börjar #r.ganga_start mm in i limträet.],
     [Hål], [Ø#r.skruv.hal, cylindriska genom hela plåten, utan försänkning. Ansatsen under huvudet (Ø#r.skruv.ansats) fyller hålet. Huvudet (Ø#r.skruv.huvud_d) ligger an mot plåten och sticker ut #r.skruv.huvud mm. Förborrning i limträet genom plåthålen med Ø#r.skruv.forborr, lika djupt som skruven. Skruven dras i ett drag tills huvudet ligger an mot plåten, med högst #r.skruv.moment Nm.],   // momentbegränsare eller momentnyckel, inte slagskruvdragare (tillverkaren)
@@ -265,6 +265,7 @@ Stöden betecknas A, B, … och _x_ räknas från balkens nordöstra ände, vid 
       #liten[
         $R_"min"$ gäller förankrat stöd med 1,0 $G_k$ och fältvis snö eller vindlyft. #if b.ankare.len() > 0 [Negativt värde är dragkraft.] $l_"min"$ är minsta upplagslängd för tryck vinkelrätt fibrerna, $k_"c,90" f_"c,90,d"$ = #r.kfc90d MPa. Lastspridning genom plåten är inte medräknad.
         #if b.vagg [Vid vindlyft drar balken upp väggen med sammanlagt #b.stod.first().Rvagg_lyft kN. Balken lyfter högst #b.lyft_vagg mm från väggen i brottgränstillstånd.]
+        // Väggen: R_max är reaktionen inom 0,5 m från väggens ände; väggens hela last står i resultat.json.
       ]
     ],
     [

@@ -25,14 +25,13 @@ import math
 import os
 import sys
 
-import numpy as np
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kallare as K  # noqa: E402
-from ritning import Vy, Blad, huvud, sv, svm, PROJEKT  # noqa: E402
+from ritning import Vy, Blad, huvud, sv, PROJEKT  # noqa: E402
 
 BER, ROT = K.BER, K.ROT
 UT = os.path.join(ROT, "ritningar")
@@ -729,15 +728,13 @@ def lodrata_elev(e):
 
 
 def elevation(e):
-    """Elevation 1:50 av en väggrad: betongkärnan (cellplasten inte ritad), skift, gjutfog, öppningar och armering."""
+    """Elevation 1:50 av en väggrad: betongkärnan (cellplasten inte ritad), skift, öppningar och armering."""
     s = 50.0
-    c = e["c"]
     xa, xb = karna_langs(e)
     vx, vy = e["vy"]
     v = Vy(x=vx, y=vy, w=150, h=85, skala=s, X0=xa - 1300.0, Y1=H + HMB + 800.0)
     oppn = oppningar_langs(e)
     v3 = "V3" in e["vaggar"]
-    ytter = any(VAGG[n]["typ"] == "yttre" for n in e["vaggar"])
     with v.lager("betong"):
         # bottenplattan och mellanbjälklaget, streckade
         v.rekt(xa - 400, -K.UTF["h_balk"], xb + 400, 0, fyll="betong", stil=None)
@@ -932,10 +929,10 @@ def l_element_snitt(v):
         v.linje([(K.L_BEN, -HB), (K.B_L + 60, -HB)], "folie")          # plastfolien ut över foten till ryggen
 
 
-def kub_snitt(v, x0, z0, z1, rikt=1, gips=True, kapad_ute=False, fog=True):
+def kub_snitt(v, x0, z0, z1, rikt=1, gips=True, kapad_ute=False):
     """Kub 350-150 i sektion från höjden z0 till z1, x0 i det ena livet och väggen åt hållet rikt. kapad_ute: den
-    yttre cellplasten slutar i mellanbjälklagets underkant. fog: en gjutfog i väggen (H_GJUT1), om den ligger under
-    väggens överkant; väggarna gjuts i full höjd, så fogen mot bjälklaget är väggens överkant."""
+    yttre cellplasten slutar i mellanbjälklagets underkant. Väggarna gjuts i full höjd, så gjutfogen mot bjälklaget
+    är väggens överkant."""
     e, k = K.T_EPS, K.T_KARNA
     X = lambda t: x0 + rikt * t
     with v.lager("vagg"):
@@ -949,8 +946,6 @@ def kub_snitt(v, x0, z0, z1, rikt=1, gips=True, kapad_ute=False, fog=True):
             if z0 < z < z1:
                 v.linje([(X(0), z), (X(e), z)], "fin")
                 v.linje([(X(e + k), z), (X(K.T_VAGG), z)], "fin")
-        if fog and z0 < K.H_GJUT1 < min(z1, H):
-            v.linje([(X(e), K.H_GJUT1), (X(e + k), K.H_GJUT1)], "dold")
 
 
 Z_BALK_UK = -HB + 30 + 6 + 5            # balkens järn i underkant, på byglarna (täckskikt 30)
@@ -1167,7 +1162,6 @@ def detalj_t():
         v.brott((-t - 40, -680), (t + 40, -680), "tunn")
     qb = k - K.C_IN - 5.0                                   # den genomgående väggens bortre järn (öster)
     y_n, y_s = k - K.C_UT - 5.0, -k + K.C_IN + 5.0          # V3:s järn mot fyllningen och mot källaren
-    L2 = K.VINKEL_HORN[1]
     xt = qb - 24.0                                          # vinkeljärnens ben innanför den bortre ytans järn
     with v.lager("armering"):
         for y_, sida in ((y_n, 1), (y_s, -1)):

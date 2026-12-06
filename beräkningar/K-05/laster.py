@@ -105,17 +105,17 @@ K04 = {
     "LN5_2": (11.0, 15.7, 36.1),
 }
 # Snö per huskropp (för ojämn snö: snö på en eller två huskroppar). Dalbalkarna bär från båda sidor.
-KROPPAR = ("V", "M", "H")               # vänster, mittre, höger huskropp (figur 1)
-
-
-def _kropp_av(text: str) -> str:
-    """Huskroppen ur väggkoden i texten (1NO, 2SV, 3NV …): 1 vänster, 2 mittre, 3 höger i figur 1."""
-    return KROPPAR[int(next(c for c in text if c.isdigit())) - 1]
+KROPPAR = ("V", "M", "H")               # vänster, mittre, höger huskropp (figur 1): väggkodernas siffra 1, 2, 3
 KROPP = {"N1": {"H": 1.0}, "N3": {"M": 1.0}, "N5": {"V": 1.0}, "D2": {"M": 0.5, "H": 0.5}, "D4": {"V": 0.5, "M": 0.5}}
 
 
 def _kropp(S, fordelning):
     return {k: S * fordelning.get(k, 0.0) for k in KROPPAR}
+
+
+def _kropp_av(kod: str) -> str:
+    """Huskroppen som ytterväggen med koden kod (1NO, 2SV, 3NV …) hör till."""
+    return KROPPAR[int(kod[0]) - 1]
 
 
 def dela(Rd, typ):
@@ -171,7 +171,7 @@ def punktlaster():
     n3c = stod("N3", "C")
     sD2_1 = st["D2 vid trapphålet + ½ N3 C"]["Sk"]
     sD2_2 = st["D2, väggände"]["Sk"]
-    (hx0, hy0), (hx1, hy1) = G["hal"][0], G["hal"][2]
+    hy1 = G["hal"][2][1]                                                   # trapphålets kant vid högst y
     xD2 = G["linjelaster"][0]["x"]
     y_karm1, y_karm2 = Y_LD2_1, hy1 + KARM[1] / 2 + 3                      # karmstolparnas mitt
     l_dorr = 0.5 * (y_karm2 - y_karm1) / 1000 + KARM[1] / 2000             # halva dörren med fickan + karmen [m]
@@ -210,20 +210,20 @@ def punktlaster():
         _summa([(1, stod("N5", "C"))], *STOLPLAGEN["LN5_3"], "LN5_3", "nockbalk 5, stöd C (1B:s ände vid L20)"),
     ]
     e = VAGG_IN
-    hörn = [  # (x, y, delar, a, väggen; huskroppen är väggkodens siffra: 1 vänster, 2 mittre, 3 höger i figur 1)
-        (4500 + e, 0 + e, [(0.5, stod("N3", "A"))], aM, "gaveln 2NO"),
-        (9310 - e, 0 + e, [(0.5, stod("N3", "A"))], aM, "gaveln 2NO"),
-        (9370, 1000 + e, [(0.5, stod("N1", "A"))], aL, "gaveln 3NO (dalbalk 2:s ände)"),
-        (13810 - e, 1000 + e, [(0.5, stod("N1", "A"))], aL, "gaveln 3NO"),
-        (0 + e, 3590 + e, [(0.5, stod("N5", "A"))], aL, "gaveln 1NO"),
-        (4530, 3590 + e, [(0.5, stod("N5", "A")), (1, stod("D4", "A"))], aL, "gaveln 1NO + dalbalk 4, stöd A"),
-        (9500 + e, 12510 - e, [(0.5, stod("N1", "E"))], aL, "gaveln 3SV"),
-        (13810 - e, 12510 - e, [(0.5, stod("N1", "E"))], aL, "gaveln 3SV"),
-        (0 + e, 15900 - e, [(0.5, stod("N5", "E"))], aL, "gaveln 1SV"),
-        (4310 - e, 15900 - e, [(0.5, stod("N5", "E"))], aL, "gaveln 1SV"),
+    hörn = [  # (x, y, delar, a, gavelns väggkod, tillägg till texten)
+        (4500 + e, 0 + e, [(0.5, stod("N3", "A"))], aM, "2NO", ""),
+        (9310 - e, 0 + e, [(0.5, stod("N3", "A"))], aM, "2NO", ""),
+        (9370, 1000 + e, [(0.5, stod("N1", "A"))], aL, "3NO", " (dalbalk 2:s ände)"),
+        (13810 - e, 1000 + e, [(0.5, stod("N1", "A"))], aL, "3NO", ""),
+        (0 + e, 3590 + e, [(0.5, stod("N5", "A"))], aL, "1NO", ""),
+        (4530, 3590 + e, [(0.5, stod("N5", "A")), (1, stod("D4", "A"))], aL, "1NO", " + dalbalk 4, stöd A"),
+        (9500 + e, 12510 - e, [(0.5, stod("N1", "E"))], aL, "3SV", ""),
+        (13810 - e, 12510 - e, [(0.5, stod("N1", "E"))], aL, "3SV", ""),
+        (0 + e, 15900 - e, [(0.5, stod("N5", "E"))], aL, "1SV", ""),
+        (4310 - e, 15900 - e, [(0.5, stod("N5", "E"))], aL, "1SV", ""),
     ]
-    for i, (x, y, d, a, t) in enumerate(hörn, 1):
-        L.append(_summa(d, x, y, f"LA{i}", "hörnstolpe i " + t, strip_a=a, kropp=_kropp_av(t)))
+    for i, (x, y, d, a, kod, mer) in enumerate(hörn, 1):
+        L.append(_summa(d, x, y, f"LA{i}", f"hörnstolpe i gaveln {kod}{mer}", strip_a=a, kropp=_kropp_av(kod)))
     for p in L:
         if p["namn"] in K04:
             g4, s4, n4 = K04[p["namn"]]
@@ -280,23 +280,24 @@ def ytterväggar():
     plus egenvikt. Gavelväggar: egenvikt inklusive gavelspetsen (taket går via gaveltakstolen till hörnen)."""
     e = VAGG_IN
     t = lambda a: a / 2 + UTSPRANG          # takfotsväggens lastbredd [m]
-    W = [  # namn, p0, p1, typ, (lastbredd) eller (nockens läge och avstånd nock–lägsta takkant längs väggen)
-        ("qY1", (4500, e), (9310, e), "gavel", dict(nock=6905, dr=2405), "gaveln 2NO"),
-        ("qY2", (9310 - e, 0), (9310 - e, 1000), "takfot", dict(t=t(2.405)), "långsidan 2NV"),
-        ("qY3", (9310, 1000 + e), (13810, 1000 + e), "gavel", dict(nock=11655, dr=2375), "gaveln 3NO"),
-        ("qY4", (13810 - e, 1000), (13810 - e, 12510), "takfot", dict(t=t(2.155)), "långsidan 3NV"),
-        ("qY5", (9500, 12510 - e), (13810, 12510 - e), "gavel", dict(nock=11655, dr=2155), "gaveln 3SV"),
-        ("qY6", (9500 + e, 11010), (9500 + e, 12510), "takfot", dict(t=t(2.155)), "långsidan 3SO"),
-        ("qY7", (4310, 11010 - e), (9500, 11010 - e), "gavel", dict(nock=6905, dr=2375), "gaveln 2SV"),
-        ("qY8", (4310 - e, 11010), (4310 - e, 15900), "takfot", dict(t=t(2.155)), "långsidan 1NV"),
-        ("qY9", (0, 15900 - e), (4310, 15900 - e), "gavel", dict(nock=2155, dr=2155), "gaveln 1SV"),
-        ("qY10", (0 + e, 3590), (0 + e, 15900), "takfot", dict(t=t(2.155)), "långsidan 1SO"),
-        ("qY11", (0, 3590 + e), (4500, 3590 + e), "gavel", dict(nock=2155, dr=2375), "gaveln 1NO"),
-        ("qY12", (4500 + e, 0), (4500 + e, 3590), "takfot", dict(t=t(2.405)), "långsidan 2SO"),
+    W = [  # namn, p0, p1, typ, (lastbredd) eller (nockens läge och avstånd nock–lägsta takkant längs väggen), väggkod
+        ("qY1", (4500, e), (9310, e), "gavel", dict(nock=6905, dr=2405), "2NO"),
+        ("qY2", (9310 - e, 0), (9310 - e, 1000), "takfot", dict(t=t(2.405)), "2NV"),
+        ("qY3", (9310, 1000 + e), (13810, 1000 + e), "gavel", dict(nock=11655, dr=2375), "3NO"),
+        ("qY4", (13810 - e, 1000), (13810 - e, 12510), "takfot", dict(t=t(2.155)), "3NV"),
+        ("qY5", (9500, 12510 - e), (13810, 12510 - e), "gavel", dict(nock=11655, dr=2155), "3SV"),
+        ("qY6", (9500 + e, 11010), (9500 + e, 12510), "takfot", dict(t=t(2.155)), "3SO"),
+        ("qY7", (4310, 11010 - e), (9500, 11010 - e), "gavel", dict(nock=6905, dr=2375), "2SV"),
+        ("qY8", (4310 - e, 11010), (4310 - e, 15900), "takfot", dict(t=t(2.155)), "1NV"),
+        ("qY9", (0, 15900 - e), (4310, 15900 - e), "gavel", dict(nock=2155, dr=2155), "1SV"),
+        ("qY10", (0 + e, 3590), (0 + e, 15900), "takfot", dict(t=t(2.155)), "1SO"),
+        ("qY11", (0, 3590 + e), (4500, 3590 + e), "gavel", dict(nock=2155, dr=2375), "1NO"),
+        ("qY12", (4500 + e, 0), (4500 + e, 3590), "takfot", dict(t=t(2.405)), "2SO"),
     ]
     tan = math.tan(math.radians(TAKVINKEL))
     out = []
-    for namn, p0, p1, typ, par, txt in W:
+    for namn, p0, p1, typ, par, kod in W:
+        txt = f"{'gaveln' if typ == 'gavel' else 'långsidan'} {kod}"
         L = LineString([p0, p1])
         horis = p0[1] == p1[1]
 
@@ -313,7 +314,7 @@ def ytterväggar():
         pts = [L.interpolate(si).coords[0] for si in s]
         gs = np.array([last(si) for si in s])
         var = [plats(*p) for p in pts]
-        kr = _kropp_av(txt)
+        kr = _kropp_av(kod)
         prov = [dict(x=p[0], y=p[1], G=g * ds / 1000, S=sk * ds / 1000, plats=v, kropp=kr)
                 for p, (g, sk), v in zip(pts, gs, var)]
         d = dict(namn=namn, p0=p0, p1=p1, typ=typ, text=txt, langd=L.length, prov=prov,
@@ -333,7 +334,7 @@ def linjelaster():
     ll = G["linjelaster"]
     L = []
     lyft = K01["D2"]["vagg_lyft"] / (K01["D2"]["vagg"][1] / 1000)      # kN/m
-    (hx0, hy0), (hx1, hy1) = G["hal"][0], G["hal"][2]
+    hy0 = G["hal"][0][1]                                                   # trapphålets kant vid lägst y
     for i, l in enumerate(ll):
         y1 = min(l["y1"], Y_LD2_1 - KARM[1] / 2) if l["y0"] < hy0 else l["y1"]   # slutar vid karmstolpen LD2_1
         L.append(dict(namn="qD2", pl=[(l["x"], l["y0"]), (l["x"], y1)], gk=l["gk"] + G_D2VAGG, sk=l["sk"], qk=0.0, wd=lyft,
