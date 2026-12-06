@@ -322,7 +322,7 @@ namn       = "Etapp 7: form, stämp och rören"
 start      = "2027-10-06"
 slut       = "2027-10-19"
 ansvarig   = "betong"
-anm        = "Formen och stämpen står för sig själva, inte i Kub-elementen (K-06, R-06); rören P1–P19 (R-05)."
+anm        = "Formen och stämpen står för sig själva, inte i Kub-elementen (R-06); rören P1–P19 (R-05)."
 
 [[steg]]
 fas        = "mellanbjalklag"

@@ -534,12 +534,15 @@ def anvisningar():
         "Källarväggar av Sundolitt Kub 350-150. Betong C30/37 (Sundolitts B30), största stenstorlek 16 mm, grov "
         "ballast minskad 25 %, sättmått 180–200 mm. Armering B500B, täckskikt till de vågräta järnen 25 mm inne och "
         "30 mm ute. Höjd 2\u00a0100 till mellanbjälklagets underkant: tre hela skift (1\u00a0800) och ett halvt (300).",
-        "Gjutning (K-06): pump med reducerat tryck, högst 1 m per timme, ingen vibrator. Alla väggar, också "
+        "Elementen staplas, riktas och stagas enligt Sundolitts monteringsanvisning: stag vid hörn och öppningar, "
+        "annars cirka var 2 m.",
+        "Gjutning: pump med reducerat tryck, högst 1 m per timme, ingen vibrator, inte under −5 °C. Alla väggar, också "
         "innerväggarna, gjuts i full höjd, 2\u00a0100, med vinkeljärnen (R-06 pos 14) och innerväggarnas lodräta järn "
         "uppstickande. Överkanten ruggas och rengörs innan mellanbjälklaget gjuts.",
         f"Återfyllning först när betongen nått {K.R06['bygg']['regel']['fck']:.0f} MPa. V3 och V20 fylls till "
         f"{sv(K.I06.H_FYLL_MARK, 2)} m, överst makadam, före mellanbjälklaget. "
-        "Inom 1 m från väggen lager om högst 0,2 m och lätt vibroplatta, högst 100 kg (K-06).",
+        "Inom 1 m från väggen lager om högst 0,2 m och lätt vibroplatta, högst 100 kg (K-06). Inga fordon närmare "
+        "väggarna än 2 m.",
         "Vid fönster och dörrar ligger den färdiga öppningen 100 mm innanför betongen: Sundolitts smyglist 100 × 350 "
         "med regel 45 × 195 vid sidorna och på bröstningen (R-05.4 E), ingen i överkant. Planen visar betongens mått "
         "utanför väggen och de färdiga måtten innanför.",
@@ -1078,7 +1081,7 @@ def sektion_a():
 
 
 def sektion_b():
-    """B–B: innervägg (V15) på balk i bottenplattan, gjuten i ett med mellanbjälklaget. x = 0 i väggens mitt. 1:20"""
+    """B–B: innervägg (V15) på balk i bottenplattan, gjuten i full höjd före mellanbjälklaget. x = 0 i väggens mitt. 1:20"""
     s = 20.0
     v = Vy(x=144, y=12, w=102, h=168, skala=s, X0=-420.0, Y1=H + H_MB + 300.0)
     bb = K.B_BALK / 2

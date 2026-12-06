@@ -951,7 +951,7 @@ def blad_sektioner():
             "Väggarna, också innerväggarna, gjuts i full höjd före bjälklaget, med pos 14 bundna till väggens lodräta "
             "järn och ingjutna. Väggarnas överkant ruggas och rengörs. Bjälklagets form och stämp står för sig själva och "
             "hänger inte i Kub-elementen.",
-            "Formen och stämpen rivs tidigast 28 dygn efter gjutningen (TP-01). "
+            "Formen och stämpen rivs tidigast 28 dygn efter gjutningen, så att bjälklaget kryper mindre. "
             "Last under byggtiden högst 5 kN/m², punktlaster över rör eller vägg.",
             "Trägolv limmas först när betongens relativa fuktighet är under golvlimmets gräns (mätt enligt RBK). "
             "Våtrum får sprickupptagande tätskikt.",
